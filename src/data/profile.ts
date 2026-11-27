@@ -81,6 +81,13 @@ export const developerProfile: DeveloperProfile = {
         en: "Informatics Eng. UDINUS · GPA 3.68 / 4.00 (Dean's List)",
       },
     },
+    {
+      label: { id: "Status", en: "Status" },
+      value: {
+        id: "Terbuka untuk Magang, Full-Time & Proyek Freelance",
+        en: "Open for Internships, Full-Time & Freelance Projects",
+      },
+    },
   ],
 };
 

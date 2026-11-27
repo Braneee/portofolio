@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
-  Briefcase,
   DownloadSimple,
 } from "@phosphor-icons/react";
 import {
@@ -110,23 +109,7 @@ export function HeroSection() {
       {/* Main Hero Viewport Row */}
       <div className="grid min-h-[calc(100dvh-130px)] grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-[1.14fr_0.86fr] lg:gap-[4vw]">
         <div data-bounds className="max-w-xl">
-          <div
-            className="mb-4 inline-flex items-center gap-2 rounded-[8px] px-3 py-1.5 text-[12.5px] font-semibold text-[var(--ink)] sm:text-[13px]"
-            style={{
-              backgroundColor: "var(--glass)",
-              boxShadow: "inset 0 0 0 1px var(--glass-border)",
-            }}
-          >
-            <Briefcase
-              size={15}
-              weight="bold"
-              className="shrink-0 text-[var(--hl)]"
-              aria-hidden="true"
-            />
-            <span>{developerProfile.availabilityBadge[locale]}</span>
-          </div>
-
-          <h1 className="text-[clamp(33px,7.8vw,68px)] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--ink)]">
+          <h1 className="text-[clamp(34px,7.8vw,70px)] font-semibold leading-[1.03] tracking-[-0.04em] text-[var(--ink)]">
             {developerProfile.heroHeadline[locale]}
           </h1>
 
