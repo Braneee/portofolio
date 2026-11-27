@@ -65,6 +65,12 @@ export const uiStrings: Record<
     closeModal: string;
     skillsHeading: string;
     skillsSub: string;
+    scenarioBarLabel: string;
+    scenarioHint: string;
+    tabArchitecture: string;
+    tabCodePattern: string;
+    copySnippet: string;
+    snippetCopied: string;
     archFlowLabel: string;
     connectedStackLabel: string;
     usedInLabel: string;
@@ -123,9 +129,15 @@ export const uiStrings: Record<
     closeModal: "Tutup detail proyek",
     skillsHeading: "Keahlian & Arsitektur",
     skillsSub:
-      "Pilih node teknologi untuk menelusuri aliran arsitektur, relasi antar-layanan, dan penerapannya di produksi.",
+      "Pilih skenario sistem di bawah atau klik node teknologi mana pun untuk melihat jalur kabel data, relasi layanan, dan pola kodenya.",
+    scenarioBarLabel: "Skenario Sistem:",
+    scenarioHint: "Klik skenario atau chip mana pun",
+    tabArchitecture: "Arsitektur",
+    tabCodePattern: "Pola Kode",
+    copySnippet: "Salin",
+    snippetCopied: "Tersalin",
     archFlowLabel: "Jalur Arsitektur Aktif",
-    connectedStackLabel: "Terhubung dengan",
+    connectedStackLabel: "Terhubung langsung dengan",
     usedInLabel: "Diterapkan pada",
     careerHeading: "Karier, Pendidikan & Sertifikasi",
     experienceSubheading: "Pengalaman Industri",
@@ -188,9 +200,15 @@ export const uiStrings: Record<
     closeModal: "Close project details",
     skillsHeading: "Skills & Architecture",
     skillsSub:
-      "Select any technology node to inspect its architectural data flow, connected services, and production usage.",
+      "Pick a live system scenario below or click any technology node to inspect its data wiring, connected services, and code pattern.",
+    scenarioBarLabel: "System Scenarios:",
+    scenarioHint: "Click any scenario or node",
+    tabArchitecture: "Architecture",
+    tabCodePattern: "Code Pattern",
+    copySnippet: "Copy",
+    snippetCopied: "Copied",
     archFlowLabel: "Active Architecture Path",
-    connectedStackLabel: "Connected stack",
+    connectedStackLabel: "Directly wired with",
     usedInLabel: "Deployed in",
     careerHeading: "Career, Education & Certifications",
     experienceSubheading: "Industry Experience",
