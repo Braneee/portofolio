@@ -3,132 +3,389 @@ import type { SkillLayerItem } from "@/types/portfolio";
 export const skillArchitectureLayers: SkillLayerItem[] = [
   {
     id: "tampilan",
-    title: { id: "Mobile & Tampilan", en: "Mobile & UI Layer" },
+    tierCode: "LAYER 01",
+    title: { id: "Mobile & UI Layer", en: "Mobile & UI Layer" },
     subtitle: {
-      id: "Antarmuka responsif yang disentuh pengguna",
-      en: "Responsive interfaces touched by users",
+      id: "Presentasi lintas perangkat, manajemen state & interaksi",
+      en: "Cross-device presentation, reactive state & interaction",
     },
     surfaceCssVar: "var(--l1)",
     skills: [
       {
-        name: "Flutter SDK & Dart",
-        usageProof: {
-          id: "Fondasi utama STPI Mobile (magang Decodes Media) dan WarungKu POS dengan performa mulus lintas perangkat.",
-          en: "Core foundation of STPI Mobile (Decodes Media internship) and WarungKu POS with smooth cross-device performance.",
+        id: "flutter",
+        name: "Flutter",
+        brandHex: "#38BDF8",
+        archRole: {
+          id: "SDK Antarmuka Lintas Platform",
+          en: "Cross-Platform Mobile UI SDK",
         },
+        usageProof: {
+          id: "Mesin utama STPI Mobile (magang Decodes Media) dan WarungKu POS dengan rendering 60fps konsisten di perangkat kelas menengah.",
+          en: "Core UI engine for STPI Mobile (Decodes Media internship) and WarungKu POS with smooth rendering on mid-range hardware.",
+        },
+        companions: ["dart", "riverpod", "hive-sqlite", "supabase"],
+        activeTiers: ["tampilan", "data"],
+        usedInProjects: ["STPI Mobile", "WarungKu POS"],
       },
       {
-        name: "Riverpod & Clean MVVM",
-        usageProof: {
-          id: "Mengelola state reaktif dan pemisahan arsitektur modular pada aplikasi kesehatan STPI Mobile.",
-          en: "Powers reactive state management and modular Clean Architecture separation in STPI Mobile.",
+        id: "dart",
+        name: "Dart",
+        brandHex: "#0175C2",
+        archRole: {
+          id: "Bahasa Klien Bertipe Ketat",
+          en: "Sound Null-Safe Client Language",
         },
+        usageProof: {
+          id: "Menulis logika asinkron antrean sinkronisasi luring, model domain, dan pemindai kamera bebas pemblokiran UI.",
+          en: "Powers non-blocking async offline sync queues, domain models, and camera barcode pipelines.",
+        },
+        companions: ["flutter", "riverpod", "hive-sqlite"],
+        activeTiers: ["tampilan", "data"],
+        usedInProjects: ["STPI Mobile", "WarungKu POS"],
       },
       {
-        name: "React & Next.js",
-        usageProof: {
-          id: "Membangun antarmuka web modern berkinerja tinggi termasuk website portofolio interaktif ini.",
-          en: "Used to build fast, SEO-ready modern web interfaces including this interactive portfolio.",
+        id: "riverpod",
+        name: "Riverpod & MVVM",
+        brandHex: "#818CF8",
+        archRole: {
+          id: "State Reaktif & Clean Architecture",
+          en: "Reactive State & Clean Architecture",
         },
+        usageProof: {
+          id: "Memisahkan lapisan Presentation, Domain, dan Data secara tegas agar aliran state prediktif dan mudah diuji.",
+          en: "Enforces strict Presentation, Domain, and Data boundaries with predictable, testable state flows.",
+        },
+        companions: ["flutter", "dart", "hive-sqlite", "supabase"],
+        activeTiers: ["tampilan", "data"],
+        usedInProjects: ["STPI Mobile", "WarungKu POS"],
       },
       {
-        name: "TypeScript & JavaScript",
-        usageProof: {
-          id: "Menjaga keamanan tipe data di aplikasi frontend modern agar bebas bug saat kompilasi.",
-          en: "Enforces strict compile-time type safety across modern frontend applications.",
+        id: "nextjs",
+        name: "Next.js",
+        brandHex: "#94A3B8",
+        archRole: {
+          id: "Framework Web App Router",
+          en: "React App Router Framework",
         },
+        usageProof: {
+          id: "Membangun aplikasi web produksi cepat dengan Server Components dan optimasi statis termasuk portofolio ini.",
+          en: "Builds fast, SEO-optimized web applications using Server Components and static pre-rendering.",
+        },
+        companions: ["react", "typescript", "tailwindcss"],
+        activeTiers: ["tampilan"],
+        usedInProjects: ["Web Portfolio"],
       },
       {
-        name: "TailwindCSS",
-        usageProof: {
-          id: "Merancang sistem desain responsif dan konsisten di Poliklinik Portal serta aplikasi web.",
-          en: "Crafts responsive, token-driven UI layouts in Poliklinik Portal and web applications.",
+        id: "react",
+        name: "React",
+        brandHex: "#61DAFB",
+        archRole: {
+          id: "Pustaka Antarmuka Deklaratif",
+          en: "Declarative Component Library",
         },
+        usageProof: {
+          id: "Merancang komponen interaktif terisolasi dan simulasi perangkat real-time tanpa re-render berlebihan.",
+          en: "Architects isolated interactive islands and real-time device simulations with minimal re-renders.",
+        },
+        companions: ["nextjs", "typescript", "tailwindcss"],
+        activeTiers: ["tampilan"],
+        usedInProjects: ["Web Portfolio"],
+      },
+      {
+        id: "typescript",
+        name: "TypeScript",
+        brandHex: "#3178C6",
+        archRole: {
+          id: "Kontrak Tipe Data Statis",
+          en: "Compile-Time Type Contracts",
+        },
+        usageProof: {
+          id: "Menjamin konsistensi skema data dari lapisan repositori hingga komponen UI sebelum aplikasi dijalankan.",
+          en: "Guarantees end-to-end schema safety from data repositories straight to UI components.",
+        },
+        companions: ["nextjs", "react", "tailwindcss"],
+        activeTiers: ["tampilan"],
+        usedInProjects: ["Web Portfolio"],
+      },
+      {
+        id: "tailwindcss",
+        name: "Tailwind CSS",
+        brandHex: "#06B6D4",
+        archRole: {
+          id: "Sistem Token Desain Responsif",
+          en: "Design-Token Utility System",
+        },
+        usageProof: {
+          id: "Menyusun antarmuka klinis yang bersih di Poliklinik Portal dan tata letak mobile-first berbasis CSS variables.",
+          en: "Drives clean clinical dashboards in Poliklinik Portal and token-based mobile-first web layouts.",
+        },
+        companions: ["laravel", "nextjs", "react"],
+        activeTiers: ["tampilan", "logika"],
+        usedInProjects: ["Poliklinik Portal", "Web Portfolio"],
       },
     ],
   },
   {
     id: "logika",
-    title: { id: "Backend & Logika", en: "Backend & Services" },
+    tierCode: "LAYER 02",
+    title: { id: "Backend & Services", en: "Backend & Services" },
     subtitle: {
-      id: "Arsitektur API, antrean asinkron & keamanan",
-      en: "API architecture, async workers & security",
+      id: "Orkestrasi REST API, microservices, antrean worker & kontainer",
+      en: "REST APIs, microservices, async worker queues & containers",
     },
     surfaceCssVar: "var(--l2)",
     skills: [
       {
-        name: "Laravel 11 & PHP",
-        usageProof: {
-          id: "Menggerakkan backend CaterNear (Midtrans + FilamentPHP 3), Poliklinik Portal (RBAC), dan Presensi Online.",
-          en: "Powers CaterNear (Midtrans + FilamentPHP 3), Poliklinik Portal (RBAC), and Online Presence systems.",
+        id: "laravel",
+        name: "Laravel 11",
+        brandHex: "#FF2D20",
+        archRole: {
+          id: "Arsitektur Web & API Inti",
+          en: "Core Web & REST API Framework",
         },
+        usageProof: {
+          id: "Menggerakkan CaterNear (Midtrans Snap + FilamentPHP 3), Poliklinik Portal (middleware RBAC), dan portal Presensi Online.",
+          en: "Powers CaterNear (Midtrans Snap + FilamentPHP 3), Poliklinik Portal (RBAC), and Online Presence portal.",
+        },
+        companions: ["php", "mysql", "flask", "tailwindcss"],
+        activeTiers: ["tampilan", "logika", "data"],
+        usedInProjects: ["CaterNear", "Poliklinik Portal", "Presensi Online AI"],
       },
       {
-        name: "Django & Flask (Python)",
-        usageProof: {
-          id: "Membangun REST API berkapasitas tinggi di LMS Backend dan mesin microservice AI di Presensi Online.",
-          en: "Drives high-throughput REST APIs in LMS Backend and the AI inference microservice in Online Presence.",
+        id: "php",
+        name: "PHP",
+        brandHex: "#777BB4",
+        archRole: {
+          id: "Pemrosesan Transaksi Backend",
+          en: "Transactional Server Runtime",
         },
+        usageProof: {
+          id: "Menangani logika bisnis transaksi pembayaran katering, rekam medis pasien, dan pelaporan data terstruktur.",
+          en: "Executes payment webhook reconciliation, medical record access rules, and structured reporting.",
+        },
+        companions: ["laravel", "mysql"],
+        activeTiers: ["logika", "data"],
+        usedInProjects: ["CaterNear", "Poliklinik Portal"],
       },
       {
-        name: "Celery & RabbitMQ",
-        usageProof: {
-          id: "Memproses pembuatan sertifikat PDF dan pengiriman email massal secara asinkron di LMS Backend.",
-          en: "Handles asynchronous PDF certificate generation and automated email queues in LMS Backend.",
+        id: "django",
+        name: "Django REST",
+        brandHex: "#44B78B",
+        archRole: {
+          id: "Backend API Trafik Tinggi",
+          en: "High-Concurrency API Engine",
         },
+        usageProof: {
+          id: "Fondasi LMS Backend API dalam kontainer Docker untuk melayani trafik portal pembelajaran skala besar.",
+          en: "Backbone of the containerized LMS Backend API built for high-traffic academic course portals.",
+        },
+        companions: ["python", "celery", "rabbitmq", "postgresql", "redis", "docker"],
+        activeTiers: ["logika", "data"],
+        usedInProjects: ["LMS Backend API"],
       },
       {
-        name: "Docker & Git",
-        usageProof: {
-          id: "Mengemas multi-layanan API, worker, dan database ke dalam kontainer Docker Compose yang siap rilis.",
-          en: "Containerizes multi-service APIs, workers, and databases reproducibly via Docker Compose.",
+        id: "flask",
+        name: "Flask",
+        brandHex: "#CBD5E1",
+        archRole: {
+          id: "Microservice Inferensi AI",
+          en: "AI Inference Microservice",
         },
+        usageProof: {
+          id: "Layanan Python terpisah yang mengekstrak vektor wajah DeepFace ArcFace dan mengembalikan skor ke Laravel 11.",
+          en: "Dedicated Python microservice running DeepFace ArcFace face verification isolated from Laravel web workers.",
+        },
+        companions: ["python", "laravel", "pytorch", "mysql"],
+        activeTiers: ["logika", "data"],
+        usedInProjects: ["Presensi Online AI"],
+      },
+      {
+        id: "python",
+        name: "Python",
+        brandHex: "#3776AB",
+        archRole: {
+          id: "Bahasa Sistem Backend & AI",
+          en: "Backend & Machine Learning Core",
+        },
+        usageProof: {
+          id: "Menjembatani layanan API asinkron (Django/Celery) sekaligus pipeline visi komputer dan agen LLM.",
+          en: "Unifies asynchronous backend workers (Django/Celery) with computer vision and LLM pipelines.",
+        },
+        companions: ["django", "flask", "celery", "pytorch", "langchain"],
+        activeTiers: ["logika", "data"],
+        usedInProjects: ["LMS Backend API", "Presensi Online AI"],
+      },
+      {
+        id: "celery",
+        name: "Celery",
+        brandHex: "#37814A",
+        archRole: {
+          id: "Worker Tugas Terdistribusi",
+          en: "Distributed Background Worker",
+        },
+        usageProof: {
+          id: "Mengeksekusi pembuatan ribuan sertifikat PDF dan pengiriman email otomatis di latar belakang tanpa menahan HTTP request.",
+          en: "Offloads heavy PDF certificate rendering and automated email dispatch out of the main HTTP cycle.",
+        },
+        companions: ["django", "rabbitmq", "redis", "docker"],
+        activeTiers: ["logika", "data"],
+        usedInProjects: ["LMS Backend API"],
+      },
+      {
+        id: "rabbitmq",
+        name: "RabbitMQ",
+        brandHex: "#FF6600",
+        archRole: {
+          id: "Message Broker Asinkron",
+          en: "Asynchronous Message Broker",
+        },
+        usageProof: {
+          id: "Mengatur antrean pesan antara layanan Django REST dan worker Celery dengan jaminan pengiriman tugas.",
+          en: "Routes durable task queues between Django REST producers and Celery worker pools.",
+        },
+        companions: ["django", "celery", "docker"],
+        activeTiers: ["logika"],
+        usedInProjects: ["LMS Backend API"],
+      },
+      {
+        id: "docker",
+        name: "Docker",
+        brandHex: "#2496ED",
+        archRole: {
+          id: "Orkestrasi Multi-Kontainer",
+          en: "Containerized Service Topology",
+        },
+        usageProof: {
+          id: "Mengemas API Django, Celery, RabbitMQ, Redis, PostgreSQL, dan MongoDB dalam satu jaringan Docker Compose.",
+          en: "Orchestrates API, Celery workers, RabbitMQ, Redis, PostgreSQL, and MongoDB via Docker Compose.",
+        },
+        companions: ["django", "celery", "rabbitmq", "postgresql", "redis"],
+        activeTiers: ["logika", "data"],
+        usedInProjects: ["LMS Backend API"],
       },
     ],
   },
   {
     id: "data",
+    tierCode: "LAYER 03",
     title: { id: "Data, Cloud & AI", en: "Data, Cloud & AI" },
     subtitle: {
-      id: "Penyimpanan offline-first, database & kecerdasan buatan",
-      en: "Offline-first storage, databases & applied AI",
+      id: "Persistensi offline-first, basis data relasional/NoSQL & deep learning",
+      en: "Offline-first persistence, SQL/NoSQL stores & deep learning",
     },
     surfaceCssVar: "var(--l3)",
     skills: [
       {
-        name: "Hive DB & SQLite (sqflite)",
-        usageProof: {
-          id: "Menyimpan data pasien STPI Mobile tanpa internet dan caching katalog kasir instan di WarungKu POS.",
-          en: "Enables offline patient records in STPI Mobile and instant local product caching in WarungKu POS.",
+        id: "supabase",
+        name: "Supabase",
+        brandHex: "#3ECF8E",
+        archRole: {
+          id: "Sinkronisasi Cloud & Auth",
+          en: "Cloud Sync & Postgres BaaS",
         },
+        usageProof: {
+          id: "Tujuan rekonsiliasi otomatis antrean data pasien STPI Mobile saat perangkat lapangan kembali mendapat sinyal.",
+          en: "Cloud synchronization target reconciling offline field records in STPI Mobile and WarungKu POS.",
+        },
+        companions: ["flutter", "riverpod", "hive-sqlite", "postgresql"],
+        activeTiers: ["tampilan", "data"],
+        usedInProjects: ["STPI Mobile", "WarungKu POS"],
       },
       {
-        name: "Supabase & PostgreSQL",
-        usageProof: {
-          id: "Backend sinkronisasi cloud otomatis untuk STPI Mobile dan penyimpanan relasional utama LMS Backend.",
-          en: "Cloud sync backend for STPI Mobile and primary relational datastore in LMS Backend.",
+        id: "hive-sqlite",
+        name: "SQLite & Hive DB",
+        brandHex: "#38BDF8",
+        archRole: {
+          id: "Penyimpanan Lokal Offline-First",
+          en: "Offline-First Device Storage",
         },
+        usageProof: {
+          id: "Menyimpan rekaman skrining TB tanpa sinyal di STPI Mobile (Hive) dan katalog produk instan di WarungKu POS (sqflite).",
+          en: "Persists zero-signal TB screenings in STPI Mobile (Hive) and instant POS product caches (sqflite).",
+        },
+        companions: ["flutter", "dart", "riverpod", "supabase"],
+        activeTiers: ["tampilan", "data"],
+        usedInProjects: ["STPI Mobile", "WarungKu POS"],
       },
       {
-        name: "MySQL, Redis & MongoDB",
-        usageProof: {
-          id: "Menangani transaksi relasional di aplikasi Laravel serta caching berkecepatan tinggi di arsitektur LMS.",
-          en: "Supports relational transactions across Laravel apps and low-latency caching in LMS Backend.",
+        id: "postgresql",
+        name: "PostgreSQL",
+        brandHex: "#4169E1",
+        archRole: {
+          id: "Basis Data Relasional ACID",
+          en: "Primary ACID Relational DB",
         },
+        usageProof: {
+          id: "Menjaga integritas data relasional pasien kesehatan di Supabase dan transaksi akademik di LMS Backend.",
+          en: "Maintains strict relational integrity across healthcare screenings and high-traffic LMS data.",
+        },
+        companions: ["supabase", "django", "docker"],
+        activeTiers: ["logika", "data"],
+        usedInProjects: ["STPI Mobile", "LMS Backend API"],
       },
       {
-        name: "DeepFace ArcFace & Computer Vision",
-        usageProof: {
-          id: "Verifikasi wajah mahasiswa real-time memakai Cosine Similarity pada sistem Presensi Online.",
-          en: "Real-time webcam student verification using Cosine Similarity in the Online Presence platform.",
+        id: "mysql",
+        name: "MySQL",
+        brandHex: "#4479A1",
+        archRole: {
+          id: "Penyimpanan SQL Transaksional",
+          en: "Transactional SQL Engine",
         },
+        usageProof: {
+          id: "Menyimpan pesanan katering Midtrans, rekam medis ber-RBAC di Poliklinik, dan riwayat presensi wajah.",
+          en: "Backs catering orders, RBAC-protected medical records, and biometric attendance logs.",
+        },
+        companions: ["laravel", "php", "flask"],
+        activeTiers: ["logika", "data"],
+        usedInProjects: ["CaterNear", "Poliklinik Portal", "Presensi Online AI"],
       },
       {
-        name: "RAG, LangChain & Deep Learning",
-        usageProof: {
-          id: "Tersertifikasi IBM AI Engineering (2026): membangun agen RAG, fine-tuning LLM, serta model PyTorch & TensorFlow.",
-          en: "IBM AI Engineering certified (2026): building RAG agents, LLM fine-tuning, and PyTorch/TensorFlow models.",
+        id: "redis",
+        name: "Redis & MongoDB",
+        brandHex: "#DC382D",
+        archRole: {
+          id: "Cache Memori & Dokumen NoSQL",
+          en: "In-Memory Cache & NoSQL Store",
         },
+        usageProof: {
+          id: "Mempercepat respons endpoint dan penyimpanan hasil status task asinkron Celery pada LMS Backend.",
+          en: "Accelerates high-read API endpoints and stores flexible async Celery worker states in LMS Backend.",
+        },
+        companions: ["django", "celery", "docker"],
+        activeTiers: ["logika", "data"],
+        usedInProjects: ["LMS Backend API"],
+      },
+      {
+        id: "pytorch",
+        name: "PyTorch & ArcFace",
+        brandHex: "#EE4C2C",
+        archRole: {
+          id: "Deep Learning & Biometrik",
+          en: "Deep Learning & Face Embeddings",
+        },
+        usageProof: {
+          id: "Mengekstrak embedding wajah 512-dimensi dengan Cosine Similarity di Presensi AI & proyek sertifikasi IBM.",
+          en: "Computes facial embeddings with Cosine Similarity in Presence AI and neural models in IBM AI Engineering.",
+        },
+        companions: ["python", "flask", "langchain"],
+        activeTiers: ["logika", "data"],
+        usedInProjects: ["Presensi Online AI", "IBM AI Engineering"],
+      },
+      {
+        id: "langchain",
+        name: "LangChain & RAG",
+        brandHex: "#2DD4BF",
+        archRole: {
+          id: "Orkestrasi Agen AI & LLM",
+          en: "RAG Pipelines & AI Agents",
+        },
+        usageProof: {
+          id: "Membangun agen otomatis berbasis Retrieval-Augmented Generation (RAG) pada sertifikasi profesional IBM (2026).",
+          en: "Builds Retrieval-Augmented Generation (RAG) pipelines and LLM agents (IBM AI Engineering 2026).",
+        },
+        companions: ["python", "pytorch"],
+        activeTiers: ["data"],
+        usedInProjects: ["IBM AI Engineering"],
       },
     ],
   },

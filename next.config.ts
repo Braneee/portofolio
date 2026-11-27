@@ -11,7 +11,7 @@ export default function nextConfig(phase: string): NextConfig {
       unoptimized: true,
     },
     experimental: {
-      optimizePackageImports: ["@phosphor-icons/react"],
+      optimizePackageImports: ["@phosphor-icons/react", "react-icons"],
     },
     reactStrictMode: true,
   };

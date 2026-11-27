@@ -152,13 +152,46 @@ export interface EngineeringVitalItem {
   detail: LocalizedText;
 }
 
+export type SkillIconKey =
+  | "flutter"
+  | "dart"
+  | "riverpod"
+  | "nextjs"
+  | "react"
+  | "typescript"
+  | "tailwindcss"
+  | "laravel"
+  | "php"
+  | "django"
+  | "flask"
+  | "python"
+  | "celery"
+  | "rabbitmq"
+  | "docker"
+  | "supabase"
+  | "hive-sqlite"
+  | "postgresql"
+  | "mysql"
+  | "redis"
+  | "pytorch"
+  | "langchain";
+
+export type ArchTierId = "tampilan" | "logika" | "data";
+
 export interface SkillChipItem {
+  id: SkillIconKey;
   name: string;
+  brandHex: string;
+  archRole: LocalizedText;
   usageProof: LocalizedText;
+  companions: SkillIconKey[];
+  activeTiers: ArchTierId[];
+  usedInProjects: string[];
 }
 
 export interface SkillLayerItem {
-  id: string;
+  id: ArchTierId;
+  tierCode: string;
   title: LocalizedText;
   subtitle: LocalizedText;
   surfaceCssVar: string;

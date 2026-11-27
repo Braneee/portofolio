@@ -64,6 +64,10 @@ export const uiStrings: Record<
     caseStudyHighlights: string;
     closeModal: string;
     skillsHeading: string;
+    skillsSub: string;
+    archFlowLabel: string;
+    connectedStackLabel: string;
+    usedInLabel: string;
     careerHeading: string;
     experienceSubheading: string;
     educationSubheading: string;
@@ -118,6 +122,11 @@ export const uiStrings: Record<
     caseStudyHighlights: "Kontribusi Teknis Utama",
     closeModal: "Tutup detail proyek",
     skillsHeading: "Keahlian & Arsitektur",
+    skillsSub:
+      "Pilih node teknologi untuk menelusuri aliran arsitektur, relasi antar-layanan, dan penerapannya di produksi.",
+    archFlowLabel: "Jalur Arsitektur Aktif",
+    connectedStackLabel: "Terhubung dengan",
+    usedInLabel: "Diterapkan pada",
     careerHeading: "Karier, Pendidikan & Sertifikasi",
     experienceSubheading: "Pengalaman Industri",
     educationSubheading: "Pendidikan Akademik",
@@ -178,6 +187,11 @@ export const uiStrings: Record<
     caseStudyHighlights: "Key Engineering Contributions",
     closeModal: "Close project details",
     skillsHeading: "Skills & Architecture",
+    skillsSub:
+      "Select any technology node to inspect its architectural data flow, connected services, and production usage.",
+    archFlowLabel: "Active Architecture Path",
+    connectedStackLabel: "Connected stack",
+    usedInLabel: "Deployed in",
     careerHeading: "Career, Education & Certifications",
     experienceSubheading: "Industry Experience",
     educationSubheading: "Academic Education",
