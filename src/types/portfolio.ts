@@ -268,7 +268,6 @@ export interface DeveloperProfile {
   easterEggHint: LocalizedText;
   defaultSkillHint: LocalizedText;
   buildNumber: string;
-  contactEmail: string;
   phoneDisplay: string;
   whatsappUrl: string;
   githubUrl: string;

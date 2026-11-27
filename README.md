@@ -1,6 +1,6 @@
 # Portofolio Gibran Rais Hilmy Iskandar
 
-Website portofolio dwibahasa (`ID` / `EN`) bergaya **Mobile-Native Web Experience** untuk **Gibran Rais Hilmy Iskandar** (Mobile, Backend & Full-Stack Developer — Semarang, Indonesia), dibangun menggunakan **Next.js (App Router SSG)**, **TypeScript**, **Tailwind CSS v4**, dan **Motion**.
+Website portofolio dwibahasa (`ID` / `EN`) bergaya **Mobile-Native Web Experience** untuk **Gibran Rais Hilmy Iskandar** (Mobile, Backend & Full-Stack Developer — Brebes, Indonesia), dibangun menggunakan **Next.js (App Router SSG)**, **TypeScript**, **Tailwind CSS v4**, dan **Motion**.
 
 ## Fitur Utama
 
@@ -8,7 +8,7 @@ Website portofolio dwibahasa (`ID` / `EN`) bergaya **Mobile-Native Web Experienc
 - **Dwibahasa Instan (`ID` / `EN`) & Tema Ambient Gelap/Terang**: Seluruh teks antarmuka, deskripsi studi kasus, keahlian, karier, hingga opsi pengembang mendukung Bahasa Indonesia dan Bahasa Inggris dengan persistensi `localStorage`.
 - **6 Proyek Interaktif + Material 3 Case Study Bottom Sheet**: Filter kategori proyek (*Mobile*, *Backend & Web*, *AI & Microservices*), simulasi layar ponsel sinkron, dan *Bottom Sheet* / Dialog Studi Kasus mendalam.
 - **Standar Rekayasa Mobile & Sistem**: Menampilkan *Engineering Vitals* (*Offline-First Sync*, *Clean MVVM*, *6 Sistem*, *IPK 3,68 & 3 Sertifikasi IBM*).
-- **Kontak Tanpa Hambatan**: Salin email 1-klik (`raishilmy0@gmail.com`), pintasan WhatsApp langsung, komposer pesan cepat (WhatsApp & Draft Email), serta *Easter Egg* **7 ketukan Nomor build** yang membuka sakelar **Tampilkan batas tata letak** (*Show layout bounds*).
+- **Kontak Terarah untuk HRD**: Tautan LinkedIn dan GitHub di bilah atas, unduhan langsung CV PDF (yang memuat kontak email resmi), pintasan WhatsApp langsung, komposer pesan cepat, serta *Easter Egg* **7 ketukan Nomor build** yang membuka sakelar **Tampilkan batas tata letak** (*Show layout bounds*).
 
 ## Struktur Data Konten (`Single Source of Truth`)
 

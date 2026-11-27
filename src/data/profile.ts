@@ -6,9 +6,9 @@ import type {
 
 export const developerProfile: DeveloperProfile = {
   fullName: "Gibran Rais Hilmy Iskandar",
-  shortMobileName: "Gibran R.H.I.",
+  shortMobileName: "Gibran",
   initials: "GR",
-  location: "Semarang, Indonesia",
+  location: "Brebes, Indonesia",
   availabilityBadge: {
     id: "Terbuka untuk Magang, Full-Time & Proyek Freelance",
     en: "Open for Internships, Full-Time & Freelance Projects",
@@ -22,8 +22,8 @@ export const developerProfile: DeveloperProfile = {
     en: "Apps that feel effortless on the thumb, resilient under the hood.",
   },
   heroDescription: {
-    id: "Gibran Rais Hilmy Iskandar — pengembang Mobile (Flutter), Backend, dan Web asal Semarang. Berpengalaman membangun aplikasi offline-first berarsitektur Clean MVVM serta sistem microservices dan AI.",
-    en: "Gibran Rais Hilmy Iskandar — Mobile (Flutter), Backend, and Web developer based in Semarang. Experienced in crafting offline-first Clean MVVM mobile apps, scalable microservices, and applied AI systems.",
+    id: "Gibran Rais Hilmy Iskandar — pengembang Mobile (Flutter), Backend, dan Web asal Brebes. Berpengalaman membangun aplikasi offline-first berarsitektur Clean MVVM serta sistem microservices dan AI.",
+    en: "Gibran Rais Hilmy Iskandar — Mobile (Flutter), Backend, and Web developer from Brebes, Indonesia. Experienced in crafting offline-first Clean MVVM mobile apps, scalable microservices, and applied AI systems.",
   },
   phoneDimensions: {
     widthDp: "360 dp",
@@ -34,8 +34,8 @@ export const developerProfile: DeveloperProfile = {
     en: "I engineer mobile apps that stay responsive and reliable, even on mid-range devices and low-connectivity field areas.",
   },
   aboutBioDetail: {
-    id: "Mahasiswa S1 Teknik Informatika semester 6 di Universitas Dian Nuswantoro (IPK 3,68/4,00 — Dean's List) dengan pengalaman magang industri membangun aplikasi kesehatan produksi serta sistem backend berkinerja tinggi.",
-    en: "6th-semester Informatics Engineering undergraduate at Dian Nuswantoro University (GPA 3.68/4.00 — Dean's List) with industry internship experience shipping production healthcare mobile apps and high-throughput backend systems.",
+    id: "Berasal dari Brebes dan saat ini menempuh S1 Teknik Informatika semester 6 di Universitas Dian Nuswantoro (IPK 3,68/4,00 — Dean's List), dengan pengalaman magang industri membangun aplikasi kesehatan produksi serta sistem backend berkinerja tinggi.",
+    en: "Originally from Brebes and currently a 6th-semester Informatics Engineering undergraduate at Dian Nuswantoro University (GPA 3.68/4.00 — Dean's List), with industry internship experience shipping production healthcare mobile apps and high-throughput backend systems.",
   },
   easterEggHint: {
     id: "Seperti di pengaturan Android: coba ketuk Nomor build 7 kali untuk membuka Opsi pengembang.",
@@ -46,7 +46,6 @@ export const developerProfile: DeveloperProfile = {
     en: "Tap any technology chip to see how I used it in real-world projects.",
   },
   buildNumber: "UDINUS.2026.06-R3",
-  contactEmail: "raishilmy0@gmail.com",
   phoneDisplay: "+62 821-3529-2904",
   whatsappUrl: "https://wa.me/6282135292904",
   githubUrl: "https://github.com/Braneee",
@@ -69,10 +68,10 @@ export const developerProfile: DeveloperProfile = {
       },
     },
     {
-      label: { id: "Domisili & kerja", en: "Location & mode" },
+      label: { id: "Domisili & kerja", en: "Domicile & work mode" },
       value: {
-        id: "Semarang, Indonesia · On-site / Hybrid / Remote",
-        en: "Semarang, Indonesia · On-site / Hybrid / Remote",
+        id: "Brebes, Indonesia · On-site / Hybrid / Remote",
+        en: "Brebes, Indonesia · On-site / Hybrid / Remote",
       },
     },
     {
@@ -88,24 +87,42 @@ export const developerProfile: DeveloperProfile = {
 export const heroSlides: HeroSlide[] = [
   {
     kind: "bars",
-    appTitle: { id: "STPI Mobile · Offline Sync", en: "STPI Mobile · Offline Sync" },
+    appTitle: {
+      id: "STPI Mobile · Offline Sync",
+      en: "STPI Mobile · Offline Sync",
+    },
     headline: { id: "100% Sinkron", en: "100% Synced" },
-    subline: { id: "Hive DB → Supabase Queue", en: "Hive DB → Supabase Queue" },
+    subline: {
+      id: "Hive DB → Supabase Queue",
+      en: "Hive DB → Supabase Queue",
+    },
     backgroundHex: "#FFFFFF",
     barHeightsPercent: [48, 72, 60, 92, 78],
   },
   {
     kind: "route",
-    appTitle: { id: "WarungKu POS · Scanner", en: "WarungKu POS · Scanner" },
+    appTitle: {
+      id: "WarungKu POS · Scanner",
+      en: "WarungKu POS · Scanner",
+    },
     headline: { id: "< 0,4 dtk", en: "< 0.4 sec" },
-    subline: { id: "Pindai Barcode → Keranjang", en: "Barcode Scan → Cart" },
+    subline: {
+      id: "Pindai Barcode → Keranjang",
+      en: "Barcode Scan → Cart",
+    },
     backgroundHex: "#EFE9DA",
   },
   {
     kind: "streak",
-    appTitle: { id: "Presensi AI · ArcFace", en: "Presence AI · ArcFace" },
+    appTitle: {
+      id: "Presensi AI · ArcFace",
+      en: "Presence AI · ArcFace",
+    },
     headline: { id: "Cosine Match", en: "Cosine Match" },
-    subline: { id: "Laravel 11 + Flask Engine", en: "Laravel 11 + Flask Engine" },
+    subline: {
+      id: "Laravel 11 + Flask Engine",
+      en: "Laravel 11 + Flask Engine",
+    },
     backgroundHex: "#E3E8F3",
   },
 ];

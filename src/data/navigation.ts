@@ -80,8 +80,7 @@ export const uiStrings: Record<
     certificationsSubheading: string;
     impactSubheading: string;
     aboutHeading: string;
-    copyEmail: string;
-    emailCopied: string;
+    cvContactNote: string;
     chatWhatsapp: string;
     quickMessageTitle: string;
     senderNameLabel: string;
@@ -91,7 +90,6 @@ export const uiStrings: Record<
     messageBodyLabel: string;
     messageBodyPlaceholder: string;
     sendViaWhatsapp: string;
-    sendViaEmail: string;
     buildNumberLabel: string;
     devActiveBadge: string;
     devOptionsTitle: string;
@@ -145,8 +143,7 @@ export const uiStrings: Record<
     certificationsSubheading: "Sertifikasi & Seminar Nasional",
     impactSubheading: "Sorotan Dampak Rekayasa",
     aboutHeading: "Tentang & Kontak",
-    copyEmail: "Salin email",
-    emailCopied: "Email tersalin!",
+    cvContactNote: "Kontak email resmi tercantum di dalam berkas CV (PDF).",
     chatWhatsapp: "WhatsApp langsung",
     quickMessageTitle: "Kirim Pesan Cepat",
     senderNameLabel: "Nama Anda",
@@ -161,7 +158,6 @@ export const uiStrings: Record<
     messageBodyPlaceholder:
       "Halo Gibran, kami tertarik mendiskusikan proyek / posisi developer...",
     sendViaWhatsapp: "Kirim via WhatsApp",
-    sendViaEmail: "Buka Draft Email",
     buildNumberLabel: "Nomor build",
     devActiveBadge: "Dev aktif",
     devOptionsTitle: "Opsi pengembang",
@@ -171,8 +167,7 @@ export const uiStrings: Record<
     unlockedDevToast: "Kamu sekarang developer! Opsi pengembang terbuka.",
     remainingTapsToast: (n) =>
       `Tinggal ${n} ketukan lagi untuk jadi developer.`,
-    footerBuiltNote:
-      "Dirancang mobile-first dari Semarang, Indonesia.",
+    footerBuiltNote: "Dirancang mobile-first · Brebes, Indonesia.",
   },
   en: {
     skipToContent: "Skip to main content",
@@ -216,8 +211,7 @@ export const uiStrings: Record<
     certificationsSubheading: "Certifications & National Seminars",
     impactSubheading: "Engineering Impact Highlights",
     aboutHeading: "About & Contact",
-    copyEmail: "Copy email",
-    emailCopied: "Email copied!",
+    cvContactNote: "Official email contact is provided inside the CV (PDF).",
     chatWhatsapp: "Chat on WhatsApp",
     quickMessageTitle: "Quick Message Composer",
     senderNameLabel: "Your name",
@@ -232,7 +226,6 @@ export const uiStrings: Record<
     messageBodyPlaceholder:
       "Hi Gibran, we would love to discuss a mobile/backend opportunity...",
     sendViaWhatsapp: "Send via WhatsApp",
-    sendViaEmail: "Open Email Draft",
     buildNumberLabel: "Build number",
     devActiveBadge: "Dev active",
     devOptionsTitle: "Developer options",
@@ -242,7 +235,6 @@ export const uiStrings: Record<
     unlockedDevToast: "You are now a developer! Developer options unlocked.",
     remainingTapsToast: (n) =>
       `${n} more ${n === 1 ? "tap" : "taps"} to become a developer.`,
-    footerBuiltNote:
-      "Engineered mobile-first in Semarang, Indonesia.",
+    footerBuiltNote: "Engineered mobile-first · Brebes, Indonesia.",
   },
 };

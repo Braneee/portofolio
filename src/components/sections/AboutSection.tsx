@@ -3,11 +3,9 @@
 import React, { useEffect, useState } from "react";
 import {
   BoundingBox,
-  Check,
   CheckCircle,
-  Copy,
   DownloadSimple,
-  EnvelopeSimple,
+  FilePdf,
   GithubLogo,
   LinkedinLogo,
   PaperPlaneTilt,
@@ -26,7 +24,6 @@ export function AboutSection() {
   const [statusToast, setStatusToast] = useState("");
   const [toastKey, setToastKey] = useState(0);
   const [viewportDp, setViewportDp] = useState<string>("—");
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   // Quick Message Composer state
   const [senderName, setSenderName] = useState("");
@@ -64,16 +61,6 @@ export function AboutSection() {
     }
   };
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(developerProfile.contactEmail);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2400);
-    } catch {
-      window.location.href = `mailto:${developerProfile.contactEmail}`;
-    }
-  };
-
   const buildComposedText = () => {
     const topic = t.topicOptions[selectedTopicIdx] ?? t.topicOptions[0];
     const intro = senderName.trim()
@@ -97,15 +84,6 @@ export function AboutSection() {
     );
   };
 
-  const handleSendEmailDraft = () => {
-    const topic = t.topicOptions[selectedTopicIdx] ?? t.topicOptions[0];
-    const subject = encodeURIComponent(
-      senderName.trim() ? `${topic} — ${senderName.trim()}` : topic
-    );
-    const body = encodeURIComponent(buildComposedText());
-    window.location.href = `mailto:${developerProfile.contactEmail}?subject=${subject}&body=${body}`;
-  };
-
   return (
     <section
       id="s-tentang"
@@ -119,7 +97,7 @@ export function AboutSection() {
       </h2>
 
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-[5vw]">
-        {/* Left Column: Identity Avatar + Philosophy + Quick Contact Buttons + Quick Composer */}
+        {/* Left Column: Identity Avatar + Philosophy + CV/WhatsApp Actions + Quick Composer */}
         <div className="space-y-6">
           <div data-bounds>
             {/* Personal Identity Row */}
@@ -153,26 +131,20 @@ export function AboutSection() {
               {developerProfile.aboutBioDetail[locale]}
             </p>
 
-            {/* Frictionless 1-Tap Recruiter Actions */}
+            {/* Recruiter Actions: CV PDF Primary + WhatsApp (No public email shown) */}
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-[10px] px-4 py-2.5 text-[14px] font-bold transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              <a
+                href={developerProfile.cvPdfPath}
+                download="CV-Gibran-Rais-Hilmy-Iskandar.pdf"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-[10px] px-4 py-2.5 text-[14px] font-bold no-underline transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 style={{
                   backgroundColor: "var(--ink)",
                   color: "var(--onink)",
                 }}
               >
-                {copiedEmail ? (
-                  <Check size={18} weight="bold" aria-hidden="true" />
-                ) : (
-                  <Copy size={18} weight="bold" aria-hidden="true" />
-                )}
-                <span>
-                  {copiedEmail ? t.emailCopied : t.copyEmail}
-                </span>
-              </button>
+                <DownloadSimple size={18} weight="bold" aria-hidden="true" />
+                <span>{t.downloadCv}</span>
+              </a>
 
               <a
                 href={developerProfile.whatsappUrl}
@@ -187,20 +159,11 @@ export function AboutSection() {
                 <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
                 <span>{t.chatWhatsapp}</span>
               </a>
-
-              <a
-                href={developerProfile.cvPdfPath}
-                download="CV-Gibran-Rais-Hilmy-Iskandar.pdf"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-[10px] px-4 py-2.5 text-[14px] font-bold text-[var(--ink)] no-underline transition-transform hover:scale-[1.02] active:scale-[0.98]"
-                style={{
-                  backgroundColor: "var(--glass)",
-                  boxShadow: "inset 0 0 0 1px var(--glass-border)",
-                }}
-              >
-                <DownloadSimple size={18} weight="bold" aria-hidden="true" />
-                <span>CV PDF</span>
-              </a>
             </div>
+
+            <p className="mt-3 text-[13px] font-medium text-[var(--mut)]">
+              {t.cvContactNote}
+            </p>
           </div>
 
           {/* Quick Message Composer Form */}
@@ -284,7 +247,7 @@ export function AboutSection() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="pt-1">
               <button
                 type="submit"
                 className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] px-4 py-2.5 text-[14px] font-bold transition-transform active:scale-[0.98]"
@@ -295,19 +258,6 @@ export function AboutSection() {
               >
                 <PaperPlaneTilt size={17} weight="bold" aria-hidden="true" />
                 <span>{t.sendViaWhatsapp}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleSendEmailDraft}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] px-4 py-2.5 text-[14px] font-bold text-[var(--ink)] transition-transform active:scale-[0.98]"
-                style={{
-                  backgroundColor: "var(--bg)",
-                  boxShadow: "inset 0 0 0 1px var(--glass-border)",
-                }}
-              >
-                <EnvelopeSimple size={17} weight="bold" aria-hidden="true" />
-                <span>{t.sendViaEmail}</span>
               </button>
             </div>
           </form>
@@ -449,7 +399,7 @@ export function AboutSection() {
         </div>
       </div>
 
-      {/* Clean Footer */}
+      {/* Clean Footer (No public email shown; directs to GitHub, LinkedIn & CV PDF) */}
       <footer
         data-bounds
         className="mt-16 flex flex-col items-start justify-between gap-4 pt-6 text-[13.5px] text-[var(--mut)] sm:mt-20 sm:flex-row sm:items-center"
@@ -484,11 +434,12 @@ export function AboutSection() {
           </a>
 
           <a
-            href={`mailto:${developerProfile.contactEmail}`}
+            href={developerProfile.cvPdfPath}
+            download="CV-Gibran-Rais-Hilmy-Iskandar.pdf"
             className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink)] no-underline hover:text-[var(--hl)]"
           >
-            <EnvelopeSimple size={16} weight="bold" aria-hidden="true" />
-            <span>{developerProfile.contactEmail}</span>
+            <FilePdf size={16} weight="bold" aria-hidden="true" />
+            <span>CV PDF</span>
           </a>
         </div>
       </footer>

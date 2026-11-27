@@ -3,11 +3,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
+  Briefcase,
   DownloadSimple,
-  GithubLogo,
-  LinkedinLogo,
-  MapPin,
-  EnvelopeSimple,
 } from "@phosphor-icons/react";
 import {
   developerProfile,
@@ -120,16 +117,13 @@ export function HeroSection() {
               boxShadow: "inset 0 0 0 1px var(--glass-border)",
             }}
           >
-            <MapPin
+            <Briefcase
               size={15}
               weight="bold"
               className="shrink-0 text-[var(--hl)]"
               aria-hidden="true"
             />
-            <span>
-              {developerProfile.location} ·{" "}
-              {developerProfile.availabilityBadge[locale]}
-            </span>
+            <span>{developerProfile.availabilityBadge[locale]}</span>
           </div>
 
           <h1 className="text-[clamp(33px,7.8vw,68px)] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--ink)]">
@@ -262,59 +256,15 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Ecosystem Links + Mobile/Systems Engineering Vitals Strip (Below Hero) */}
+      {/* Mobile & Systems Engineering Vitals Strip (Below Hero) */}
       <div
         data-bounds
         className="mt-12 pt-8 sm:mt-14"
         style={{ borderTop: "1px solid rgba(var(--ir), 0.14)" }}
       >
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--mut)]">
-            {t.vitalsEyebrow}
-          </span>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={developerProfile.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[13px] font-semibold text-[var(--ink)] no-underline transition-transform active:scale-[0.98]"
-              style={{
-                backgroundColor: "var(--glass)",
-                boxShadow: "inset 0 0 0 1px var(--glass-border)",
-              }}
-            >
-              <GithubLogo size={17} weight="bold" aria-hidden="true" />
-              <span>GitHub</span>
-            </a>
-
-            <a
-              href={developerProfile.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[13px] font-semibold text-[var(--ink)] no-underline transition-transform active:scale-[0.98]"
-              style={{
-                backgroundColor: "var(--glass)",
-                boxShadow: "inset 0 0 0 1px var(--glass-border)",
-              }}
-            >
-              <LinkedinLogo size={17} weight="bold" aria-hidden="true" />
-              <span>LinkedIn</span>
-            </a>
-
-            <a
-              href={`mailto:${developerProfile.contactEmail}`}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[13px] font-semibold text-[var(--ink)] no-underline transition-transform active:scale-[0.98]"
-              style={{
-                backgroundColor: "var(--glass)",
-                boxShadow: "inset 0 0 0 1px var(--glass-border)",
-              }}
-            >
-              <EnvelopeSimple size={17} weight="bold" aria-hidden="true" />
-              <span>{developerProfile.contactEmail}</span>
-            </a>
-          </div>
-        </div>
+        <span className="mb-4 block text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--mut)]">
+          {t.vitalsEyebrow}
+        </span>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {engineeringVitals.map((vital) => (

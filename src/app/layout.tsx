@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: developerProfile.heroDescription.id,
   keywords: [
     developerProfile.fullName,
-    "Mobile Developer Semarang",
+    "Mobile Developer Brebes",
     "Flutter Developer Indonesia",
     "Backend Developer",
     "Laravel",
@@ -66,11 +66,9 @@ const personJsonLd = {
   name: developerProfile.fullName,
   jobTitle: developerProfile.roleTitle.en,
   description: developerProfile.heroDescription.en,
-  email: `mailto:${developerProfile.contactEmail}`,
-  telephone: "+6282135292904",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Semarang",
+    addressLocality: "Brebes",
     addressCountry: "ID",
   },
   alumniOf: {
