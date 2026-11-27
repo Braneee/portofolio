@@ -49,9 +49,9 @@ function TechBrandLogo({
 }: {
   iconKey: SkillIconKey;
   size?: number;
-  color?: string;
+  color: string;
 }) {
-  const style = color ? { color } : undefined;
+  const style = { color };
   switch (iconKey) {
     case "flutter":
       return <SiFlutter size={size} style={style} aria-hidden="true" />;
@@ -107,14 +107,37 @@ function TechBrandLogo({
   }
 }
 
+const TIER_ACCENTS: Record<ArchTierId, string> = {
+  tampilan: "#29B6F6",
+  logika: "#F59E0B",
+  data: "#10B981",
+};
+
 function TierGlyph({ id }: { id: ArchTierId }) {
+  const color = TIER_ACCENTS[id];
   switch (id) {
     case "tampilan":
-      return <DeviceMobile size={18} weight="bold" aria-hidden="true" />;
+      return (
+        <DeviceMobile
+          size={18}
+          weight="bold"
+          style={{ color }}
+          aria-hidden="true"
+        />
+      );
     case "logika":
-      return <Cpu size={18} weight="bold" aria-hidden="true" />;
+      return (
+        <Cpu size={18} weight="bold" style={{ color }} aria-hidden="true" />
+      );
     case "data":
-      return <Database size={18} weight="bold" aria-hidden="true" />;
+      return (
+        <Database
+          size={18}
+          weight="bold"
+          style={{ color }}
+          aria-hidden="true"
+        />
+      );
   }
 }
 
@@ -127,12 +150,6 @@ function ArchitectureFlowDiagram({
   brandHex: string;
   reducedMotion: boolean;
 }) {
-  const tiers: { id: ArchTierId; shortLabel: string }[] = [
-    { id: "tampilan", shortLabel: "UI / Client" },
-    { id: "logika", shortLabel: "API / Worker" },
-    { id: "data", shortLabel: "Data / AI" },
-  ];
-
   const isUIActive = activeTiers.includes("tampilan");
   const isLogicActive = activeTiers.includes("logika");
   const isDataActive = activeTiers.includes("data");
@@ -140,22 +157,29 @@ function ArchitectureFlowDiagram({
   const bridgeLeftActive = isUIActive && (isLogicActive || isDataActive);
   const bridgeRightActive = isDataActive && (isLogicActive || isUIActive);
 
+  const pulseColor = brandHex === "var(--ink)" ? "var(--hl)" : brandHex;
+
   return (
     <div className="grid grid-cols-[auto_1fr_auto_1fr_auto] items-center gap-1.5 sm:gap-2">
       {/* Node 1: UI */}
       <div
-        className={`flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[11.5px] font-bold transition-colors duration-300 ${
+        className={`flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[11.5px] font-bold transition-all duration-300 ${
           isUIActive
-            ? "bg-[var(--ink)] text-[var(--onink)]"
+            ? "bg-[var(--ind)] text-[var(--ink)] shadow-[inset_0_0_0_1px_var(--hl)]"
             : "bg-[var(--bg)] text-[var(--mut)] opacity-55"
         }`}
       >
-        <DeviceMobile size={14} weight="bold" aria-hidden="true" />
-        <span>{tiers[0].shortLabel}</span>
+        <DeviceMobile
+          size={14}
+          weight="bold"
+          style={{ color: TIER_ACCENTS.tampilan }}
+          aria-hidden="true"
+        />
+        <span>UI / Client</span>
       </div>
 
       {/* Conduit 1 -> 2 */}
-      <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-[var(--mut)]/25">
+      <div className="relative h-[2.5px] w-full overflow-hidden rounded-full bg-[var(--mut)]/25">
         {bridgeLeftActive && (
           <motion.span
             initial={{ x: "-100%" }}
@@ -166,25 +190,30 @@ function ArchitectureFlowDiagram({
                 : { duration: 1.5, repeat: Infinity, ease: "linear" }
             }
             className="absolute inset-y-0 w-2/3 rounded-full"
-            style={{ backgroundColor: brandHex }}
+            style={{ backgroundColor: pulseColor }}
           />
         )}
       </div>
 
       {/* Node 2: Logic */}
       <div
-        className={`flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[11.5px] font-bold transition-colors duration-300 ${
+        className={`flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[11.5px] font-bold transition-all duration-300 ${
           isLogicActive
-            ? "bg-[var(--ink)] text-[var(--onink)]"
+            ? "bg-[var(--ind)] text-[var(--ink)] shadow-[inset_0_0_0_1px_var(--hl)]"
             : "bg-[var(--bg)] text-[var(--mut)] opacity-55"
         }`}
       >
-        <Cpu size={14} weight="bold" aria-hidden="true" />
-        <span>{tiers[1].shortLabel}</span>
+        <Cpu
+          size={14}
+          weight="bold"
+          style={{ color: TIER_ACCENTS.logika }}
+          aria-hidden="true"
+        />
+        <span>API / Worker</span>
       </div>
 
       {/* Conduit 2 -> 3 */}
-      <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-[var(--mut)]/25">
+      <div className="relative h-[2.5px] w-full overflow-hidden rounded-full bg-[var(--mut)]/25">
         {bridgeRightActive && (
           <motion.span
             initial={{ x: "-100%" }}
@@ -200,21 +229,26 @@ function ArchitectureFlowDiagram({
                   }
             }
             className="absolute inset-y-0 w-2/3 rounded-full"
-            style={{ backgroundColor: brandHex }}
+            style={{ backgroundColor: pulseColor }}
           />
         )}
       </div>
 
       {/* Node 3: Data */}
       <div
-        className={`flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[11.5px] font-bold transition-colors duration-300 ${
+        className={`flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[11.5px] font-bold transition-all duration-300 ${
           isDataActive
-            ? "bg-[var(--ink)] text-[var(--onink)]"
+            ? "bg-[var(--ind)] text-[var(--ink)] shadow-[inset_0_0_0_1px_var(--hl)]"
             : "bg-[var(--bg)] text-[var(--mut)] opacity-55"
         }`}
       >
-        <Database size={14} weight="bold" aria-hidden="true" />
-        <span>{tiers[2].shortLabel}</span>
+        <Database
+          size={14}
+          weight="bold"
+          style={{ color: TIER_ACCENTS.data }}
+          aria-hidden="true"
+        />
+        <span>Data / AI</span>
       </div>
     </div>
   );
@@ -236,7 +270,6 @@ export function SkillsSection() {
   }, []);
 
   const [selectedId, setSelectedId] = useState<SkillIconKey>("flutter");
-  const [hoveredId, setHoveredId] = useState<SkillIconKey | null>(null);
 
   const activeSkill =
     allSkillsMap.get(selectedId) ?? skillArchitectureLayers[0].skills[0];
@@ -245,6 +278,9 @@ export function SkillsSection() {
     () => new Set<SkillIconKey>(activeSkill.companions),
     [activeSkill]
   );
+
+  const activePulseHex =
+    activeSkill.brandHex === "var(--ink)" ? "var(--hl)" : activeSkill.brandHex;
 
   return (
     <section
@@ -260,11 +296,11 @@ export function SkillsSection() {
         </p>
       </div>
 
-      {/* Architecture Workbench: 3-Tier Interactive Graph + Sticky Node Inspector */}
+      {/* Unified Architecture Workbench: Identical card surfaces + Vivid Brand Icons */}
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.18fr_0.82fr] lg:gap-7">
         {/* Left on Desktop / Second on Mobile: 3-Tier Clean Architecture Graph */}
         <div className="order-2 relative space-y-3.5 lg:order-1">
-          {/* Vertical Signal Bus Conduit (Desktop & Tablet) */}
+          {/* Vertical Signal Bus Conduit */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute bottom-10 left-[23px] top-10 hidden w-[2px] overflow-hidden rounded-full bg-[var(--mut)]/20 sm:block"
@@ -281,7 +317,7 @@ export function SkillsSection() {
                     : { duration: 2.1, repeat: Infinity, ease: "linear" }
                 }
                 className="block h-1/3 w-full rounded-full"
-                style={{ backgroundColor: activeSkill.brandHex }}
+                style={{ backgroundColor: activePulseHex }}
               />
             )}
           </div>
@@ -304,9 +340,9 @@ export function SkillsSection() {
                 }}
                 className="relative rounded-[16px] p-4 transition-shadow duration-300 sm:p-5"
                 style={{
-                  backgroundColor: layer.surfaceCssVar,
+                  backgroundColor: "var(--glass)",
                   boxShadow: isTierEngaged
-                    ? "inset 0 0 0 1.5px rgba(var(--ir), 0.28)"
+                    ? "inset 0 0 0 1.5px rgba(var(--ir), 0.24)"
                     : "inset 0 0 0 1px var(--glass-border)",
                 }}
               >
@@ -314,11 +350,11 @@ export function SkillsSection() {
                 <div className="mb-3.5 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className={`grid h-8 w-8 shrink-0 place-items-center rounded-[8px] transition-colors duration-300 ${
-                        isTierEngaged
-                          ? "bg-[var(--ink)] text-[var(--onink)]"
-                          : "bg-[var(--glass)] text-[var(--mut)]"
-                      }`}
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px]"
+                      style={{
+                        backgroundColor: "var(--bg)",
+                        boxShadow: "inset 0 0 0 1px var(--glass-border)",
+                      }}
                     >
                       <TierGlyph id={layer.id} />
                     </span>
@@ -333,14 +369,11 @@ export function SkillsSection() {
                   </div>
                 </div>
 
-                {/* Technology Nodes */}
+                {/* Technology Nodes — Always Full Brand Color */}
                 <div className="flex flex-wrap gap-2">
                   {layer.skills.map((chip) => {
                     const isSelected = chip.id === selectedId;
                     const isCompanion = companionSet.has(chip.id);
-                    const isHovered = hoveredId === chip.id;
-                    const showBrandTint =
-                      isSelected || isCompanion || isHovered;
 
                     return (
                       <motion.button
@@ -348,24 +381,23 @@ export function SkillsSection() {
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => setSelectedId(chip.id)}
-                        onMouseEnter={() => setHoveredId(chip.id)}
-                        onMouseLeave={() => setHoveredId(null)}
+                        whileHover={
+                          prefersReducedMotion ? undefined : { y: -2 }
+                        }
                         whileTap={
                           prefersReducedMotion ? undefined : { scale: 0.96 }
                         }
-                        className={`relative inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-[10px] px-3 py-2 text-[13.5px] font-semibold transition-colors duration-200 sm:px-3.5 sm:text-[14px] ${
+                        className={`relative inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-[10px] px-3 py-2 text-[13.5px] transition-colors duration-200 sm:px-3.5 sm:text-[14px] ${
                           isSelected
-                            ? "text-[var(--onink)]"
-                            : "text-[var(--ink)]"
+                            ? "font-bold text-[var(--ink)]"
+                            : "font-semibold text-[var(--ink)]"
                         }`}
                         style={
                           !isSelected
                             ? {
-                                backgroundColor: isCompanion
-                                  ? "rgba(var(--ir), 0.1)"
-                                  : "var(--glass)",
+                                backgroundColor: "var(--bg)",
                                 boxShadow: isCompanion
-                                  ? `inset 0 0 0 1px ${chip.brandHex}80`
+                                  ? "inset 0 0 0 1.5px var(--hl)"
                                   : "inset 0 0 0 1px var(--glass-border)",
                               }
                             : undefined
@@ -384,21 +416,18 @@ export function SkillsSection() {
                                   }
                             }
                             className="absolute inset-0 rounded-[10px]"
-                            style={{ backgroundColor: "var(--ink)" }}
+                            style={{
+                              backgroundColor: "var(--ind)",
+                              boxShadow: "inset 0 0 0 1.5px var(--hl)",
+                            }}
                           />
                         )}
 
                         <span className="relative z-10 flex items-center justify-center">
                           <TechBrandLogo
                             iconKey={chip.id}
-                            size={16}
-                            color={
-                              isSelected
-                                ? undefined
-                                : showBrandTint
-                                  ? chip.brandHex
-                                  : undefined
-                            }
+                            size={17}
+                            color={chip.brandHex}
                           />
                         </span>
                         <span className="relative z-10">{chip.name}</span>
@@ -439,12 +468,12 @@ export function SkillsSection() {
                   className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px]"
                   style={{
                     backgroundColor: "var(--bg)",
-                    boxShadow: `inset 0 0 0 1.5px ${activeSkill.brandHex}66`,
+                    boxShadow: "inset 0 0 0 1.5px var(--glass-border)",
                   }}
                 >
                   <TechBrandLogo
                     iconKey={activeSkill.id}
-                    size={24}
+                    size={25}
                     color={activeSkill.brandHex}
                   />
                 </div>
@@ -460,7 +489,10 @@ export function SkillsSection() {
               </div>
 
               {/* Animated 3-Tier Data Flow Schematic */}
-              <div className="mt-4 pt-3.5" style={{ borderTop: "1px solid rgba(var(--ir), 0.12)" }}>
+              <div
+                className="mt-4 pt-3.5"
+                style={{ borderTop: "1px solid rgba(var(--ir), 0.12)" }}
+              >
                 <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--mut)]">
                   {t.archFlowLabel}
                 </span>
@@ -476,11 +508,16 @@ export function SkillsSection() {
                 {activeSkill.usageProof[locale]}
               </p>
 
-              {/* Connected Companion Nodes (Interactive Jump Links!) */}
+              {/* Connected Companion Nodes */}
               {activeSkill.companions.length > 0 && (
                 <div className="mt-4">
                   <span className="mb-2 flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.05em] text-[var(--mut)]">
-                    <GitMerge size={14} weight="bold" aria-hidden="true" />
+                    <GitMerge
+                      size={14}
+                      weight="bold"
+                      className="text-[var(--hl)]"
+                      aria-hidden="true"
+                    />
                     <span>{t.connectedStackLabel}</span>
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -500,7 +537,7 @@ export function SkillsSection() {
                         >
                           <TechBrandLogo
                             iconKey={comp.id}
-                            size={13}
+                            size={14}
                             color={comp.brandHex}
                           />
                           <span>{comp.name}</span>
@@ -512,7 +549,10 @@ export function SkillsSection() {
               )}
 
               {/* Deployed In Projects Badges */}
-              <div className="mt-4 pt-3.5" style={{ borderTop: "1px solid rgba(var(--ir), 0.12)" }}>
+              <div
+                className="mt-4 pt-3.5"
+                style={{ borderTop: "1px solid rgba(var(--ir), 0.12)" }}
+              >
                 <span className="mb-2 block text-[11.5px] font-bold uppercase tracking-[0.05em] text-[var(--mut)]">
                   {t.usedInLabel}
                 </span>
@@ -526,7 +566,11 @@ export function SkillsSection() {
                       style={{ backgroundColor: "var(--em)" }}
                     >
                       <span>{projName}</span>
-                      <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                      <ArrowUpRight
+                        size={13}
+                        weight="bold"
+                        aria-hidden="true"
+                      />
                     </button>
                   ))}
                 </div>

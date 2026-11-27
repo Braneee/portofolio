@@ -9,12 +9,12 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       id: "Presentasi lintas perangkat, manajemen state & interaksi",
       en: "Cross-device presentation, reactive state & interaction",
     },
-    surfaceCssVar: "var(--l1)",
+    surfaceCssVar: "var(--glass)",
     skills: [
       {
         id: "flutter",
         name: "Flutter",
-        brandHex: "#38BDF8",
+        brandHex: "#29B6F6",
         archRole: {
           id: "SDK Antarmuka Lintas Platform",
           en: "Cross-Platform Mobile UI SDK",
@@ -30,7 +30,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "dart",
         name: "Dart",
-        brandHex: "#0175C2",
+        brandHex: "#00B4AB",
         archRole: {
           id: "Bahasa Klien Bertipe Ketat",
           en: "Sound Null-Safe Client Language",
@@ -46,7 +46,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "riverpod",
         name: "Riverpod & MVVM",
-        brandHex: "#818CF8",
+        brandHex: "#6366F1",
         archRole: {
           id: "State Reaktif & Clean Architecture",
           en: "Reactive State & Clean Architecture",
@@ -62,7 +62,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "nextjs",
         name: "Next.js",
-        brandHex: "#94A3B8",
+        brandHex: "var(--ink)",
         archRole: {
           id: "Framework Web App Router",
           en: "React App Router Framework",
@@ -78,7 +78,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "react",
         name: "React",
-        brandHex: "#61DAFB",
+        brandHex: "#06B6D4",
         archRole: {
           id: "Pustaka Antarmuka Deklaratif",
           en: "Declarative Component Library",
@@ -110,7 +110,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "tailwindcss",
         name: "Tailwind CSS",
-        brandHex: "#06B6D4",
+        brandHex: "#14B8A6",
         archRole: {
           id: "Sistem Token Desain Responsif",
           en: "Design-Token Utility System",
@@ -133,7 +133,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       id: "Orkestrasi REST API, microservices, antrean worker & kontainer",
       en: "REST APIs, microservices, async worker queues & containers",
     },
-    surfaceCssVar: "var(--l2)",
+    surfaceCssVar: "var(--glass)",
     skills: [
       {
         id: "laravel",
@@ -154,7 +154,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "php",
         name: "PHP",
-        brandHex: "#777BB4",
+        brandHex: "#8B8FDB",
         archRole: {
           id: "Pemrosesan Transaksi Backend",
           en: "Transactional Server Runtime",
@@ -170,7 +170,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "django",
         name: "Django REST",
-        brandHex: "#44B78B",
+        brandHex: "#10B981",
         archRole: {
           id: "Backend API Trafik Tinggi",
           en: "High-Concurrency API Engine",
@@ -186,7 +186,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "flask",
         name: "Flask",
-        brandHex: "#CBD5E1",
+        brandHex: "#38BDF8",
         archRole: {
           id: "Microservice Inferensi AI",
           en: "AI Inference Microservice",
@@ -202,7 +202,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "python",
         name: "Python",
-        brandHex: "#3776AB",
+        brandHex: "#EAB308",
         archRole: {
           id: "Bahasa Sistem Backend & AI",
           en: "Backend & Machine Learning Core",
@@ -218,7 +218,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "celery",
         name: "Celery",
-        brandHex: "#37814A",
+        brandHex: "#22C55E",
         archRole: {
           id: "Worker Tugas Terdistribusi",
           en: "Distributed Background Worker",
@@ -273,12 +273,12 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       id: "Persistensi offline-first, basis data relasional/NoSQL & deep learning",
       en: "Offline-first persistence, SQL/NoSQL stores & deep learning",
     },
-    surfaceCssVar: "var(--l3)",
+    surfaceCssVar: "var(--glass)",
     skills: [
       {
         id: "supabase",
         name: "Supabase",
-        brandHex: "#3ECF8E",
+        brandHex: "#10B981",
         archRole: {
           id: "Sinkronisasi Cloud & Auth",
           en: "Cloud Sync & Postgres BaaS",
@@ -294,7 +294,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "hive-sqlite",
         name: "SQLite & Hive DB",
-        brandHex: "#38BDF8",
+        brandHex: "#0EA5E9",
         archRole: {
           id: "Penyimpanan Lokal Offline-First",
           en: "Offline-First Device Storage",
@@ -310,7 +310,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "postgresql",
         name: "PostgreSQL",
-        brandHex: "#4169E1",
+        brandHex: "#3B82F6",
         archRole: {
           id: "Basis Data Relasional ACID",
           en: "Primary ACID Relational DB",
@@ -326,7 +326,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "mysql",
         name: "MySQL",
-        brandHex: "#4479A1",
+        brandHex: "#F59E0B",
         archRole: {
           id: "Penyimpanan SQL Transaksional",
           en: "Transactional SQL Engine",
@@ -342,7 +342,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "redis",
         name: "Redis & MongoDB",
-        brandHex: "#DC382D",
+        brandHex: "#EF4444",
         archRole: {
           id: "Cache Memori & Dokumen NoSQL",
           en: "In-Memory Cache & NoSQL Store",
@@ -374,7 +374,7 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
       {
         id: "langchain",
         name: "LangChain & RAG",
-        brandHex: "#2DD4BF",
+        brandHex: "#14B8A6",
         archRole: {
           id: "Orkestrasi Agen AI & LLM",
           en: "RAG Pipelines & AI Agents",
