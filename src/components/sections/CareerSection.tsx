@@ -718,6 +718,9 @@ export function CareerSection() {
                   key={activeCert.id}
                   type="button"
                   onClick={() => setZoomedCert(true)}
+                  data-cursor-label="Perbesar 🔍"
+                  data-cursor-label-id="Perbesar 🔍"
+                  data-cursor-label-en="Zoom In 🔍"
                   aria-label={`${t.zoomCertificate}: ${activeCert.title}`}
                   initial={
                     prefersReducedMotion

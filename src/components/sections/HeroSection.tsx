@@ -144,7 +144,12 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="grid place-items-center lg:justify-self-end lg:pr-3">
+        <div
+          data-cursor-label="Tap Layar ⟳"
+          data-cursor-label-id="Tap Layar ⟳"
+          data-cursor-label-en="Tap Screen ⟳"
+          className="grid place-items-center lg:justify-self-end lg:pr-3"
+        >
           <PhoneFrame
             size="hero"
             widthDpLabel={developerProfile.phoneDimensions.widthDp}

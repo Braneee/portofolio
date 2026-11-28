@@ -376,6 +376,40 @@ a:focus-visible {
   }
 }
 
+/* Custom Velocity Arrow Cursor — Desktop Fine-Pointer Only */
+@media (hover: hover) and (pointer: fine) {
+  html[data-custom-cursor="true"],
+  html[data-custom-cursor="true"] *,
+  html[data-custom-cursor="true"] *::before,
+  html[data-custom-cursor="true"] *::after {
+    cursor: none !important;
+  }
+}
+
+.cursor-click-ripple {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 9999px;
+  border-width: 1.5px;
+  border-style: solid;
+  pointer-events: none;
+  animation: cursorRippleOut 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cursorRippleOut {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
 /* Android Developer Options: Show Layout Bounds */
 html[data-layout-bounds="true"] [data-bounds] {
   outline: 1px dashed rgba(236, 72, 153, 0.65);

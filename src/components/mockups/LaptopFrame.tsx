@@ -187,6 +187,9 @@ export function LaptopFrame({ windowUrl, children }: LaptopFrameProps) {
             <button
               type="button"
               onClick={cycleThermalMode}
+              data-cursor-label="Mode Fn+Q ⚡"
+              data-cursor-label-id="Mode Fn+Q ⚡"
+              data-cursor-label-en="Fn+Q Mode ⚡"
               title={`Fn+Q: ${currentMode.label}`}
               aria-label={`Ganti warna lampu Fn+Q Lenovo LOQ (${currentMode.label})`}
               className="grid h-[14px] w-[14px] cursor-pointer place-items-center rounded-full border border-white/25 bg-[#181C25] transition-transform hover:scale-110 sm:h-[16px] sm:w-[16px]"

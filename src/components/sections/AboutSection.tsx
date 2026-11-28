@@ -296,6 +296,9 @@ export function AboutSection() {
             <button
               type="button"
               onClick={handleBuildNumberTap}
+              data-cursor-label="Ketuk 7x"
+              data-cursor-label-id="Ketuk 7x"
+              data-cursor-label-en="Tap 7x"
               className="flex min-h-[58px] w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors duration-150 active:bg-[#7F8FF2]/20 sm:px-[22px] sm:py-[15px]"
               style={{ borderTop: "1px solid rgba(var(--ir), 0.1)" }}
             >

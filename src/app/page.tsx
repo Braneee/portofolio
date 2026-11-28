@@ -1,5 +1,6 @@
 import React from "react";
 import { PortfolioShellProvider } from "@/components/chrome/PortfolioShellProvider";
+import { CustomCursor } from "@/components/chrome/CustomCursor";
 import { ParallaxFrames } from "@/components/chrome/ParallaxFrames";
 import { TopChrome } from "@/components/chrome/TopChrome";
 import { MaterialNav } from "@/components/chrome/MaterialNav";
@@ -19,6 +20,7 @@ export default function HomePage() {
         Lewati ke konten utama
       </a>
 
+      <CustomCursor />
       <ParallaxFrames />
       <TopChrome />
 
