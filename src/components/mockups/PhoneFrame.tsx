@@ -11,6 +11,14 @@ interface PhoneFrameProps {
   ariaLabel?: string;
 }
 
+/**
+ * Samsung Galaxy A73 5G (Awesome Gray) Hardware Frame
+ * - 6.7" 20:9 Flat Super AMOLED+ Infinity-O proportion
+ * - Slim 3-sided bezels + subtle A-series bottom chin
+ * - Centered Infinity-O selfie punch-hole + top micro earpiece slit
+ * - Right-edge physical Volume Rocker & Side Power Key
+ * - Subtle One UI 5G status bar & bottom gesture pill
+ */
 export function PhoneFrame({
   children,
   size = "hero",
@@ -21,8 +29,8 @@ export function PhoneFrame({
 }: PhoneFrameProps) {
   const sizeClasses =
     size === "hero"
-      ? "w-[min(224px,62vw)] h-[min(460px,126vw)] sm:w-[244px] sm:h-[516px] lg:w-[252px] lg:h-[544px]"
-      : "w-[min(204px,58vw)] h-[min(392px,112vw)] sm:w-[224px] sm:h-[452px] lg:w-[234px] lg:h-[486px]";
+      ? "w-[min(216px,60vw)] h-[min(458px,127vw)] sm:w-[238px] sm:h-[508px] lg:w-[246px] lg:h-[528px]"
+      : "w-[min(198px,56vw)] h-[min(410px,115vw)] sm:w-[218px] sm:h-[456px] lg:w-[228px] lg:h-[478px]";
 
   const interactiveProps = onClick
     ? {
@@ -59,32 +67,68 @@ export function PhoneFrame({
         </i>
       )}
 
-      <div
-        {...interactiveProps}
-        className={`${sizeClasses} relative overflow-hidden rounded-[32px] border-[7px] bg-white transition-transform duration-200 sm:rounded-[36px] sm:border-[8px] ${
-          onClick
-            ? "cursor-pointer select-none active:scale-[0.985] focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[var(--hl)]"
-            : ""
-        }`}
-        style={{
-          borderColor: "var(--bez)",
-          boxShadow: "0 28px 58px rgba(0, 0, 0, 0.24)",
-        }}
-      >
-        {/* Front camera punch-hole */}
+      <div className="relative">
+        {/* Right-edge Samsung Physical Volume Rocker & Power Side Key */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[8px] z-20 h-[9px] w-[9px] -translate-x-1/2 rounded-full sm:top-[9px] sm:h-[10px] sm:w-[10px]"
-          style={{ backgroundColor: "var(--bez)" }}
+          className="pointer-events-none absolute -right-[3px] top-[74px] h-[42px] w-[3px] rounded-r-[2px] bg-[#4A505E] sm:top-[90px] sm:h-[50px]"
         />
-
-        {children}
-
-        {/* Subtle Android gesture navigation pill */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[6px] left-1/2 z-20 h-[3.5px] w-[64px] -translate-x-1/2 rounded-full bg-[#1A2234]/20"
+          className="pointer-events-none absolute -right-[3px] top-[128px] h-[22px] w-[3px] rounded-r-[2px] bg-[#4A505E] sm:top-[154px] sm:h-[25px]"
         />
+
+        {/* Awesome Gray Brushed Metallic Outer Frame */}
+        <div
+          {...interactiveProps}
+          className={`rounded-[24px] p-[2.5px] transition-transform duration-200 sm:rounded-[26px] ${
+            onClick
+              ? "cursor-pointer select-none active:scale-[0.985] focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[var(--hl)]"
+              : ""
+          }`}
+          style={{
+            background:
+              "linear-gradient(145deg, #5A6170 0%, #373C47 52%, #262A33 100%)",
+            boxShadow: "0 28px 58px rgba(0, 0, 0, 0.3)",
+          }}
+        >
+          {/* Inner AMOLED Black Bezel (Slim top/sides + subtle bottom chin) */}
+          <div
+            className={`${sizeClasses} flex flex-col rounded-[22px] bg-[#0B0D12] px-[4px] pb-[7px] pt-[4px] sm:rounded-[24px] sm:px-[4.5px] sm:pb-[8px] sm:pt-[4.5px]`}
+          >
+            {/* Top Micro Earpiece Speaker Slit */}
+            <span
+              aria-hidden="true"
+              className="mx-auto mb-[1.5px] h-[1.5px] w-[28px] shrink-0 rounded-full bg-white/20"
+            />
+
+            {/* Flat 20:9 Super AMOLED+ Screen Surface */}
+            <div className="relative flex-1 overflow-hidden rounded-[18px] bg-white sm:rounded-[19px]">
+              {/* Centered Infinity-O Selfie Camera Punch-Hole */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-[6px] z-30 h-[8px] w-[8px] -translate-x-1/2 rounded-full bg-[#090B10] ring-1 ring-black/20 sm:h-[9px] sm:w-[9px]"
+              />
+
+              {/* Subtle One UI Status Bar */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between px-3.5 pt-[5px] text-[8.5px] font-bold tracking-[-0.01em] text-[#1A2234]/70 sm:text-[9.5px]"
+              >
+                <span>09:41</span>
+                <span>5G · 98%</span>
+              </div>
+
+              {children}
+
+              {/* Samsung One UI Gesture Navigation Pill */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[5px] left-1/2 z-20 h-[3px] w-[56px] -translate-x-1/2 rounded-full bg-[#1A2234]/25"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
