@@ -90,17 +90,6 @@ export type LaptopProjectScreenSpec =
     }
   | {
       device: "laptop";
-      variant: "geo-marketplace";
-      windowUrl: string;
-      appTitle: string;
-      surfaceHex: string;
-      promptTitle: LocalizedText;
-      vendors: ProjectMenuEntry[];
-      paymentBadge: LocalizedText;
-      ctaLabel: LocalizedText;
-    }
-  | {
-      device: "laptop";
       variant: "worker-telemetry";
       windowUrl: string;
       appTitle: string;
@@ -155,6 +144,7 @@ export interface EngineeringVitalItem {
 export type SkillIconKey =
   | "flutter"
   | "dart"
+  | "java"
   | "riverpod"
   | "nextjs"
   | "react"
@@ -169,6 +159,7 @@ export type SkillIconKey =
   | "rabbitmq"
   | "docker"
   | "supabase"
+  | "firebase"
   | "hive-sqlite"
   | "postgresql"
   | "mysql"

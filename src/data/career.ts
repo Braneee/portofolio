@@ -6,6 +6,51 @@ import type {
 
 export const careerExperiences: ExperienceItem[] = [
   {
+    id: "talangmas-anugerah-semesta",
+    role: {
+      id: "Mobile Developer Intern",
+      en: "Mobile Developer Intern",
+    },
+    company: "PT Talangmas Anugerah Semesta",
+    location: "Cibubur, Indonesia",
+    period: {
+      id: "Agu 2026 – Nov 2026",
+      en: "Aug 2026 – Nov 2026",
+    },
+    badge: {
+      id: "Magang Industri · 3 Bulan",
+      en: "3-Month Industry Internship",
+    },
+    bullets: {
+      id: [
+        "Menginisiasi & membangun mandiri Driver App di dalam monorepo Talang Laundry menggunakan Flutter & Riverpod berarsitektur Dual-Mode (API produksi vs Mock/Demo), lengkap dengan Order Timeline Stepper, aksi cepat Google Maps/WA, Unit & Widget Test, serta spesifikasi API_DRIVER.md.",
+        "Merombak alur transaksi & loyalitas Customer App Talang Laundry: pemisahan kalkulasi keranjang kiloan vs satuan berformat IDR standar, mesin voucher/pajak/diskon (mengatasi crash checkout), dompet poin & tier membership, FCM Push Notification, pembayaran WebView, serta geolokasi alamat (Provider).",
+        "Memperkuat aplikasi presensi wajah Absensio (Android Native Java) dengan pengacakan langkah Liveness Detection anti-spoofing + timer reset 5 detik, instant frame caching CameraX yang menjaga metadata rotasi EXIF saat kompresi, serta kalibrasi timeout Retrofit 60 detik.",
+        "Mengembangkan modul Log Oksigen Manual & Inventaris Tabung pada SIMRS Mobile (Flutter), mencakup routing dinamis, kartu status & histori refill, perbaikan RenderFlex overflow lintas layar, serta standarisasi widget modular.",
+      ],
+      en: [
+        "Architected a standalone Driver App inside the Talang Laundry monorepo using Flutter & Riverpod with Dual-Mode Architecture (live API vs. mock mode), order timeline stepper, Google Maps/WhatsApp quick actions, unit/widget tests, and API_DRIVER.md specs.",
+        "Engineered Customer App commerce & loyalty modules: separated per-kilo vs. per-item cart engines with standardized IDR formatting, voucher/tax calculation (fixing checkout crashes), points wallet & membership tiers, FCM push notifications, WebView payments, and GPS address management (Provider).",
+        "Hardened Absensio biometric attendance (Android Native Java) via randomized anti-spoofing Liveness Detection steps with a 5s reset timer, instant CameraX frame caching preserving EXIF rotation metadata, and 60s Retrofit ML timeouts.",
+        "Built the Manual Oxygen Log & Cylinder Inventory module in SIMRS Mobile (Flutter), delivering dynamic drawer routing, refill history UIs, multi-screen RenderFlex overflow fixes, and standardized reusable page architecture.",
+      ],
+    },
+    tags: [
+      "Flutter",
+      "Android Java",
+      "Riverpod",
+      "Provider",
+      "CameraX",
+      "FCM",
+      "Retrofit",
+      "Unit Testing",
+    ],
+    impactNote: {
+      id: "Cakupan Produksi: Mengirimkan 4 aplikasi & modul lintas stack (Customer App, mandiri Driver App, biometrik Absensio Java, serta SIMRS Rumah Sakit) selama 3 bulan masa magang.",
+      en: "Production Scope: Shipped 4 cross-stack mobile applications & modules (Customer App, standalone Driver App, Java biometric Absensio, and Hospital SIMRS) across a 3-month internship.",
+    },
+  },
+  {
     id: "decodes-media",
     role: {
       id: "Mobile & Web Developer Intern",
@@ -51,12 +96,12 @@ export const educationHistory: EducationItem[] = [
     institution: "Universitas Dian Nuswantoro (UDINUS)",
     location: "Semarang, Indonesia",
     period: {
-      id: "2023 – Sekarang · Semester 6",
-      en: "2023 – Present · 6th Semester",
+      id: "2023 – Sekarang · Semester 7",
+      en: "2023 – Present · 7th Semester",
     },
     gpaBadge: {
-      id: "IPK 3,68 / 4,00 · Dean's List",
-      en: "GPA 3.68 / 4.00 · Dean's List",
+      id: "IPK 3,71 / 4,00 · Dean's List",
+      en: "GPA 3.71 / 4.00 · Dean's List",
     },
     focus: {
       id: "Fokus pada Rekayasa Perangkat Lunak, Pemrograman Berorientasi Objek (OOP), Struktur Data & Algoritma, Basis Data Relasional, serta Pengembangan Aplikasi Mobile & Web.",

@@ -2,6 +2,206 @@ import type { ProjectItem } from "@/types/portfolio";
 
 export const portfolioProjects: ProjectItem[] = [
   {
+    id: "talang-laundry",
+    name: "Talang Laundry & Driver",
+    category: "mobile",
+    techStack: "Flutter · Riverpod · Provider · FCM · WebView Payment",
+    shortDescription: {
+      id: "Ekosistem mobile dua aplikasi (Customer App & mandiri Driver App dalam monorepo) mencakup checkout kiloan/satuan, poin loyalitas, notifikasi FCM, dan pelacakan tugas kurir real-time.",
+      en: "Dual-app mobile ecosystem (Customer App & standalone monorepo Driver App) featuring kilo/item checkout engines, loyalty points, FCM push alerts, and live courier task tracking.",
+    },
+    impactBadge: {
+      id: "Produksi · Monorepo 2 Aplikasi",
+      en: "Production · Dual-App Monorepo",
+    },
+    screen: {
+      device: "phone",
+      variant: "finance-ledger",
+      appTitle: "Talang Laundry",
+      balanceTitle: "Customer & Driver",
+      surfaceHex: "#0F172A",
+      items: [
+        {
+          label: { id: "Keranjang Kiloan + Voucher", en: "Kilo Cart + Voucher" },
+          value: "IDR Ready",
+          dotColorHex: "#38BDF8",
+        },
+        {
+          label: { id: "Driver Stepper (Riverpod)", en: "Driver Stepper" },
+          value: "Dual-Mode",
+          dotColorHex: "#10B981",
+        },
+      ],
+      ctaLabel: { id: "Lacak & Bayar", en: "Track & Pay" },
+    },
+    caseStudy: {
+      year: "2026",
+      role: {
+        id: "Mobile Developer Intern (PT Talangmas Anugerah Semesta)",
+        en: "Mobile Developer Intern (PT Talangmas Anugerah Semesta)",
+      },
+      problem: {
+        id: "Operasional laundry membutuhkan sinkronisasi mulus antara aplikasi pelanggan (perhitungan harga kiloan vs satuan, kupon, poin, dan pembayaran digital) dengan aplikasi khusus kurir penjemputan/pengantaran di lapangan.",
+        en: "Laundry operations required tight coordination between customer ordering (distinct per-kilo vs. per-item pricing, vouchers, loyalty points, and digital payment) and field courier pickup/delivery workflows.",
+      },
+      architecture: {
+        id: "Monorepo Flutter berisi Customer App (Provider + flutter_screenutil + ARB l10n) serta sub-aplikasi mandiri Driver App berbasis Riverpod dengan Dual-Mode Architecture (API produksi vs MockTaskService via --dart-define), FCM, dan automated testing.",
+        en: "Flutter monorepo housing the Customer App (Provider + ARB localization) and a standalone Riverpod Driver App engineered with Dual-Mode Architecture (live API vs. --dart-define mock service), FCM push messaging, and unit/widget test suites.",
+      },
+      highlights: {
+        id: [
+          "Membangun mandiri aplikasi Driver App dari nol memakai Riverpod lengkap dengan Order Timeline Stepper, aksi cepat Google Maps/WA/Telepon, Unit & Widget Test, serta dokumen kontrak API_DRIVER.md.",
+          "Merombak modul checkout Customer App: pemisahan kalkulasi kiloan vs satuan berformat IDR standar, mesin voucher/pajak/diskon bebas crash, dompet poin loyalitas, dan pilihan logistik.",
+          "Mengintegrasikan Firebase Cloud Messaging (FCM) Android/iOS, In-App Payment WebView, deteksi alamat GPS Geolocation, animasi splash 2 fase, dan lokalisasi dwibahasa ID/EN.",
+        ],
+        en: [
+          "Initiated and built the standalone Driver App using Riverpod with an interactive Order Timeline Stepper, Google Maps/WhatsApp/call quick actions, unit/widget tests, and API_DRIVER.md specs.",
+          "Overhauled Customer App checkout: decoupled per-kilo vs. per-item pricing with standardized IDR formatting, crash-free voucher/tax engines, loyalty points wallet, and delivery selectors.",
+          "Integrated Android/iOS Firebase Cloud Messaging (FCM), in-app payment WebViews, GPS geolocation address management, 2-phase animated splash, and bilingual ID/EN localization.",
+        ],
+      },
+      techPills: [
+        "Flutter",
+        "Dart",
+        "Riverpod",
+        "Provider",
+        "Firebase (FCM)",
+        "Geolocator",
+        "Unit Testing",
+      ],
+    },
+  },
+  {
+    id: "absensio-biometric",
+    name: "Absensio Biometric",
+    category: "mobile",
+    techStack: "Java · Android SDK · CameraX · Liveness · Retrofit",
+    shortDescription: {
+      id: "Aplikasi presensi pengenalan wajah Android native (Java) dengan pengacakan tantangan Liveness anti-spoofing, caching frame instan CameraX, dan penjagaan orientasi EXIF.",
+      en: "Native Android (Java) facial recognition attendance app hardened with randomized anti-spoofing Liveness challenges, instant CameraX frame caching, and EXIF rotation preservation.",
+    },
+    impactBadge: {
+      id: "Android Java · Anti-Spoofing",
+      en: "Android Java · Anti-Spoofing",
+    },
+    screen: {
+      device: "phone",
+      variant: "menu-list",
+      appTitle: "Absensio",
+      promptTitle: { id: "Verifikasi Liveness", en: "Liveness Check" },
+      surfaceHex: "#0B1120",
+      items: [
+        {
+          label: { id: "Tantangan Acak", en: "Random Prompt" },
+          value: "Anti-Replay",
+          dotColorHex: "#10B981",
+        },
+        {
+          label: { id: "Orientasi EXIF", en: "EXIF Rotation" },
+          value: "Preserved",
+          dotColorHex: "#F59E0B",
+        },
+      ],
+      ctaLabel: { id: "Pindai Wajah", en: "Verify Face" },
+    },
+    caseStudy: {
+      year: "2026",
+      role: {
+        id: "Mobile Developer Intern (PT Talangmas Anugerah Semesta)",
+        en: "Mobile Developer Intern (PT Talangmas Anugerah Semesta)",
+      },
+      problem: {
+        id: "Sistem absensi wajah rentan kecurangan video replay bila urutan gerakan selalu tetap, sering gagal mencocokkan wajah akibat rotasi EXIF rusak saat kompresi, serta putus koneksi saat inferensi ML server lambat.",
+        en: "Mobile face attendance was vulnerable to video-replay spoofing on static prompts, suffered rotated selfie uploads after compression stripped EXIF tags, and timed out prematurely during heavy server ML inference.",
+      },
+      architecture: {
+        id: "Aplikasi Android Native berbasis Java menggunakan pipeline analisis citra CameraX, kompresi bitmap berpelindung EXIFInterface, timer state machine 5 detik, dan klien HTTP Retrofit terkalibrasi.",
+        en: "Native Java Android architecture leveraging CameraX real-time frame capture, ExifInterface-preserving JPEG compression, a 5-second timeout state machine, and calibrated Retrofit REST networking.",
+      },
+      highlights: {
+        id: [
+          "Menerapkan pengacakan urutan instruksi Liveness Detection (kedip, senyum, toleh) dan pengacakan ulang otomatis saat gagal ditambah timer reset 5 detik untuk mencegah kecurangan video replay.",
+          "Menambahkan mekanisme instant frame caching tepat saat langkah liveness terpenuhi sekaligus mempertahankan metadata rotasi EXIF agar foto ke server tidak miring/terbalik.",
+          "Mengkalibrasi timeout Retrofit menjadi 60 detik untuk komputasi ML server, merapikan parsing pesan error API, dan menyinkronkan kartu status konfirmasi di HomeFragment.",
+        ],
+        en: [
+          "Randomized Liveness Detection challenge sequences (blink, smile, head turn) with automatic re-shuffling on failure and a 5-second inactivity reset to block video-replay spoofing.",
+          "Engineered instant CameraX frame caching upon challenge completion while preserving EXIF orientation metadata during compression so server uploads never arrive rotated.",
+          "Calibrated Retrofit timeouts to 60s for server ML processing, built clean JSON error-body Toast feedback, and synchronized pending confirmation cards on HomeFragment.",
+        ],
+      },
+      techPills: [
+        "Java",
+        "Android SDK",
+        "CameraX",
+        "Retrofit",
+        "Liveness Detection",
+      ],
+    },
+  },
+  {
+    id: "simrs-mobile",
+    name: "SIMRS Mobile",
+    category: "mobile",
+    techStack: "Flutter · Dart · Hospital Inventory · Modular UI",
+    shortDescription: {
+      id: "Modul inventaris rumah sakit pada aplikasi SIMRS Mobile untuk pencatatan log oksigen manual, pemantauan status tabung, dan histori isi ulang secara responsif.",
+      en: "Hospital inventory module within SIMRS Mobile engineered for manual oxygen cylinder logging, live cylinder status monitoring, and responsive refill history tracking.",
+    },
+    impactBadge: {
+      id: "Kesehatan · Inventaris Oksigen",
+      en: "Healthcare · Oxygen Inventory",
+    },
+    screen: {
+      device: "phone",
+      variant: "menu-list",
+      appTitle: "SIMRS Mobile",
+      promptTitle: { id: "Log Tabung Oksigen", en: "Oxygen Cylinder Log" },
+      surfaceHex: "#F8FAFC",
+      items: [
+        {
+          label: { id: "Tabung O2 #A-12", en: "Cylinder #A-12" },
+          value: "1.800 PSI",
+          dotColorHex: "#0EA5E9",
+        },
+        {
+          label: { id: "Histori Refill", en: "Refill History" },
+          value: "Tercatat",
+          dotColorHex: "#10B981",
+        },
+      ],
+      ctaLabel: { id: "Input Log Baru", en: "Add Oxygen Log" },
+    },
+    caseStudy: {
+      year: "2026",
+      role: {
+        id: "Mobile Developer Intern (PT Talangmas Anugerah Semesta)",
+        en: "Mobile Developer Intern (PT Talangmas Anugerah Semesta)",
+      },
+      problem: {
+        id: "Petugas inventaris rumah sakit memerlukan alur pencatatan pemakaian dan isi ulang tabung oksigen yang cepat langsung dari ponsel tanpa kendala tampilan terpotong di berbagai ukuran layar.",
+        en: "Hospital inventory staff needed a fast mobile workflow to log manual oxygen usage and cylinder refills without UI clipping across diverse phone screen sizes.",
+      },
+      architecture: {
+        id: "Arsitektur halaman Flutter terstandarisasi dengan pemecahan reusable widgets, sistem routing dinamis dari drawer inventaris, serta tata letak adaptif bebas RenderFlex overflow.",
+        en: "Standardized Flutter page architecture utilizing modular reusable widgets, dynamic sidebar drawer routing, and adaptive scroll-safe layouts eliminating RenderFlex overflows.",
+      },
+      highlights: {
+        id: [
+          "Mengimplementasikan menu Log Oksigen Manual pada sidebar inventaris rumah sakit beserta konfigurasi routing halaman dinamis.",
+          "Melakukan slicing komprehensif kartu status tabung oksigen, riwayat isi ulang (refill history), serta dialog modal form input.",
+          "Menuntaskan kendala RenderFlex layout overflow lintas resolusi layar dan menstandarisasi struktur komponen halaman agar mudah dipelihara tim.",
+        ],
+        en: [
+          "Integrated the Manual Oxygen Log navigation entry into the hospital inventory drawer with dynamic Flutter route bindings.",
+          "Sliced and structured oxygen cylinder status cards, refill history timelines, and modal data-entry form dialogs.",
+          "Resolved multi-resolution RenderFlex layout overflows and standardized modular widget folder conventions for long-term maintainability.",
+        ],
+      },
+      techPills: ["Flutter", "Dart", "Modular Architecture", "Responsive UI"],
+    },
+  },
+  {
     id: "stpi-mobile",
     name: "STPI Mobile",
     category: "mobile",
@@ -38,8 +238,8 @@ export const portfolioProjects: ProjectItem[] = [
     caseStudy: {
       year: "2026",
       role: {
-        id: "Mobile Developer (Magang di Decodes Media)",
-        en: "Mobile Developer (Intern at Decodes Media)",
+        id: "Mobile Developer Intern (Decodes Media)",
+        en: "Mobile Developer Intern (Decodes Media)",
       },
       problem: {
         id: "Petugas kesehatan lapangan membutuhkan aplikasi skrining tuberkulosis yang tetap bisa menyimpan data pasien dan titik koordinat secara utuh meskipun berada di daerah terpencil tanpa koneksi internet stabil.",
@@ -69,230 +269,6 @@ export const portfolioProjects: ProjectItem[] = [
         "Supabase",
         "PostgreSQL",
         "Geolocator",
-      ],
-    },
-  },
-  {
-    id: "warungku-pos",
-    name: "WarungKu POS",
-    category: "mobile",
-    techStack: "Flutter · SQLite (sqflite) · Supabase · Mobile Scanner",
-    shortDescription: {
-      id: "Aplikasi kasir pintar (Point of Sale) dengan pemindai barcode kamera instan, caching produk lokal, dan kontrol akses berbasis peran.",
-      en: "Smart Point-of-Sale mobile app featuring instant camera barcode scanning, local SQLite product caching, and role-based access control.",
-    },
-    impactBadge: {
-      id: "Barcode Instan · Cache SQLite",
-      en: "Instant Barcode · SQLite Cache",
-    },
-    screen: {
-      device: "phone",
-      variant: "menu-list",
-      appTitle: "WarungKu POS",
-      promptTitle: { id: "Keranjang Kasir", en: "Active Cart" },
-      surfaceHex: "#EADFD3",
-      items: [
-        {
-          label: { id: "Kopi Arabika 250g", en: "Arabica Coffee 250g" },
-          value: "Rp 45.000",
-          dotColorHex: "#C9A27E",
-        },
-        {
-          label: { id: "Susu Oat 1L", en: "Oat Milk 1L" },
-          value: "Rp 32.000",
-          dotColorHex: "#8A6A52",
-        },
-        {
-          label: { id: "Roti Gandum", en: "Wholegrain Bread" },
-          value: "Rp 18.000",
-          dotColorHex: "#B5926E",
-        },
-      ],
-      ctaLabel: { id: "Pindai & Bayar", en: "Scan & Checkout" },
-    },
-    caseStudy: {
-      year: "2025",
-      role: {
-        id: "Pengembang Aplikasi Mobile",
-        en: "Mobile Application Developer",
-      },
-      problem: {
-        id: "UMKM dan warung ritel memerlukan pencatatan transaksi cepat menggunakan kamera HP biasa tanpa alat scanner mahal dan tanpa jeda loading katalog.",
-        en: "Small retail shops needed fast checkout using built-in phone cameras without expensive external scanners or slow cloud catalog lookups.",
-      },
-      architecture: {
-        id: "Arsitektur MVVM dengan caching produk lokal di SQLite (sqflite), sinkronisasi cloud Supabase, serta kontrol akses peran (RBAC) untuk kasir dan pemilik.",
-        en: "MVVM architecture with local SQLite (sqflite) product caching, Supabase cloud synchronization, and role-based access control (RBAC) for cashiers and owners.",
-      },
-      highlights: {
-        id: [
-          "Mengintegrasikan Mobile Scanner berbasis kamera untuk pencarian barcode produk instan dan penambahan langsung ke keranjang.",
-          "Menyimpan katalog produk secara lokal di sqflite agar transaksi kasir tetap responsif tanpa latensi jaringan.",
-          "Menerapkan RBAC untuk membedakan hak akses kasir harian dengan laporan manajemen pemilik toko.",
-        ],
-        en: [
-          "Integrated camera-based Mobile Scanner for sub-second barcode lookup and automatic cart insertion.",
-          "Implemented local sqflite product caching so checkout stays snappy regardless of network latency.",
-          "Built role-based access control separating cashier operations from store owner analytics.",
-        ],
-      },
-      techPills: [
-        "Flutter",
-        "Dart",
-        "MVVM",
-        "SQLite (sqflite)",
-        "Supabase",
-        "Mobile Scanner",
-      ],
-    },
-  },
-  {
-    id: "presensi-face-recognition",
-    name: "Presensi Online AI",
-    category: "ai",
-    techStack: "Laravel 11 · Flask · DeepFace ArcFace · MySQL",
-    shortDescription: {
-      id: "Sistem presensi web berarsitektur microservices yang menghubungkan portal Laravel 11 dengan mesin pengenalan wajah DeepFace ArcFace.",
-      en: "Web attendance platform built on microservices connecting Laravel 11 with a Python Flask DeepFace ArcFace recognition engine.",
-    },
-    impactBadge: {
-      id: "Microservices · ArcFace Biometrik",
-      en: "Microservices · ArcFace Biometrics",
-    },
-    githubUrl: "https://github.com/Braneee/sistem-presensi-ooad",
-    screen: {
-      device: "laptop",
-      variant: "ai-biometric",
-      windowUrl: "presensi-ai.portal/webcam-verify",
-      appTitle: "Presensi AI · ArcFace",
-      surfaceHex: "#DAE1EF",
-      scanBadge: "ArcFace 512-D",
-      similarityLabel: {
-        id: "Cosine Similarity: 0,94 (Cocok)",
-        en: "Cosine Similarity: 0.94 (Matched)",
-      },
-      services: [
-        {
-          label: { id: "Portal Laravel 11", en: "Laravel 11 Portal" },
-          value: "200 OK",
-          dotColorHex: "#4F5FD0",
-        },
-        {
-          label: { id: "Flask AI Engine", en: "Flask AI Engine" },
-          value: "Verified",
-          dotColorHex: "#4E9F86",
-        },
-      ],
-      ctaLabel: { id: "Catat Kehadiran", en: "Confirm Presence" },
-    },
-    caseStudy: {
-      year: "2026",
-      role: {
-        id: "Full-Stack & AI Systems Developer",
-        en: "Full-Stack & AI Systems Developer",
-      },
-      problem: {
-        id: "Presensi manual rentan titip absen, sedangkan pemrosesan deep learning secara langsung di aplikasi web utama berisiko membebani server transaksi.",
-        en: "Manual attendance is prone to proxy fraud, while running deep-learning inference inside a monolithic web app bottlenecks web workers.",
-      },
-      architecture: {
-        id: "Arsitektur Microservices yang memisahkan manajemen akademik & jadwal di Laravel 11 (MySQL) dari layanan inferensi biometrik Python Flask (DeepFace ArcFace).",
-        en: "Microservices architecture decoupling academic session management in Laravel 11 (MySQL) from an isolated Python Flask biometric inference engine (DeepFace ArcFace).",
-      },
-      highlights: {
-        id: [
-          "Membangun layanan verifikasi wajah berbasis webcam menggunakan ekstraksi fitur DeepFace ArcFace dan perhitungan Cosine Similarity.",
-          "Menghubungkan komunikasi antar-layanan Laravel 11 dan Flask secara bersih melalui REST API terautentikasi.",
-          "Menyimpan log kehadiran dan vektor identitas secara terstruktur di MySQL.",
-        ],
-        en: [
-          "Implemented webcam-based student verification using DeepFace ArcFace embeddings and Cosine Similarity matching.",
-          "Designed clean REST service communication between Laravel 11 and the Python Flask inference microservice.",
-          "Structured attendance logs and student verification records reliably in MySQL.",
-        ],
-      },
-      techPills: [
-        "Laravel 11",
-        "Python",
-        "Flask",
-        "DeepFace ArcFace",
-        "Cosine Similarity",
-        "MySQL",
-      ],
-    },
-  },
-  {
-    id: "caternear",
-    name: "CaterNear",
-    category: "backend",
-    techStack: "Laravel 11 · FilamentPHP 3 · Midtrans Snap · Google Maps",
-    shortDescription: {
-      id: "Marketplace web katering lokal berbasis lokasi dengan pembayaran digital Midtrans Snap, peta geolokasi vendor, dan panel admin FilamentPHP 3.",
-      en: "Location-based web catering marketplace integrating Midtrans Snap payments, Google Maps vendor discovery, and FilamentPHP 3 admin.",
-    },
-    impactBadge: {
-      id: "Midtrans Snap · Geolokasi Peta",
-      en: "Midtrans Snap · Geo Discovery",
-    },
-    githubUrl: "https://github.com/Braneee/caternear",
-    screen: {
-      device: "laptop",
-      variant: "geo-marketplace",
-      windowUrl: "caternear.id/explore-semarang",
-      appTitle: "CaterNear Marketplace",
-      surfaceHex: "#EFE7DC",
-      promptTitle: { id: "Vendor Katering Terdekat", en: "Nearby Catering" },
-      vendors: [
-        {
-          label: { id: "Paket Nusantara", en: "Nusantara Box" },
-          value: "1,2 km",
-          dotColorHex: "#D97757",
-        },
-        {
-          label: { id: "Sehat Harian", en: "Daily Healthy" },
-          value: "2,0 km",
-          dotColorHex: "#5B9A8B",
-        },
-      ],
-      paymentBadge: {
-        id: "Midtrans Snap Siap",
-        en: "Midtrans Snap Ready",
-      },
-      ctaLabel: { id: "Checkout Pesanan", en: "Instant Checkout" },
-    },
-    caseStudy: {
-      year: "2026",
-      role: {
-        id: "Full-Stack Web Developer",
-        en: "Full-Stack Web Developer",
-      },
-      problem: {
-        id: "Pelanggan kesulitan mencari penyedia katering tepercaya yang dekat secara jarak pengiriman sekaligus memiliki pembayaran nontunai otomatis.",
-        en: "Customers struggled to discover nearby local catering vendors with transparent delivery proximity and instant cashless checkout.",
-      },
-      architecture: {
-        id: "Platform monolitik modular berbasis Laravel 11 dan MySQL dengan dashboard operasional FilamentPHP 3, pencarian koordinat Google Maps API, dan gateway Midtrans Snap.",
-        en: "Modular Laravel 11 and MySQL marketplace featuring FilamentPHP 3 vendor/admin dashboards, Google Maps geolocation discovery, and Midtrans Snap payment webhooks.",
-      },
-      highlights: {
-        id: [
-          "Mengintegrasikan Midtrans Snap untuk alur pembayaran pesanan otomatis beserta pembaruan status transaksi.",
-          "Menerapkan Google Maps API & Geolocation untuk menampilkan vendor katering berdasarkan radius lokasi pelanggan.",
-          "Membangun panel administrasi vendor dan pesanan yang efisien menggunakan FilamentPHP 3.",
-        ],
-        en: [
-          "Integrated Midtrans Snap payment gateway for automated order checkout and webhook status reconciliation.",
-          "Built location-aware vendor discovery powered by Google Maps API and browser geolocation.",
-          "Delivered comprehensive vendor and order management dashboards with FilamentPHP 3.",
-        ],
-      },
-      techPills: [
-        "Laravel 11",
-        "PHP",
-        "FilamentPHP 3",
-        "Midtrans Snap",
-        "Google Maps API",
-        "MySQL",
       ],
     },
   },
@@ -369,6 +345,81 @@ export const portfolioProjects: ProjectItem[] = [
         "PostgreSQL",
         "MongoDB",
         "Docker",
+      ],
+    },
+  },
+  {
+    id: "presensi-face-recognition",
+    name: "Presensi Online AI",
+    category: "ai",
+    techStack: "Laravel 11 · Flask · DeepFace ArcFace · MySQL",
+    shortDescription: {
+      id: "Sistem presensi web berarsitektur microservices yang menghubungkan portal Laravel 11 dengan mesin pengenalan wajah DeepFace ArcFace.",
+      en: "Web attendance platform built on microservices connecting Laravel 11 with a Python Flask DeepFace ArcFace recognition engine.",
+    },
+    impactBadge: {
+      id: "Microservices · ArcFace Biometrik",
+      en: "Microservices · ArcFace Biometrics",
+    },
+    githubUrl: "https://github.com/Braneee/sistem-presensi-ooad",
+    screen: {
+      device: "laptop",
+      variant: "ai-biometric",
+      windowUrl: "presensi-ai.portal/webcam-verify",
+      appTitle: "Presensi AI · ArcFace",
+      surfaceHex: "#DAE1EF",
+      scanBadge: "ArcFace 512-D",
+      similarityLabel: {
+        id: "Cosine Similarity: 0,94 (Cocok)",
+        en: "Cosine Similarity: 0.94 (Matched)",
+      },
+      services: [
+        {
+          label: { id: "Portal Laravel 11", en: "Laravel 11 Portal" },
+          value: "200 OK",
+          dotColorHex: "#4F5FD0",
+        },
+        {
+          label: { id: "Flask AI Engine", en: "Flask AI Engine" },
+          value: "Verified",
+          dotColorHex: "#4E9F86",
+        },
+      ],
+      ctaLabel: { id: "Catat Kehadiran", en: "Confirm Presence" },
+    },
+    caseStudy: {
+      year: "2026",
+      role: {
+        id: "Full-Stack & AI Systems Developer",
+        en: "Full-Stack & AI Systems Developer",
+      },
+      problem: {
+        id: "Presensi manual rentan titip absen, sedangkan pemrosesan deep learning secara langsung di aplikasi web utama berisiko membebani server transaksi.",
+        en: "Manual attendance is prone to proxy fraud, while running deep-learning inference inside a monolithic web app bottlenecks web workers.",
+      },
+      architecture: {
+        id: "Arsitektur Microservices yang memisahkan manajemen akademik & jadwal di Laravel 11 (MySQL) dari layanan inferensi biometrik Python Flask (DeepFace ArcFace).",
+        en: "Microservices architecture decoupling academic session management in Laravel 11 (MySQL) from an isolated Python Flask biometric inference engine (DeepFace ArcFace).",
+      },
+      highlights: {
+        id: [
+          "Membangun layanan verifikasi wajah berbasis webcam menggunakan ekstraksi fitur DeepFace ArcFace dan perhitungan Cosine Similarity.",
+          "Menghubungkan komunikasi antar-layanan Laravel 11 dan Flask secara bersih melalui REST API terautentikasi.",
+          "Menyimpan log kehadiran dan vektor identitas secara terstruktur di MySQL.",
+        ],
+        en: [
+          "Implemented webcam-based student verification using DeepFace ArcFace embeddings and Cosine Similarity matching.",
+          "Designed clean REST service communication between Laravel 11 and the Python Flask inference microservice.",
+          "Structured attendance logs and student verification records reliably in MySQL.",
+        ],
+      },
+      techPills: [
+        "Laravel 11",
+        "Python",
+        "Flask",
+        "DeepFace ArcFace",
+        "Cosine Similarity",
+        "MySQL",
       ],
     },
   },

@@ -11,21 +11,22 @@ import {
   DeviceMobile,
   GithubLogo,
   Laptop,
-  MapPin,
-  QrCode,
   ShieldCheck,
   X,
 } from "@phosphor-icons/react";
 import {
+  SiAndroid,
   SiCelery,
   SiDart,
   SiDjango,
   SiDocker,
+  SiFirebase,
   SiFlask,
   SiFlutter,
   SiLaravel,
   SiMongodb,
   SiMysql,
+  SiOpenjdk,
   SiPhp,
   SiPostgresql,
   SiPython,
@@ -56,6 +57,12 @@ function StackPillLogo({ label }: { label: string }) {
     return <SiFlutter size={13} style={{ color: "#29B6F6" }} aria-hidden="true" />;
   if (key.includes("dart"))
     return <SiDart size={13} style={{ color: "#00B4AB" }} aria-hidden="true" />;
+  if (key.includes("java"))
+    return <SiOpenjdk size={13} style={{ color: "#F89820" }} aria-hidden="true" />;
+  if (key.includes("android") || key.includes("camerax") || key.includes("retrofit"))
+    return <SiAndroid size={13} style={{ color: "#3DDC84" }} aria-hidden="true" />;
+  if (key.includes("firebase") || key.includes("fcm"))
+    return <SiFirebase size={13} style={{ color: "#FFCA28" }} aria-hidden="true" />;
   if (key.includes("supabase"))
     return <SiSupabase size={13} style={{ color: "#10B981" }} aria-hidden="true" />;
   if (key.includes("postgres"))
@@ -200,77 +207,236 @@ function PhoneProjectScreen({
     );
   }
 
-  // 2. WarungKu POS — Sleek Dark Modern Scanner & Cashier UI
+  // 2. Talang Laundry & Driver — Dual-App Monorepo (Customer Checkout + Riverpod Driver Stepper)
+  if (projectId === "talang-laundry") {
+    return (
+      <div
+        aria-hidden={!active}
+        className={`absolute inset-0 flex flex-col justify-between bg-[#0E1526] px-3 pb-4 pt-7 text-[#F1F5F9] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-3.5 sm:pb-5 sm:pt-8 ${
+          active
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-4 opacity-0"
+        }`}
+      >
+        <div>
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
+            <div>
+              <span className="block text-[8.5px] font-bold uppercase tracking-wider text-sky-400">
+                Customer + Driver App
+              </span>
+              <strong className="block text-[13px] font-extrabold tracking-tight text-white sm:text-[14.5px]">
+                Talang Laundry
+              </strong>
+            </div>
+            <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-[8.5px] font-bold text-amber-300">
+              +1.250 Poin
+            </span>
+          </div>
+
+          {/* Kiloan vs Satuan + Voucher Card */}
+          <div className="mt-2.5 rounded-[10px] border border-sky-400/25 bg-[#162038] p-2.5">
+            <div className="flex items-center justify-between text-[9px] font-bold">
+              <span className="text-sky-300">
+                {locale === "id" ? "Cuci Kiloan · 5,2 kg" : "Per-Kilo · 5.2 kg"}
+              </span>
+              <span className="font-mono text-white">Rp 41.600</span>
+            </div>
+            <div className="mt-1 flex items-center justify-between text-[8.5px] text-slate-300">
+              <span>
+                {locale === "id" ? "Dry Clean Jas (Satuan)" : "Suit Dry Clean (Item)"}
+              </span>
+              <span className="font-mono">Rp 35.000</span>
+            </div>
+            <div className="mt-1.5 flex items-center justify-between border-t border-white/8 pt-1.5 text-[8.5px] font-bold text-emerald-400">
+              <span>Voucher + Poin Loyalitas</span>
+              <span>-Rp 15.000</span>
+            </div>
+          </div>
+
+          {/* Standalone Driver App Order Timeline Stepper */}
+          <div className="mt-2.5 rounded-[10px] border border-white/8 bg-white/5 p-2.5">
+            <div className="flex items-center justify-between text-[8.5px] font-bold text-slate-300">
+              <span>Driver App · Riverpod</span>
+              <span className="text-emerald-400">FCM Live</span>
+            </div>
+            <div className="mt-2 grid grid-cols-3 gap-1 text-center text-[8px] font-bold">
+              <span className="rounded bg-emerald-500/20 py-1 text-emerald-300">
+                Pickup ✓
+              </span>
+              <span className="rounded bg-emerald-500/20 py-1 text-emerald-300">
+                Wash ✓
+              </span>
+              <span className="rounded bg-sky-500/25 py-1 text-sky-300">
+                {locale === "id" ? "Diantar" : "Delivery"}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-[10px] bg-[#0284C7] px-3 py-2 text-white">
+          <div className="flex items-center justify-between text-[10px] font-extrabold sm:text-[11px]">
+            <span>{locale === "id" ? "WebView Pay · Lunas" : "WebView Paid"}</span>
+            <span className="font-mono">Rp 61.600</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 3. Absensio Biometric — Android Native Java CameraX + Anti-Spoofing Liveness
+  if (projectId === "absensio-biometric") {
+    return (
+      <div
+        aria-hidden={!active}
+        className={`absolute inset-0 flex flex-col justify-between bg-[#0A0F1C] px-3 pb-4 pt-7 text-[#F1F5F9] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-3.5 sm:pb-5 sm:pt-8 ${
+          active
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-4 opacity-0"
+        }`}
+      >
+        <div>
+          <div className="flex items-center justify-between">
+            <div>
+              <span className="block text-[8.5px] font-bold text-amber-400">
+                Android Java · CameraX
+              </span>
+              <strong className="block text-[13px] font-extrabold tracking-tight sm:text-[14.5px]">
+                Absensio
+              </strong>
+            </div>
+            <span className="rounded bg-emerald-500/18 px-1.5 py-0.5 font-mono text-[8.5px] font-bold text-emerald-300">
+              5s Timer
+            </span>
+          </div>
+
+          {/* Biometric Face Oval & EXIF Lock */}
+          <div className="my-2.5 flex flex-col items-center rounded-[11px] border border-sky-400/25 bg-[#131B2E] py-3">
+            <div className="grid h-[64px] w-[52px] place-items-center rounded-full border-2 border-dashed border-emerald-400 bg-emerald-400/8 sm:h-[74px] sm:w-[58px]">
+              <ShieldCheck
+                size={22}
+                weight="fill"
+                className="text-emerald-400"
+                aria-hidden="true"
+              />
+            </div>
+            <span className="mt-1.5 font-mono text-[8.5px] font-semibold text-sky-300">
+              Frame Cached · EXIF 0° OK
+            </span>
+          </div>
+
+          {/* Randomized Anti-Spoofing Challenge Sequence */}
+          <div className="space-y-1.5">
+            {[
+              {
+                step: locale === "id" ? "1. Kedipkan Mata" : "1. Blink Eyes",
+                st: "OK",
+                done: true,
+              },
+              {
+                step: locale === "id" ? "2. Tersenyum" : "2. Smile Check",
+                st: "OK",
+                done: true,
+              },
+              {
+                step: locale === "id" ? "3. Toleh Kiri (Acak)" : "3. Turn Left (Rand)",
+                st: "Live",
+                done: false,
+              },
+            ].map((c) => (
+              <div
+                key={c.step}
+                className="flex items-center justify-between rounded-[7px] bg-white/6 px-2.5 py-1.5 text-[9.5px]"
+              >
+                <span className="font-medium text-slate-200">{c.step}</span>
+                <b
+                  className={`font-mono text-[8.5px] ${
+                    c.done ? "text-emerald-400" : "text-amber-300"
+                  }`}
+                >
+                  {c.st}
+                </b>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-[9px] bg-emerald-600 px-3 py-2 text-center text-[10px] font-extrabold text-white">
+          {locale === "id"
+            ? "Retrofit 60s · Hadir Terkonfirmasi"
+            : "Retrofit 60s · Confirmed"}
+        </div>
+      </div>
+    );
+  }
+
+  // 4. SIMRS Mobile — Clean Clinical Hospital Oxygen Inventory UI
   return (
     <div
       aria-hidden={!active}
-      className={`absolute inset-0 flex flex-col justify-between bg-[#0F1420] px-3 pb-4 pt-7 text-[#F1F5F9] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-3.5 sm:pb-5 sm:pt-8 ${
+      className={`absolute inset-0 flex flex-col justify-between bg-[#F6F9FC] px-3 pb-4 pt-7 text-[#0F172A] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-3.5 sm:pb-5 sm:pt-8 ${
         active
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
       <div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2">
           <div>
-            <span className="block text-[9px] font-semibold text-sky-400">
-              SQLite Local Cache
+            <span className="block text-[8.5px] font-bold uppercase tracking-wider text-[#0284C7]">
+              {locale === "id" ? "Inventaris RS" : "Hospital Inventory"}
             </span>
-            <strong className="block text-[13px] font-extrabold tracking-tight sm:text-[14.5px]">
-              WarungKu POS
+            <strong className="block text-[13px] font-extrabold tracking-tight text-slate-900 sm:text-[14.5px]">
+              SIMRS Mobile
             </strong>
           </div>
-          <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[9px] font-bold text-slate-300">
-            Kasir #01
+          <span className="rounded-full bg-sky-500/12 px-2 py-0.5 text-[8.5px] font-bold text-sky-700">
+            O₂ Log
           </span>
         </div>
 
-        {/* Camera Barcode Scanner Viewfinder Strip */}
-        <div className="relative mt-2.5 overflow-hidden rounded-[10px] border border-sky-400/30 bg-[#182032] p-2.5">
-          <div className="flex items-center justify-between text-[9px] font-semibold text-sky-300">
-            <span className="inline-flex items-center gap-1">
-              <QrCode size={12} weight="bold" aria-hidden="true" />
-              <span>Mobile Scanner</span>
+        {/* Oxygen Summary Strip */}
+        <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+          <div className="rounded-[9px] border border-slate-200 bg-white p-2">
+            <span className="block text-[8px] font-semibold text-slate-500">
+              {locale === "id" ? "Tabung Aktif" : "Active Cylinders"}
             </span>
-            <span className="font-mono">8992761134</span>
+            <b className="text-[12.5px] font-extrabold text-[#0284C7]">24 Unit</b>
           </div>
-          <div className="my-2 h-[1.5px] w-full bg-gradient-to-r from-transparent via-sky-400 to-transparent" />
-          <span className="block text-[8.5px] text-slate-400">
-            {locale === "id"
-              ? "Barcode terdeteksi < 0,4 dtk → tambah ke keranjang"
-              : "Barcode matched < 0.4s → added to cart"}
-          </span>
+          <div className="rounded-[9px] border border-slate-200 bg-white p-2">
+            <span className="block text-[8px] font-semibold text-slate-500">
+              {locale === "id" ? "Refill Hari Ini" : "Today's Refills"}
+            </span>
+            <b className="text-[12.5px] font-extrabold text-emerald-700">8 OK</b>
+          </div>
         </div>
 
-        {/* Cart Line Items */}
+        {/* Cylinder Status & Refill History Cards */}
         <div className="mt-2.5 space-y-1.5">
           {[
-            { name: "Kopi Arabika 250g", qty: "1x", price: "Rp 45.000" },
-            { name: "Susu Oat Barista", qty: "1x", price: "Rp 32.000" },
-            { name: "Roti Gandum", qty: "2x", price: "Rp 36.000" },
-          ].map((row) => (
+            { id: "O₂ #IGD-04", psi: "1.950 PSI", st: "Penuh" },
+            { id: "O₂ #ICU-11", psi: "1.620 PSI", st: "Stabil" },
+            { id: "O₂ #RAWAT-07", psi: "Refill Log", st: "Selesai" },
+          ].map((item) => (
             <div
-              key={row.name}
-              className="flex items-center justify-between rounded-[8px] bg-white/6 px-2.5 py-1.5 text-[10px] sm:text-[10.5px]"
+              key={item.id}
+              className="flex items-center justify-between rounded-[8px] border border-slate-200 bg-white px-2.5 py-1.5 text-[9.5px]"
             >
-              <span className="truncate font-medium text-slate-200">
-                <b className="mr-1.5 text-sky-400">{row.qty}</b>
-                {row.name}
+              <span className="font-mono font-bold text-slate-800">
+                {item.id}
               </span>
-              <b className="ml-2 shrink-0 font-mono text-[9.5px] text-white">
-                {row.price}
-              </b>
+              <span className="text-[8.5px] font-semibold text-slate-500">
+                {item.psi}
+              </span>
+              <b className="text-[8.5px] text-emerald-700">{item.st}</b>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Checkout Total Bar */}
-      <div className="rounded-[10px] bg-[#2563EB] px-3 py-2 text-white">
-        <div className="flex items-center justify-between text-[10.5px] font-extrabold sm:text-[11.5px]">
-          <span>{locale === "id" ? "Bayar Sekarang" : "Charge Total"}</span>
-          <span className="font-mono">Rp 113.000</span>
-        </div>
+      <div className="rounded-[10px] bg-[#0284C7] px-3 py-2 text-center text-[10px] font-extrabold text-white">
+        {locale === "id"
+          ? "+ Input Log Oksigen Manual"
+          : "+ New Manual Oxygen Log"}
       </div>
     </div>
   );
@@ -356,84 +522,7 @@ function LaptopProjectScreen({
     );
   }
 
-  // 2. CaterNear — Clean Crisp Geo-Marketplace + Midtrans Snap UI
-  if (spec.variant === "geo-marketplace") {
-    return (
-      <div
-        aria-hidden={!active}
-        className={`absolute inset-0 grid grid-cols-12 gap-2.5 bg-[#F8FAFC] p-2.5 text-[#0F172A] transition-all duration-400 sm:p-3 ${
-          active
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
-      >
-        <div className="col-span-7 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between">
-              <strong className="text-[11px] font-extrabold text-[#0F172A] sm:text-[13px]">
-                CaterNear
-              </strong>
-              <span className="inline-flex items-center gap-0.5 rounded bg-slate-200/80 px-1.5 py-0.5 text-[8.5px] font-bold text-slate-700">
-                <MapPin size={10} weight="fill" aria-hidden="true" />
-                Radius 5 km
-              </span>
-            </div>
-
-            <div className="mt-2 space-y-1.5">
-              {[
-                { name: "Dapur Nusantara", dist: "1,2 km", price: "Rp 25rb/pax" },
-                { name: "GreenFit Catering", dist: "2,0 km", price: "Rp 32rb/pax" },
-                { name: "Sari Rasa Box", dist: "3,1 km", price: "Rp 22rb/pax" },
-              ].map((v) => (
-                <div
-                  key={v.name}
-                  className="flex items-center justify-between rounded-[7px] border border-slate-200 bg-white px-2 py-1.5 text-[9.5px] shadow-2xs sm:text-[10.5px]"
-                >
-                  <span className="truncate font-bold text-slate-800">
-                    {v.name}
-                  </span>
-                  <span className="ml-auto mr-2 shrink-0 text-[8.5px] font-semibold text-slate-500">
-                    {v.dist}
-                  </span>
-                  <b className="shrink-0 font-mono text-[9px] text-[#2563EB]">
-                    {v.price}
-                  </b>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between rounded-[7px] bg-[#0F172A] px-2.5 py-1.5 text-[9.5px] font-bold text-white sm:text-[10.5px]">
-            <span>Midtrans Snap</span>
-            <span className="text-emerald-400">FilamentPHP 3</span>
-          </div>
-        </div>
-
-        {/* Geo Map Panel */}
-        <div className="col-span-5 flex flex-col justify-between rounded-[8px] border border-slate-200 bg-white p-2">
-          <span className="text-[8.5px] font-bold text-slate-500">
-            Google Maps API
-          </span>
-          <svg
-            viewBox="0 0 180 110"
-            className="my-auto w-full"
-            aria-hidden="true"
-          >
-            <path
-              className="route-path"
-              d="M14 92 C48 22,88 94,124 44 S156 26,168 18"
-            />
-            <circle cx="168" cy="18" r="7" fill="#EF4444" />
-          </svg>
-          <span className="rounded bg-emerald-500/12 py-0.5 text-center text-[8.5px] font-bold text-emerald-700">
-            {spec.paymentBadge[locale]}
-          </span>
-        </div>
-      </div>
-    );
-  }
-
-  // 3. LMS Backend API — Dark Observability & Celery Worker Console
+  // 2. LMS Backend API — Dark Observability & Celery Worker Console
   if (spec.variant === "worker-telemetry") {
     return (
       <div

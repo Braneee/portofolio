@@ -65,7 +65,35 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
         },
         codeFile: "result_sealed.dart",
         codeSnippet: `sealed class Result<T> {\n  const Result();\n}\nfinal class Ok<T> extends Result<T> {\n  const Ok(this.data);\n  final T data;\n}\nfinal class Err<T> extends Result<T> {\n  const Err(this.message);\n  final String message;\n}`,
-        companions: ["flutter", "riverpod", "hive-sqlite"],
+        companions: ["flutter", "riverpod", "hive-sqlite", "firebase"],
+      },
+      {
+        id: "java",
+        name: "Java (Android SDK)",
+        brandHex: "#F89820",
+        categoryTag: {
+          id: "Android Native Platform · CameraX & Retrofit",
+          en: "Android Native Platform · CameraX & Retrofit",
+        },
+        techSummary: {
+          id: "Pengembangan aplikasi Android native berorientasi objek langsung di atas Android SDK dan runtime ART, memberikan kontrol presisi terhadap siklus hidup Activity/Fragment, pipeline frame kamera real-time (CameraX), serta jaringan HTTP (Retrofit/OkHttp).",
+          en: "Object-oriented native Android engineering built directly on the Android SDK and ART runtime, providing low-level control over Activity/Fragment lifecycles, real-time CameraX image analysis pipelines, and typed Retrofit/OkHttp networking.",
+        },
+        coreCapabilities: {
+          id: [
+            "Akuisisi frame kamera real-time dengan CameraX, caching buffer citra, & pelestarian metadata orientasi EXIF",
+            "Perancangan state machine interaktif (pengacakan tantangan Liveness anti-spoofing & timer reset otomatis)",
+            "Integrasi REST client bertipe ketat memakai Retrofit/OkHttp (konfigurasi timeout inferensi & parsing JSON error)",
+          ],
+          en: [
+            "Real-time CameraX frame acquisition, instant buffer caching, & EXIF rotation metadata preservation",
+            "Interactive anti-spoofing Liveness challenge state machines with randomized prompts and inactivity timers",
+            "Resilient REST networking with Retrofit/OkHttp custom timeouts and structured error-body parsing",
+          ],
+        },
+        codeFile: "ExifImageCompressor.java",
+        codeSnippet: `ExifInterface srcExif = new ExifInterface(sourceFile.getAbsolutePath());\nString orientation = srcExif.getAttribute(ExifInterface.TAG_ORIENTATION);\ncompressBitmapToJpeg(frameBitmap, compressedFile, 82);\nif (orientation != null) {\n  ExifInterface dst = new ExifInterface(compressedFile.getAbsolutePath());\n  dst.setAttribute(ExifInterface.TAG_ORIENTATION, orientation);\n  dst.saveAttributes();\n}`,
+        companions: ["flutter", "python", "pytorch"],
       },
       {
         id: "riverpod",
@@ -482,6 +510,34 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
         codeFile: "rls_policy.sql",
         codeSnippet: `ALTER TABLE field_records ENABLE ROW LEVEL SECURITY;\n\nCREATE POLICY "officer_own_region_records"\nON field_records FOR ALL\nUSING (auth.uid() = officer_id);`,
         companions: ["postgresql", "flutter", "riverpod", "hive-sqlite"],
+      },
+      {
+        id: "firebase",
+        name: "Firebase & FCM",
+        brandHex: "#FFCA28",
+        categoryTag: {
+          id: "Cloud Push Messaging · Android & iOS",
+          en: "Cloud Push Messaging · Android & iOS",
+        },
+        techSummary: {
+          id: "Infrastruktur pengiriman pesan lintas platform (Firebase Cloud Messaging) yang menjaga saluran persisten berdaya rendah ke perangkat Android dan APNs iOS untuk notifikasi transaksi real-time baik saat aplikasi aktif (foreground) maupun tertutup.",
+          en: "Cross-platform cloud messaging infrastructure maintaining low-power persistent sockets to Android and iOS APNs for reliable real-time push delivery across foreground, background, and terminated app states.",
+        },
+        coreCapabilities: {
+          id: [
+            "Siklus manajemen token perangkat FCM, langganan topik (topic subscription), & payload data-message",
+            "Penanganan notifikasi lintas state (foreground local banner via flutter_local_notifications & deep-link tap)",
+            "Konfigurasi kanal prioritas notifikasi Android (NotificationChannel) & izin runtime iOS/Android 13+",
+          ],
+          en: [
+            "Device FCM token lifecycle sync, topic subscriptions, & structured data-message routing",
+            "Foreground local notification banners (flutter_local_notifications) & deep-link payload navigation",
+            "High-priority Android NotificationChannels & iOS/Android 13+ runtime permission orchestration",
+          ],
+        },
+        codeFile: "fcm_handler.dart",
+        codeSnippet: `FirebaseMessaging.onMessage.listen((RemoteMessage msg) {\n  final notif = msg.notification;\n  if (notif != null) {\n    localNotifPlugin.show(notif.hashCode, notif.title, notif.body, highPriorityChannel);\n  }\n});`,
+        companions: ["flutter", "dart", "riverpod", "java"],
       },
       {
         id: "hive-sqlite",

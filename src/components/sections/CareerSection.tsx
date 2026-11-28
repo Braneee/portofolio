@@ -285,87 +285,136 @@ export function CareerSection() {
       {/* PART 1: Scroll-Animated Industry & Education Chronicle */}
       <div
         ref={chronicleRef}
-        className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-7"
+        className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.18fr_0.82fr] lg:gap-7"
       >
-        {/* Left: Industry Internship Milestone */}
+        {/* Left: Industry Internship Timeline (2 Internships) */}
         <motion.div
           data-bounds
           onMouseMove={handleCardPointerMove}
           initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="arch-spotlight-card flex flex-col justify-between rounded-[16px] p-5 sm:p-6"
+          className="arch-spotlight-card rounded-[16px] p-5 sm:p-6"
           style={{
             backgroundColor: "var(--glass)",
             boxShadow: "inset 0 0 0 1px var(--glass-border)",
           }}
         >
-          {careerExperiences.map((exp) => (
-            <div key={exp.id} className="flex h-full flex-col justify-between">
-              <div>
-                <div className="mb-4 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-[0.06em] text-[var(--hl)]">
-                    <Briefcase size={17} weight="bold" aria-hidden="true" />
-                    <span>{t.experienceSubheading}</span>
-                  </span>
+          <div className="mb-5 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-[0.06em] text-[var(--hl)]">
+              <Briefcase size={17} weight="bold" aria-hidden="true" />
+              <span>{t.experienceSubheading}</span>
+            </span>
+            <span className="font-mono text-[11.5px] font-bold text-[var(--mut)]">
+              {careerExperiences.length}{" "}
+              {locale === "id" ? "Perusahaan" : "Companies"}
+            </span>
+          </div>
+
+          <div className="relative pl-6">
+            {/* Vertical Spine Track */}
+            <span
+              aria-hidden="true"
+              className="absolute bottom-3 left-[7px] top-2 w-[2px] rounded-full bg-[var(--mut)]/20"
+            />
+            <motion.span
+              aria-hidden="true"
+              style={{
+                scaleY: prefersReducedMotion ? 1 : spineScaleY,
+                transformOrigin: "top",
+                backgroundColor: "var(--acc)",
+              }}
+              className="absolute bottom-3 left-[7px] top-2 w-[2px] rounded-full"
+            />
+
+            <div className="space-y-8">
+              {careerExperiences.map((exp, expIdx) => (
+                <div
+                  key={exp.id}
+                  className={`relative ${
+                    expIdx > 0 ? "pt-7" : ""
+                  }`}
+                  style={
+                    expIdx > 0
+                      ? { borderTop: "1px solid rgba(var(--ir), 0.12)" }
+                      : undefined
+                  }
+                >
+                  {/* Timeline Node */}
                   <span
-                    className="rounded-[6px] px-2.5 py-1 text-[12px] font-bold text-[var(--ink)]"
-                    style={{ backgroundColor: "var(--em)" }}
-                  >
-                    {exp.period[locale]}
-                  </span>
-                </div>
+                    aria-hidden="true"
+                    className={`absolute -left-[22px] h-3.5 w-3.5 rounded-full border-2 ${
+                      expIdx > 0 ? "top-8" : "top-1.5"
+                    }`}
+                    style={{
+                      backgroundColor:
+                        expIdx === 0 ? "#10B981" : "var(--acc)",
+                      borderColor: "var(--hl)",
+                    }}
+                  />
 
-                <h3 className="text-[21px] font-bold leading-snug tracking-[-0.02em] sm:text-[24px]">
-                  {exp.role[locale]}
-                </h3>
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-[20px] font-bold leading-snug tracking-[-0.02em] sm:text-[22px]">
+                        {exp.role[locale]}
+                      </h3>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[13.5px] font-semibold text-[var(--mut)] sm:text-[14px]">
+                        <span className="text-[var(--ink)]">{exp.company}</span>
+                        <span>·</span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin size={13} weight="bold" aria-hidden="true" />
+                          <span>{exp.location}</span>
+                        </span>
+                        <span>·</span>
+                        <span className="text-[var(--hl)]">
+                          {exp.badge[locale]}
+                        </span>
+                      </div>
+                    </div>
 
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-[14px] font-semibold text-[var(--mut)]">
-                  <span className="text-[var(--ink)]">{exp.company}</span>
-                  <span>·</span>
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin size={13} weight="bold" aria-hidden="true" />
-                    <span>{exp.location}</span>
-                  </span>
-                  <span>·</span>
-                  <span className="text-[var(--hl)]">{exp.badge[locale]}</span>
-                </div>
-
-                <ul className="mt-4 list-disc space-y-2 pl-4 text-[14.5px] leading-[1.56] text-[var(--ink)]">
-                  {exp.bullets[locale].map((bullet, idx) => (
-                    <li key={idx}>{bullet}</li>
-                  ))}
-                </ul>
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {exp.tags.map((tag) => (
                     <span
-                      key={tag}
-                      className="rounded-[6px] px-2.5 py-1 text-[12px] font-semibold text-[var(--ink)]"
-                      style={{
-                        backgroundColor: "var(--bg)",
-                        boxShadow: "inset 0 0 0 1px var(--glass-border)",
-                      }}
+                      className="rounded-[6px] px-2.5 py-1 text-[11.5px] font-bold text-[var(--ink)] sm:text-[12px]"
+                      style={{ backgroundColor: "var(--em)" }}
                     >
-                      {tag}
+                      {exp.period[locale]}
                     </span>
-                  ))}
-                </div>
-              </div>
+                  </div>
 
-              {/* Integrated Field Impact Callout */}
-              <div
-                className="mt-5 rounded-[12px] border-l-[3px] px-3.5 py-2.5 text-[13.5px] leading-[1.5] text-[var(--ink)]"
-                style={{
-                  backgroundColor: "var(--bg)",
-                  borderLeftColor: "#10B981",
-                }}
-              >
-                {exp.impactNote[locale]}
-              </div>
+                  <ul className="mt-3.5 list-disc space-y-2 pl-4 text-[14px] leading-[1.58] text-[var(--ink)] sm:text-[14.5px]">
+                    {exp.bullets[locale].map((bullet, idx) => (
+                      <li key={idx}>{bullet}</li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-3.5 flex flex-wrap gap-1.5">
+                    {exp.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-[6px] px-2.5 py-1 text-[11.5px] font-semibold text-[var(--ink)]"
+                        style={{
+                          backgroundColor: "var(--bg)",
+                          boxShadow: "inset 0 0 0 1px var(--glass-border)",
+                        }}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div
+                    className="mt-4 rounded-[11px] border-l-[3px] px-3.5 py-2.5 text-[13px] leading-[1.52] text-[var(--ink)] sm:text-[13.5px]"
+                    style={{
+                      backgroundColor: "var(--bg)",
+                      borderLeftColor: expIdx === 0 ? "#38BDF8" : "#10B981",
+                    }}
+                  >
+                    {exp.impactNote[locale]}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </motion.div>
 
         {/* Right: Formal Education Timeline with Scroll-Driven Progress Spine */}

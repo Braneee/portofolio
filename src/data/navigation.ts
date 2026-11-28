@@ -126,8 +126,8 @@ export const uiStrings: Record<
     projectsHeading: "Proyek Terpilih",
     projectsSub:
       "Ketuk proyek untuk menguji simulasi layarnya atau buka studi kasus arsitektur lengkapnya.",
-    filterAll: "Semua (6)",
-    filterMobile: "Mobile (Flutter)",
+    filterAll: "Semua (7)",
+    filterMobile: "Mobile (Flutter & Java)",
     filterBackend: "Backend & Web",
     filterAi: "AI & Microservices",
     openCaseStudy: "Konteks & Studi Kasus",
@@ -207,8 +207,8 @@ export const uiStrings: Record<
     projectsHeading: "Selected Projects",
     projectsSub:
       "Select any project to preview its live screen or inspect its full architectural case study.",
-    filterAll: "All (6)",
-    filterMobile: "Mobile (Flutter)",
+    filterAll: "All (7)",
+    filterMobile: "Mobile (Flutter & Java)",
     filterBackend: "Backend & Web",
     filterAi: "AI & Microservices",
     openCaseStudy: "Context & Case Study",

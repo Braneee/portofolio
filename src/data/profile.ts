@@ -22,8 +22,8 @@ export const developerProfile: DeveloperProfile = {
     en: "Apps that feel effortless on the thumb, resilient under the hood.",
   },
   heroDescription: {
-    id: "Gibran Rais Hilmy Iskandar — pengembang Mobile (Flutter), Backend, dan Web asal Brebes. Berpengalaman membangun aplikasi offline-first berarsitektur Clean MVVM serta sistem microservices dan AI.",
-    en: "Gibran Rais Hilmy Iskandar — Mobile (Flutter), Backend, and Web developer from Brebes, Indonesia. Experienced in crafting offline-first Clean MVVM mobile apps, scalable microservices, and applied AI systems.",
+    id: "Gibran Rais Hilmy Iskandar — pengembang Mobile (Flutter & Android Java), Backend, dan Web asal Brebes. Berpengalaman membangun ekosistem aplikasi mobile produksi, biometrik liveness, serta sistem microservices dan AI.",
+    en: "Gibran Rais Hilmy Iskandar — Mobile (Flutter & Android Java), Backend, and Web developer from Brebes, Indonesia. Experienced in shipping production mobile ecosystems, anti-spoofing biometrics, and scalable microservices.",
   },
   phoneDimensions: {
     widthDp: "360 dp",
@@ -34,18 +34,18 @@ export const developerProfile: DeveloperProfile = {
     en: "I engineer mobile apps that stay responsive and reliable, even on mid-range devices and low-connectivity field areas.",
   },
   aboutBioDetail: {
-    id: "Berasal dari Brebes dan saat ini menempuh S1 Teknik Informatika semester 6 di Universitas Dian Nuswantoro (IPK 3,68/4,00 — Dean's List), dengan pengalaman magang industri membangun aplikasi kesehatan produksi serta sistem backend berkinerja tinggi.",
-    en: "Originally from Brebes and currently a 6th-semester Informatics Engineering undergraduate at Dian Nuswantoro University (GPA 3.68/4.00 — Dean's List), with industry internship experience shipping production healthcare mobile apps and high-throughput backend systems.",
+    id: "Berasal dari Brebes dan saat ini menempuh S1 Teknik Informatika semester 7 di Universitas Dian Nuswantoro (IPK 3,71/4,00 — Dean's List), dengan dua pengalaman magang industri membangun ekosistem aplikasi mobile multi-peran (Flutter & Android Java), biometrik liveness, aplikasi kesehatan, serta arsitektur backend berkinerja tinggi.",
+    en: "Originally from Brebes and currently a 7th-semester Informatics Engineering undergraduate at Dian Nuswantoro University (GPA 3.71/4.00 — Dean's List), backed by two software engineering internships shipping multi-app Flutter & Android Java ecosystems, anti-spoofing biometrics, healthcare platforms, and high-throughput backends.",
   },
   easterEggHint: {
     id: "Seperti di pengaturan Android: coba ketuk Nomor build 7 kali untuk membuka Opsi pengembang.",
     en: "Just like Android Settings: tap Build number 7 times to unlock Developer options.",
   },
   defaultSkillHint: {
-    id: "Ketuk salah satu teknologi untuk melihat bagaimana saya memakainya di proyek nyata.",
-    en: "Tap any technology chip to see how I used it in real-world projects.",
+    id: "Ketuk salah satu teknologi untuk melihat karakteristik dan kapabilitas teknisnya.",
+    en: "Tap any technology chip to inspect its technical architecture and capabilities.",
   },
-  buildNumber: "UDINUS.2026.06-R3",
+  buildNumber: "UDINUS.2026.07-R4",
   phoneDisplay: "+62 821-3529-2904",
   whatsappUrl: "https://wa.me/6282135292904",
   githubUrl: "https://github.com/Braneee",
@@ -63,8 +63,8 @@ export const developerProfile: DeveloperProfile = {
     {
       label: { id: "Fokus utama", en: "Primary focus" },
       value: {
-        id: "Flutter Mobile, Backend API (Laravel/Django), & Web",
-        en: "Flutter Mobile, Backend APIs (Laravel/Django), & Web",
+        id: "Flutter & Android (Java), Backend API (Laravel/Django), & Web",
+        en: "Flutter & Android (Java), Backend APIs (Laravel/Django), & Web",
       },
     },
     {
@@ -77,8 +77,8 @@ export const developerProfile: DeveloperProfile = {
     {
       label: { id: "Pendidikan & IPK", en: "Education & GPA" },
       value: {
-        id: "Teknik Informatika UDINUS · IPK 3,68 / 4,00 (Dean's List)",
-        en: "Informatics Eng. UDINUS · GPA 3.68 / 4.00 (Dean's List)",
+        id: "Teknik Informatika UDINUS (Sem. 7) · IPK 3,71 / 4,00 (Dean's List)",
+        en: "Informatics Eng. UDINUS (7th Sem) · GPA 3.71 / 4.00 (Dean's List)",
       },
     },
     {
@@ -109,26 +109,26 @@ export const heroSlides: HeroSlide[] = [
   {
     kind: "route",
     appTitle: {
-      id: "WarungKu POS · Scanner",
-      en: "WarungKu POS · Scanner",
+      id: "Talang Laundry · Driver App",
+      en: "Talang Laundry · Driver App",
     },
-    headline: { id: "< 0,4 dtk", en: "< 0.4 sec" },
+    headline: { id: "Dual-App", en: "Dual-App" },
     subline: {
-      id: "Pindai Barcode → Keranjang",
-      en: "Barcode Scan → Cart",
+      id: "Riverpod · FCM · GPS Route",
+      en: "Riverpod · FCM · GPS Route",
     },
     backgroundHex: "#EFE9DA",
   },
   {
     kind: "streak",
     appTitle: {
-      id: "Presensi AI · ArcFace",
-      en: "Presence AI · ArcFace",
+      id: "Absensio · Liveness AI",
+      en: "Absensio · Liveness AI",
     },
-    headline: { id: "Cosine Match", en: "Cosine Match" },
+    headline: { id: "Anti-Spoof", en: "Anti-Spoof" },
     subline: {
-      id: "Laravel 11 + Flask Engine",
-      en: "Laravel 11 + Flask Engine",
+      id: "Android Java · CameraX",
+      en: "Android Java · CameraX",
     },
     backgroundHex: "#E3E8F3",
   },
@@ -143,8 +143,8 @@ export const engineeringVitals: EngineeringVitalItem[] = [
       en: "Resilient Field Sync",
     },
     detail: {
-      id: "Antrean lokal Hive DB & sqflite otomatis tersinkron ke Supabase saat koneksi kembali.",
-      en: "Local Hive DB & sqflite queues sync automatically to Supabase once signal recovers.",
+      id: "Antrean lokal Hive DB otomatis tersinkron ke Supabase saat koneksi kembali.",
+      en: "Local Hive DB queues sync automatically to Supabase once signal recovers.",
     },
   },
   {
@@ -155,28 +155,28 @@ export const engineeringVitals: EngineeringVitalItem[] = [
       en: "Modular Clean Architecture",
     },
     detail: {
-      id: "Pemisahan tegas Presentation, Domain, dan Data memakai Riverpod & kontrol akses RBAC.",
-      en: "Strict Presentation, Domain, and Data separation powered by Riverpod & RBAC.",
+      id: "Pemisahan tegas Presentation, Domain, dan Data memakai Riverpod, Provider & RBAC.",
+      en: "Strict Presentation, Domain, and Data separation powered by Riverpod, Provider & RBAC.",
     },
   },
   {
     id: "shipped-systems",
-    metric: "6 Sistem",
+    metric: "7 Sistem",
     label: {
       id: "Mobile, Backend & AI",
       en: "Mobile, Backend & AI",
     },
     detail: {
-      id: "Mencakup aplikasi Flutter produksi, marketplace lokasi, antrean Celery/RabbitMQ, dan visi komputer.",
-      en: "Spanning production Flutter apps, geo-marketplaces, Celery/RabbitMQ queues, and computer vision.",
+      id: "Mencakup ekosistem Flutter & Java produksi, antrean Celery/RabbitMQ, dan biometrik wajah.",
+      en: "Spanning production Flutter & Java mobile ecosystems, Celery/RabbitMQ queues, and biometrics.",
     },
   },
   {
     id: "academic-ai",
-    metric: "IPK 3,68",
+    metric: "IPK 3,71",
     label: {
-      id: "Dean's List & 3 Sertifikasi IBM",
-      en: "Dean's List & 3 IBM Certs",
+      id: "Semester 7 · Dean's List",
+      en: "7th Sem · Dean's List",
     },
     detail: {
       id: "Konsistensi akademik disertai sertifikasi profesional AI Engineering & Machine Learning dari IBM.",

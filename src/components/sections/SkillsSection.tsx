@@ -23,12 +23,14 @@ import {
   SiDart,
   SiDjango,
   SiDocker,
+  SiFirebase,
   SiFlask,
   SiFlutter,
   SiLangchain,
   SiLaravel,
   SiMysql,
   SiNextdotjs,
+  SiOpenjdk,
   SiPhp,
   SiPostgresql,
   SiPython,
@@ -73,6 +75,8 @@ function TechBrandLogo({
       return <SiFlutter size={size} style={style} aria-hidden="true" />;
     case "dart":
       return <SiDart size={size} style={style} aria-hidden="true" />;
+    case "java":
+      return <SiOpenjdk size={size} style={style} aria-hidden="true" />;
     case "riverpod":
       return (
         <TreeStructure
@@ -108,6 +112,8 @@ function TechBrandLogo({
       return <SiDocker size={size + 1} style={style} aria-hidden="true" />;
     case "supabase":
       return <SiSupabase size={size} style={style} aria-hidden="true" />;
+    case "firebase":
+      return <SiFirebase size={size} style={style} aria-hidden="true" />;
     case "hive-sqlite":
       return <SiSqlite size={size} style={style} aria-hidden="true" />;
     case "postgresql":
@@ -326,8 +332,8 @@ export function SkillsSection() {
 
         <span className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--hl)]">
           {locale === "id"
-            ? "22 Teknologi · 3 Lapisan"
-            : "22 Technologies · 3 Tiers"}
+            ? `${allSkillsMap.size} Teknologi · 3 Lapisan`
+            : `${allSkillsMap.size} Technologies · 3 Tiers`}
         </span>
       </div>
 
