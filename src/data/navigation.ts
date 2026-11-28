@@ -67,15 +67,13 @@ export const uiStrings: Record<
     closeModal: string;
     skillsHeading: string;
     skillsSub: string;
-    scenarioBarLabel: string;
-    scenarioHint: string;
-    tabArchitecture: string;
+    tabOverview: string;
     tabCodePattern: string;
+    techSummaryLabel: string;
+    capabilitiesLabel: string;
+    connectedStackLabel: string;
     copySnippet: string;
     snippetCopied: string;
-    archFlowLabel: string;
-    connectedStackLabel: string;
-    usedInLabel: string;
     careerHeading: string;
     careerSub: string;
     experienceSubheading: string;
@@ -140,18 +138,16 @@ export const uiStrings: Record<
     caseStudyArchitecture: "Arsitektur Sistem",
     caseStudyHighlights: "Kontribusi Teknis Utama",
     closeModal: "Tutup detail proyek",
-    skillsHeading: "Keahlian & Arsitektur",
+    skillsHeading: "Keahlian & Tech Stack",
     skillsSub:
-      "Pilih skenario sistem di bawah atau klik node teknologi mana pun untuk melihat jalur kabel data, relasi layanan, dan pola kodenya.",
-    scenarioBarLabel: "Skenario Sistem:",
-    scenarioHint: "Klik skenario atau chip mana pun",
-    tabArchitecture: "Arsitektur",
-    tabCodePattern: "Pola Kode",
+      "Klik teknologi mana pun untuk melihat karakteristik teknisnya, kapabilitas yang dikuasai, relasi ekosistem, serta contoh pola kodenya.",
+    tabOverview: "Spesifikasi",
+    tabCodePattern: "Kode",
+    techSummaryLabel: "Karakteristik Teknologi",
+    capabilitiesLabel: "Kapabilitas Teknis yang Dikuasai",
+    connectedStackLabel: "Ekosistem Pasangan",
     copySnippet: "Salin",
     snippetCopied: "Tersalin",
-    archFlowLabel: "Jalur Arsitektur Aktif",
-    connectedStackLabel: "Terhubung langsung dengan",
-    usedInLabel: "Diterapkan pada",
     careerHeading: "Karier, Pendidikan & Sertifikasi",
     careerSub:
       "Jejak magang industri, rekam akademik, serta arsip sertifikat resmi IBM & Coursera yang dapat diperiksa langsung.",
@@ -223,18 +219,16 @@ export const uiStrings: Record<
     caseStudyArchitecture: "System Architecture",
     caseStudyHighlights: "Key Engineering Contributions",
     closeModal: "Close project details",
-    skillsHeading: "Skills & Architecture",
+    skillsHeading: "Tech Stack & Capabilities",
     skillsSub:
-      "Pick a live system scenario below or click any technology node to inspect its data wiring, connected services, and code pattern.",
-    scenarioBarLabel: "System Scenarios:",
-    scenarioHint: "Click any scenario or node",
-    tabArchitecture: "Architecture",
-    tabCodePattern: "Code Pattern",
+      "Select any technology node to inspect its core technical characteristics, mastered engineering capabilities, ecosystem pairings, and code patterns.",
+    tabOverview: "Overview",
+    tabCodePattern: "Code",
+    techSummaryLabel: "Technical Overview",
+    capabilitiesLabel: "Core Mastered Capabilities",
+    connectedStackLabel: "Ecosystem Pairings",
     copySnippet: "Copy",
     snippetCopied: "Copied",
-    archFlowLabel: "Active Architecture Path",
-    connectedStackLabel: "Directly wired with",
-    usedInLabel: "Deployed in",
     careerHeading: "Career, Education & Certifications",
     careerSub:
       "Industry internship milestones, academic honors, and verifiable IBM & Coursera credentials with live document previews.",

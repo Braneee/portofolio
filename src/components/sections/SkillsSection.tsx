@@ -8,7 +8,6 @@ import React, {
   useState,
 } from "react";
 import {
-  ArrowUpRight,
   Check,
   Code,
   Copy,
@@ -16,6 +15,7 @@ import {
   Database,
   DeviceMobile,
   GitMerge,
+  Sparkle,
   TreeStructure,
 } from "@phosphor-icons/react";
 import {
@@ -43,14 +43,10 @@ import {
 } from "react-icons/si";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { uiStrings } from "@/data/navigation";
-import {
-  architectureScenarios,
-  skillArchitectureLayers,
-} from "@/data/skills";
+import { skillArchitectureLayers } from "@/data/skills";
 import { usePortfolioShell } from "@/components/chrome/PortfolioShellProvider";
 import type {
   ArchTierId,
-  ScenarioId,
   SkillChipItem,
   SkillIconKey,
 } from "@/types/portfolio";
@@ -161,12 +157,12 @@ function TierGlyph({ id }: { id: ArchTierId }) {
   }
 }
 
-function resolveWireColor(brandHex: string): string {
+function resolveBrandAccent(brandHex: string): string {
   return brandHex === "var(--ink)" ? "#38BDF8" : brandHex;
 }
 
 export function SkillsSection() {
-  const { locale, scrollToSection } = usePortfolioShell();
+  const { locale } = usePortfolioShell();
   const prefersReducedMotion = useReducedMotion() ?? false;
   const t = uiStrings[locale];
 
@@ -181,10 +177,9 @@ export function SkillsSection() {
   }, []);
 
   const [selectedId, setSelectedId] = useState<SkillIconKey>("flutter");
-  const [activeScenarioId, setActiveScenarioId] = useState<ScenarioId | null>(
-    "offline"
+  const [inspectorTab, setInspectorTab] = useState<"overview" | "code">(
+    "overview"
   );
-  const [inspectorTab, setInspectorTab] = useState<"arch" | "code">("arch");
   const [copiedCode, setCopiedCode] = useState(false);
   const [wires, setWires] = useState<WireSegment[]>([]);
 
@@ -193,46 +188,23 @@ export function SkillsSection() {
   const activeSkill =
     allSkillsMap.get(selectedId) ?? skillArchitectureLayers[0].skills[0];
 
-  const activeScenario = useMemo(
-    () =>
-      activeScenarioId
-        ? (architectureScenarios.find((s) => s.id === activeScenarioId) ?? null)
-        : null,
-    [activeScenarioId]
-  );
+  const activeAccentHex = resolveBrandAccent(activeSkill.brandHex);
 
-  // Determine engaged nodes and directed wiring edges
+  // Direct ecosystem companions for the currently selected technology
   const { engagedSet, directedEdges } = useMemo(() => {
-    if (activeScenario) {
-      const set = new Set<SkillIconKey>(activeScenario.chain);
-      const edges: [SkillIconKey, SkillIconKey, string][] = [];
-      for (let i = 0; i < activeScenario.chain.length - 1; i++) {
-        const fromKey = activeScenario.chain[i];
-        const toKey = activeScenario.chain[i + 1];
-        const fromNode = allSkillsMap.get(fromKey);
-        edges.push([
-          fromKey,
-          toKey,
-          resolveWireColor(fromNode?.brandHex ?? "#29B6F6"),
-        ]);
-      }
-      return { engagedSet: set, directedEdges: edges };
-    }
-
     const set = new Set<SkillIconKey>([
       activeSkill.id,
       ...activeSkill.companions,
     ]);
-    const wireHex = resolveWireColor(activeSkill.brandHex);
     const edges: [SkillIconKey, SkillIconKey, string][] =
       activeSkill.companions.map((targetId) => [
         activeSkill.id,
         targetId,
-        wireHex,
+        activeAccentHex,
       ]);
 
     return { engagedSet: set, directedEdges: edges };
-  }, [activeScenario, activeSkill, allSkillsMap]);
+  }, [activeSkill, activeAccentHex]);
 
   // Measure real DOM positions of chips inside #graph-stage and compute smooth SVG Bezier wires
   const recomputeWires = useCallback(() => {
@@ -286,7 +258,7 @@ export function SkillsSection() {
         id: `${fromId}-${toId}-${idx}`,
         d,
         color,
-        durationSec: 1.45 + idx * 0.22,
+        durationSec: 1.5 + idx * 0.22,
       });
     });
 
@@ -311,25 +283,6 @@ export function SkillsSection() {
     ro.observe(stageEl);
     return () => ro.disconnect();
   }, [recomputeWires]);
-
-  const handleSelectScenario = (scenarioId: ScenarioId) => {
-    const found = architectureScenarios.find((s) => s.id === scenarioId);
-    if (!found) return;
-    if (activeScenarioId === scenarioId) {
-      setActiveScenarioId(null);
-      return;
-    }
-    setActiveScenarioId(scenarioId);
-    setSelectedId(found.chain[0]);
-  };
-
-  const handleSelectNode = (nodeId: SkillIconKey) => {
-    setSelectedId(nodeId);
-    // Keep scenario active if clicked node belongs to the active scenario chain; otherwise switch to direct node wiring
-    if (activeScenario && !activeScenario.chain.includes(nodeId)) {
-      setActiveScenarioId(null);
-    }
-  };
 
   const handleCardPointerMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -357,92 +310,60 @@ export function SkillsSection() {
       id="s-keahlian"
       className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-14 lg:py-[11vh]"
     >
-      <div className="mb-6 sm:mb-8">
-        <h2 className="text-[clamp(30px,4.5vw,52px)] font-semibold leading-none tracking-[-0.035em]">
-          {t.skillsHeading}
-        </h2>
-        <p className="mt-3 max-w-[60ch] text-[15px] leading-[1.52] text-[var(--mut)] sm:text-[16px]">
-          {t.skillsSub}
-        </p>
-
-        {/* 1-Click System Scenario Blueprints Bar */}
-        <div
-          data-bounds
-          className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-b pb-4"
-          style={{ borderColor: "rgba(var(--ir), 0.14)" }}
-        >
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[12.5px] font-bold text-[var(--mut)] sm:text-[13px]">
-              {t.scenarioBarLabel}
-            </span>
-            {architectureScenarios.map((sc) => {
-              const isOn = activeScenarioId === sc.id;
-              return (
-                <button
-                  key={sc.id}
-                  type="button"
-                  aria-pressed={isOn}
-                  onClick={() => handleSelectScenario(sc.id)}
-                  className={`min-h-[38px] cursor-pointer rounded-[8px] px-3 py-1.5 text-[12.5px] font-bold transition-all duration-200 active:scale-[0.97] sm:text-[13px] ${
-                    isOn
-                      ? "text-[var(--ink)]"
-                      : "text-[var(--ink)] opacity-80 hover:opacity-100"
-                  }`}
-                  style={{
-                    backgroundColor: isOn ? "var(--ind)" : "var(--glass)",
-                    boxShadow: isOn
-                      ? "inset 0 0 0 1.5px var(--hl)"
-                      : "inset 0 0 0 1px var(--glass-border)",
-                  }}
-                >
-                  {sc.shortLabel[locale]}
-                </button>
-              );
-            })}
-          </div>
-
-          <span className="hidden text-[12px] font-medium text-[var(--mut)] xl:inline">
-            {t.scenarioHint}
-          </span>
+      {/* Clean Editorial Header (Zero Scenario Clutter) */}
+      <div
+        className="mb-8 flex flex-col justify-between gap-4 pb-6 sm:mb-10 lg:flex-row lg:items-end"
+        style={{ borderBottom: "1px solid rgba(var(--ir), 0.14)" }}
+      >
+        <div>
+          <h2 className="text-[clamp(30px,4.5vw,52px)] font-semibold leading-none tracking-[-0.035em]">
+            {t.skillsHeading}
+          </h2>
+          <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.55] text-[var(--mut)] sm:text-[16px]">
+            {t.skillsSub}
+          </p>
         </div>
+
+        <span className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--hl)]">
+          {locale === "id"
+            ? "22 Teknologi · 3 Lapisan"
+            : "22 Technologies · 3 Tiers"}
+        </span>
       </div>
 
-      {/* Main Split Workbench: 3-Tier Interactive Graph (with Live Bezier Wires) + Node/Code Inspector */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.16fr_0.84fr] lg:gap-7">
-        {/* Left on Desktop / Second on Mobile: 3-Tier Graph + SVG Wire Overlay */}
+      {/* Main Split: 3-Tier Interactive Stack Matrix (Left) + Technical Dossier Panel (Right) */}
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
+        {/* Left on Desktop / Second on Mobile: 3-Tier Stack Matrix + Live Ecosystem Bezier Wires */}
         <div
           ref={stageRef}
           className="order-2 relative flex flex-col gap-4 lg:order-1"
         >
-          {/* Real-Time Curved SVG Bezier Wire Layer */}
+          {/* Real-Time Curved SVG Bezier Ecosystem Wire Layer */}
           <svg
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible"
           >
             {wires.map((w) => (
               <g key={w.id}>
-                {/* Soft outer halo */}
                 <path
                   d={w.d}
                   fill="none"
                   stroke={w.color}
                   strokeWidth={4}
-                  strokeOpacity={0.12}
+                  strokeOpacity={0.11}
                   strokeLinecap="round"
                 />
-                {/* Crisp dashed circuit line */}
                 <path
                   d={w.d}
                   fill="none"
                   stroke={w.color}
-                  strokeWidth={1.75}
-                  strokeOpacity={0.58}
+                  strokeWidth={1.6}
+                  strokeOpacity={0.55}
                   strokeDasharray="5 4"
                   strokeLinecap="round"
                 />
-                {/* Animated glowing data packet */}
                 {!prefersReducedMotion && (
-                  <circle r={3.6} fill={w.color}>
+                  <circle r={3.2} fill={w.color}>
                     <animateMotion
                       dur={`${w.durationSec}s`}
                       repeatCount="indefinite"
@@ -486,6 +407,10 @@ export function SkillsSection() {
                     </p>
                   </div>
                 </div>
+
+                <span className="hidden font-mono text-[11px] font-bold tracking-[0.08em] text-[var(--mut)]/75 sm:inline">
+                  {layer.tierCode}
+                </span>
               </div>
 
               {/* Tactile Keycap Technology Nodes */}
@@ -508,7 +433,7 @@ export function SkillsSection() {
                       type="button"
                       data-skill-node={chip.id}
                       aria-pressed={isSelected}
-                      onClick={() => handleSelectNode(chip.id)}
+                      onClick={() => setSelectedId(chip.id)}
                       whileTap={
                         prefersReducedMotion ? undefined : { scale: 0.96 }
                       }
@@ -517,20 +442,19 @@ export function SkillsSection() {
                           ? "font-bold text-[var(--ink)] opacity-100"
                           : isEngaged
                             ? "font-semibold text-[var(--ink)] opacity-100"
-                            : "font-semibold text-[var(--ink)] opacity-42 hover:opacity-95"
+                            : "font-semibold text-[var(--ink)] opacity-75 hover:opacity-100"
                       }`}
                       style={{
                         backgroundColor: isSelected
                           ? "var(--ind)"
                           : "var(--bg)",
                         boxShadow: isSelected
-                          ? `inset 0 1px 0 rgba(255,255,255,0.2), inset 0 0 0 1.5px ${borderRing}`
+                          ? `inset 0 1px 0 rgba(255,255,255,0.22), inset 0 0 0 1.6px ${borderRing}`
                           : isEngaged
-                            ? `inset 0 1px 0 rgba(255,255,255,0.14), inset 0 0 0 1.2px ${borderRing}99`
+                            ? `inset 0 1px 0 rgba(255,255,255,0.14), inset 0 0 0 1.2px ${borderRing}90`
                             : undefined,
                       }}
                     >
-                      {/* Tinted Micro-Badge Housing Official Brand Logo */}
                       <span
                         className="grid h-6 w-6 shrink-0 place-items-center rounded-[6px]"
                         style={{ backgroundColor: tileTint }}
@@ -550,49 +474,56 @@ export function SkillsSection() {
           ))}
         </div>
 
-        {/* Right Sticky on Desktop / First on Mobile: Live Node & Code Pattern Inspector */}
+        {/* Right Sticky on Desktop / First on Mobile: Rich Technical Specification Dossier */}
         <div
           data-bounds
-          className="order-1 rounded-[16px] p-4 sm:p-5 lg:sticky lg:top-28 lg:order-2"
+          className="order-1 relative overflow-hidden rounded-[18px] p-5 sm:p-6 lg:sticky lg:top-28 lg:order-2"
           style={{
             backgroundColor: "var(--glass)",
             boxShadow: "inset 0 0 0 1px var(--glass-border)",
           }}
         >
-          {/* Inspector Header + Segmented Architecture / Code Switch */}
+          {/* Dynamic Brand-Colored Top Accent Line */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] transition-colors duration-300"
+            style={{ backgroundColor: activeAccentHex }}
+          />
+
+          {/* Dossier Header + Segmented Spesifikasi / Kode Switch */}
           <div
-            className="flex flex-wrap items-start justify-between gap-3 pb-3.5"
-            style={{ borderBottom: "1px solid rgba(var(--ir), 0.12)" }}
+            className="flex flex-wrap items-start justify-between gap-3.5 pb-4"
+            style={{ borderBottom: "1px solid rgba(var(--ir), 0.13)" }}
           >
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex min-w-0 items-center gap-3.5">
               <div
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-[11px]"
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] transition-colors duration-300"
                 style={{
                   backgroundColor: activeBadgeTint,
-                  boxShadow: "inset 0 0 0 1px var(--glass-border)",
+                  boxShadow: `inset 0 0 0 1px ${activeAccentHex}45`,
                 }}
               >
                 <TechBrandLogo
                   iconKey={activeSkill.id}
-                  size={23}
+                  size={25}
                   color={activeSkill.brandHex}
                 />
               </div>
 
               <div className="min-w-0">
-                <h3 className="truncate text-[19px] font-bold leading-tight tracking-[-0.02em] text-[var(--ink)] sm:text-[21px]">
+                <h3 className="truncate text-[20px] font-bold leading-tight tracking-[-0.025em] text-[var(--ink)] sm:text-[23px]">
                   {activeSkill.name}
                 </h3>
-                <span className="mt-0.5 block truncate text-[12.5px] font-semibold text-[var(--hl)]">
-                  {activeSkill.archRole[locale]}
+                <span className="mt-0.5 block truncate font-mono text-[11.5px] font-semibold text-[var(--hl)] sm:text-[12px]">
+                  {activeSkill.categoryTag[locale]}
                 </span>
               </div>
             </div>
 
-            {/* Segmented Tab Switch: Arsitektur | Pola Kode */}
+            {/* Segmented Tab Switch: Spesifikasi | Kode */}
             <div
               role="tablist"
-              aria-label="Mode inspektur teknologi"
+              aria-label="Mode spesifikasi teknologi"
               className="inline-flex shrink-0 rounded-[9px] p-1"
               style={{
                 backgroundColor: "var(--bg)",
@@ -602,22 +533,22 @@ export function SkillsSection() {
               <button
                 type="button"
                 role="tab"
-                aria-selected={inspectorTab === "arch"}
-                onClick={() => setInspectorTab("arch")}
-                className={`cursor-pointer rounded-[6px] px-2.5 py-1.5 text-[12px] font-bold transition-colors ${
-                  inspectorTab === "arch"
+                aria-selected={inspectorTab === "overview"}
+                onClick={() => setInspectorTab("overview")}
+                className={`cursor-pointer rounded-[6px] px-3 py-1.5 text-[12px] font-bold transition-colors ${
+                  inspectorTab === "overview"
                     ? "bg-[var(--ind)] text-[var(--ink)]"
                     : "text-[var(--mut)] hover:text-[var(--ink)]"
                 }`}
               >
-                {t.tabArchitecture}
+                {t.tabOverview}
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={inspectorTab === "code"}
                 onClick={() => setInspectorTab("code")}
-                className={`inline-flex cursor-pointer items-center gap-1 rounded-[6px] px-2.5 py-1.5 text-[12px] font-bold transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] px-3 py-1.5 text-[12px] font-bold transition-colors ${
                   inspectorTab === "code"
                     ? "bg-[var(--ind)] text-[var(--ink)]"
                     : "text-[var(--mut)] hover:text-[var(--ink)]"
@@ -629,123 +560,80 @@ export function SkillsSection() {
             </div>
           </div>
 
-          {/* Active Scenario Step-by-Step Chain Banner */}
-          {activeScenario && (
-            <div
-              className="mt-3.5 rounded-[12px] p-3"
-              style={{
-                backgroundColor: "var(--bg)",
-                boxShadow: "inset 0 0 0 1px var(--glass-border)",
-              }}
-            >
-              <strong className="block text-[13px] font-bold text-[var(--hl)]">
-                {activeScenario.title[locale]}
-              </strong>
-              <p className="mt-1 text-[12.5px] leading-[1.52] text-[var(--mut)]">
-                {activeScenario.stepsSummary[locale]}
-              </p>
-
-              {/* Clickable chain sequence pills */}
-              <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                {activeScenario.chain.map((stepKey, idx) => {
-                  const stepNode = allSkillsMap.get(stepKey);
-                  if (!stepNode) return null;
-                  const isCurrent = stepKey === selectedId;
-                  return (
-                    <button
-                      key={stepKey}
-                      type="button"
-                      onClick={() => setSelectedId(stepKey)}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] px-2 py-1 text-[11.5px] font-bold transition-colors ${
-                        isCurrent
-                          ? "bg-[var(--ind)] text-[var(--ink)] shadow-[inset_0_0_0_1px_var(--hl)]"
-                          : "bg-[var(--glass)] text-[var(--mut)] hover:text-[var(--ink)]"
-                      }`}
-                    >
-                      <span>{idx + 1}.</span>
-                      <TechBrandLogo
-                        iconKey={stepNode.id}
-                        size={12}
-                        color={stepNode.brandHex}
-                      />
-                      <span>{stepNode.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Tab Panels */}
+          {/* Animated Dossier Content */}
           <AnimatePresence mode="wait" initial={false}>
-            {inspectorTab === "arch" ? (
+            {inspectorTab === "overview" ? (
               <motion.div
-                key={`arch-${activeSkill.id}-${locale}`}
+                key={`overview-${activeSkill.id}-${locale}`}
                 initial={
-                  prefersReducedMotion ? false : { opacity: 0, y: 6 }
+                  prefersReducedMotion ? false : { opacity: 0, y: 8 }
                 }
                 animate={{ opacity: 1, y: 0 }}
                 exit={
-                  prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }
+                  prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
                 }
-                transition={{ duration: 0.18 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 aria-live="polite"
-                className="mt-4 space-y-4"
+                className="mt-4 space-y-5"
               >
-                <p className="text-[14.5px] leading-[1.58] text-[var(--ink)] sm:text-[15px]">
-                  {activeSkill.usageProof[locale]}
-                </p>
+                {/* 1. Pure Technical Definition & Architecture */}
+                <div>
+                  <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--mut)]">
+                    {t.techSummaryLabel}
+                  </span>
+                  <p className="text-[14.5px] leading-[1.64] text-[var(--ink)] sm:text-[15px]">
+                    {activeSkill.techSummary[locale]}
+                  </p>
+                </div>
 
-                {activeSkill.companions.length > 0 && (
-                  <div>
-                    <span className="mb-2 flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.05em] text-[var(--mut)]">
-                      <GitMerge
-                        size={14}
-                        weight="bold"
-                        className="text-[var(--hl)]"
-                        aria-hidden="true"
-                      />
-                      <span>{t.connectedStackLabel}</span>
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {activeSkill.companions.map((compKey) => {
-                        const comp = allSkillsMap.get(compKey);
-                        if (!comp) return null;
-                        return (
-                          <button
-                            key={comp.id}
-                            type="button"
-                            onClick={() => handleSelectNode(comp.id)}
-                            className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 py-1 text-[12px] font-semibold text-[var(--ink)] transition-transform active:scale-95"
-                            style={{
-                              backgroundColor: "var(--bg)",
-                              boxShadow: "inset 0 0 0 1px var(--glass-border)",
-                            }}
-                          >
-                            <TechBrandLogo
-                              iconKey={comp.id}
-                              size={13}
-                              color={comp.brandHex}
-                            />
-                            <span>{comp.name}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                {/* 2. Structured Mastered Capabilities List */}
+                <div
+                  className="pt-4"
+                  style={{ borderTop: "1px solid rgba(var(--ir), 0.12)" }}
+                >
+                  <span className="mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--mut)]">
+                    <Sparkle
+                      size={13}
+                      weight="fill"
+                      style={{ color: activeAccentHex }}
+                      aria-hidden="true"
+                    />
+                    <span>{t.capabilitiesLabel}</span>
+                  </span>
+
+                  <div className="space-y-2">
+                    {activeSkill.coreCapabilities[locale].map((cap, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-start gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] leading-[1.52] text-[var(--ink)] sm:text-[14px]"
+                        style={{
+                          backgroundColor: "var(--bg)",
+                          boxShadow: "inset 0 0 0 1px var(--glass-border)",
+                        }}
+                      >
+                        <span
+                          className="mt-0.5 shrink-0 font-mono text-[11px] font-extrabold"
+                          style={{ color: activeAccentHex }}
+                        >
+                          0{idx + 1}
+                        </span>
+                        <span>{cap}</span>
+                      </div>
+                    ))}
                   </div>
-                )}
+                </div>
               </motion.div>
             ) : (
               <motion.div
                 key={`code-${activeSkill.id}`}
                 initial={
-                  prefersReducedMotion ? false : { opacity: 0, y: 6 }
+                  prefersReducedMotion ? false : { opacity: 0, y: 8 }
                 }
                 animate={{ opacity: 1, y: 0 }}
                 exit={
-                  prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }
+                  prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
                 }
-                transition={{ duration: 0.18 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-4"
               >
                 <div
@@ -756,7 +644,7 @@ export function SkillsSection() {
                   }}
                 >
                   <div
-                    className="flex items-center justify-between px-3 py-2 text-[11.5px]"
+                    className="flex items-center justify-between px-3.5 py-2 text-[11.5px]"
                     style={{
                       borderBottom: "1px solid rgba(var(--ir), 0.1)",
                     }}
@@ -767,7 +655,7 @@ export function SkillsSection() {
                     <button
                       type="button"
                       onClick={handleCopySnippet}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-[5px] px-2 py-0.5 font-semibold text-[var(--ink)] transition-colors hover:text-[var(--hl)]"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] px-2.5 py-1 font-semibold text-[var(--ink)] transition-colors hover:text-[var(--hl)]"
                       style={{ backgroundColor: "var(--glass)" }}
                     >
                       {copiedCode ? (
@@ -781,7 +669,7 @@ export function SkillsSection() {
                     </button>
                   </div>
 
-                  <pre className="overflow-x-auto p-3.5 font-mono text-[12px] leading-[1.62] text-[var(--ink)] select-text sm:text-[12.5px]">
+                  <pre className="overflow-x-auto p-4 font-mono text-[12px] leading-[1.64] text-[var(--ink)] select-text sm:text-[12.5px]">
                     <code>{activeSkill.codeSnippet}</code>
                   </pre>
                 </div>
@@ -789,29 +677,49 @@ export function SkillsSection() {
             )}
           </AnimatePresence>
 
-          {/* Bottom Deployed-In Footer */}
-          <div
-            className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-3.5"
-            style={{ borderTop: "1px solid rgba(var(--ir), 0.12)" }}
-          >
-            <span className="text-[12px] font-semibold text-[var(--mut)]">
-              {t.usedInLabel}:
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {activeSkill.usedInProjects.map((projName) => (
-                <button
-                  key={projName}
-                  type="button"
-                  onClick={() => scrollToSection("proyek")}
-                  className="inline-flex min-h-[30px] cursor-pointer items-center gap-1 rounded-[6px] px-2.5 py-1 text-[12px] font-bold text-[var(--ink)] transition-transform active:scale-95"
-                  style={{ backgroundColor: "var(--em)" }}
-                >
-                  <span>{projName}</span>
-                  <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
-                </button>
-              ))}
+          {/* Ecosystem Pairings Footer (Always Visible for Smooth Navigation) */}
+          {activeSkill.companions.length > 0 && (
+            <div
+              className="mt-5 pt-4"
+              style={{ borderTop: "1px solid rgba(var(--ir), 0.12)" }}
+            >
+              <span className="mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--mut)]">
+                <GitMerge
+                  size={14}
+                  weight="bold"
+                  style={{ color: activeAccentHex }}
+                  aria-hidden="true"
+                />
+                <span>{t.connectedStackLabel}</span>
+              </span>
+
+              <div className="flex flex-wrap gap-1.5">
+                {activeSkill.companions.map((compKey) => {
+                  const comp = allSkillsMap.get(compKey);
+                  if (!comp) return null;
+                  return (
+                    <button
+                      key={comp.id}
+                      type="button"
+                      onClick={() => setSelectedId(comp.id)}
+                      className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 py-1 text-[12px] font-semibold text-[var(--ink)] transition-all hover:scale-[1.02] active:scale-95"
+                      style={{
+                        backgroundColor: "var(--bg)",
+                        boxShadow: "inset 0 0 0 1px var(--glass-border)",
+                      }}
+                    >
+                      <TechBrandLogo
+                        iconKey={comp.id}
+                        size={13}
+                        color={comp.brandHex}
+                      />
+                      <span>{comp.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

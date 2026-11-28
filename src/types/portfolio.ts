@@ -178,27 +178,16 @@ export type SkillIconKey =
 
 export type ArchTierId = "tampilan" | "logika" | "data";
 
-export type ScenarioId = "offline" | "async" | "ai" | "geo";
-
-export interface ArchitectureScenario {
-  id: ScenarioId;
-  shortLabel: LocalizedText;
-  title: LocalizedText;
-  stepsSummary: LocalizedText;
-  chain: SkillIconKey[];
-}
-
 export interface SkillChipItem {
   id: SkillIconKey;
   name: string;
   brandHex: string;
-  archRole: LocalizedText;
-  usageProof: LocalizedText;
+  categoryTag: LocalizedText;
+  techSummary: LocalizedText;
+  coreCapabilities: Record<Locale, string[]>;
   codeFile: string;
   codeSnippet: string;
   companions: SkillIconKey[];
-  activeTiers: ArchTierId[];
-  usedInProjects: string[];
 }
 
 export interface SkillLayerItem {

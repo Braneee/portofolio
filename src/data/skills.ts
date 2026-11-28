@@ -1,83 +1,13 @@
-import type {
-  ArchitectureScenario,
-  SkillLayerItem,
-} from "@/types/portfolio";
-
-export const architectureScenarios: ArchitectureScenario[] = [
-  {
-    id: "offline",
-    shortLabel: {
-      id: "1. Offline-First Sync",
-      en: "1. Offline-First Sync",
-    },
-    title: {
-      id: "Alur Offline-First Sync (STPI Mobile)",
-      en: "Offline-First Sync Pipeline (STPI Mobile)",
-    },
-    stepsSummary: {
-      id: "1. Input pasien di Flutter → 2. State Riverpod → 3. Simpan luring di Hive/SQLite → 4. Rekonsiliasi otomatis ke Supabase saat sinyal pulih.",
-      en: "1. Field entry in Flutter → 2. Riverpod state → 3. Offline write to Hive/SQLite → 4. Auto-reconcile to Supabase upon reconnection.",
-    },
-    chain: ["flutter", "riverpod", "hive-sqlite", "supabase"],
-  },
-  {
-    id: "async",
-    shortLabel: {
-      id: "2. Async Queue Engine",
-      en: "2. Async Queue Engine",
-    },
-    title: {
-      id: "Alur Async High-Traffic Queue (LMS API)",
-      en: "Async High-Traffic Queue (LMS API)",
-    },
-    stepsSummary: {
-      id: "1. Request sertifikat di Django REST → 2. Antrean RabbitMQ → 3. Eksekusi PDF di Celery → 4. Cache status di Redis dalam Docker.",
-      en: "1. Certificate request in Django REST → 2. RabbitMQ broker → 3. Celery PDF worker → 4. Redis state cache inside Docker.",
-    },
-    chain: ["django", "rabbitmq", "celery", "redis", "docker"],
-  },
-  {
-    id: "ai",
-    shortLabel: {
-      id: "3. AI Face Microservice",
-      en: "3. AI Face Microservice",
-    },
-    title: {
-      id: "Alur Biometric AI Microservice (Presensi)",
-      en: "Biometric AI Microservice (Presence)",
-    },
-    stepsSummary: {
-      id: "1. Sesi kelas di Laravel 11 → 2. Kirim frame ke microservice Flask → 3. Vektor wajah PyTorch/ArcFace → 4. Catat log ke MySQL.",
-      en: "1. Session check in Laravel 11 → 2. Frame dispatch to Flask → 3. PyTorch/ArcFace embedding match → 4. Persist log to MySQL.",
-    },
-    chain: ["laravel", "flask", "pytorch", "mysql"],
-  },
-  {
-    id: "geo",
-    shortLabel: {
-      id: "4. Geo-Marketplace",
-      en: "4. Geo-Marketplace",
-    },
-    title: {
-      id: "Alur Geo-Payment Marketplace (CaterNear)",
-      en: "Geo-Payment Marketplace (CaterNear)",
-    },
-    stepsSummary: {
-      id: "1. Eksplorasi vendor di UI Tailwind → 2. Orkestrasi Midtrans Snap di Laravel 11 & PHP → 3. Query jarak koordinat di MySQL.",
-      en: "1. Vendor discovery in Tailwind UI → 2. Midtrans Snap webhook in Laravel 11 & PHP → 3. Spatial distance query in MySQL.",
-    },
-    chain: ["tailwindcss", "laravel", "php", "mysql"],
-  },
-];
+import type { SkillLayerItem } from "@/types/portfolio";
 
 export const skillArchitectureLayers: SkillLayerItem[] = [
   {
     id: "tampilan",
     tierCode: "LAYER 01",
-    title: { id: "Mobile & UI Layer", en: "Mobile & UI Layer" },
+    title: { id: "Mobile & Frontend", en: "Mobile & Frontend" },
     subtitle: {
-      id: "Presentasi lintas perangkat, manajemen state & interaksi",
-      en: "Cross-device presentation, reactive state & interaction",
+      id: "SDK antarmuka lintas platform, manajemen state reaktif & sistem desain web",
+      en: "Cross-platform UI SDKs, reactive state management & web design systems",
     },
     surfaceCssVar: "var(--glass)",
     skills: [
@@ -85,137 +15,207 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
         id: "flutter",
         name: "Flutter",
         brandHex: "#29B6F6",
-        archRole: {
-          id: "SDK Antarmuka Lintas Platform",
-          en: "Cross-Platform Mobile UI SDK",
+        categoryTag: {
+          id: "Cross-Platform UI SDK · Impeller GPU Engine",
+          en: "Cross-Platform UI SDK · Impeller GPU Engine",
         },
-        usageProof: {
-          id: "Mesin utama STPI Mobile (magang Decodes Media) dan WarungKu POS dengan rendering 60fps konsisten di perangkat kelas menengah.",
-          en: "Core UI engine for STPI Mobile (Decodes Media internship) and WarungKu POS with smooth rendering on mid-range hardware.",
+        techSummary: {
+          id: "Toolkit UI deklaratif besutan Google yang menggambar setiap piksel langsung di atas kanvas GPU (mesin Impeller/Skia) dan dikompilasi ke kode mesin ARM native tanpa jembatan komponen OEM, menghasilkan performa animasi 60–120fps yang konsisten.",
+          en: "Google's declarative UI toolkit that renders every pixel directly onto a GPU canvas (Impeller/Skia) and compiles ahead-of-time to native ARM machine code without OEM widget bridges, delivering consistent 60–120fps frame times.",
         },
-        codeFile: "screening_page.dart",
-        codeSnippet: `Future<void> submitScreening(PatientRecord record) async {\n  await localHiveBox.put(record.id, record.toMap());\n  ref.read(syncQueueProvider.notifier).enqueue(record.id);\n  if (mounted) showSnack("Tersimpan luring · siap sinkron");\n}`,
+        coreCapabilities: {
+          id: [
+            "Komposisi widget tree deklaratif, CustomPainter, & pembatasan area rebuild dengan RepaintBoundary",
+            "Integrasi kanal hardware native (kamera pemindai, sensor GPS/Geolocator, & lifecycle aplikasi)",
+            "Tata letak adaptif Material 3, penanganan safe-area, serta navigasi deklaratif lintas layar",
+          ],
+          en: [
+            "Declarative widget composition, CustomPainter, & surgical rebuild isolation via RepaintBoundary",
+            "Native platform-channel integration (camera scanners, GPS/Geolocator sensors, & app lifecycle)",
+            "Adaptive Material 3 layouts, safe-area geometry, and multi-screen declarative routing",
+          ],
+        },
+        codeFile: "adaptive_scaffold.dart",
+        codeSnippet: `class ResponsivePane extends StatelessWidget {\n  const ResponsivePane({super.key, required this.child});\n  final Widget child;\n\n  @override\n  Widget build(BuildContext context) {\n    return LayoutBuilder(builder: (context, box) {\n      final wide = box.maxWidth >= 720;\n      return Padding(\n        padding: EdgeInsets.symmetric(horizontal: wide ? 32 : 16),\n        child: RepaintBoundary(child: child),\n      );\n    });\n  }\n}`,
         companions: ["dart", "riverpod", "hive-sqlite", "supabase"],
-        activeTiers: ["tampilan", "data"],
-        usedInProjects: ["STPI Mobile", "WarungKu POS"],
       },
       {
         id: "dart",
         name: "Dart",
         brandHex: "#00B4AB",
-        archRole: {
-          id: "Bahasa Klien Bertipe Ketat",
-          en: "Sound Null-Safe Client Language",
+        categoryTag: {
+          id: "Bahasa Pemrograman Klien · Sound Null Safety",
+          en: "Compiled Client Language · Sound Null Safety",
         },
-        usageProof: {
-          id: "Menulis logika asinkron antrean sinkronisasi luring, model domain, dan pemindai kamera bebas pemblokiran UI.",
-          en: "Powers non-blocking async offline sync queues, domain models, and camera barcode pipelines.",
+        techSummary: {
+          id: "Bahasa berorientasi objek bertipe statis dengan Sound Null Safety yang menggabungkan kompilasi JIT (Stateful Hot Reload sub-detik saat pengembangan) dan kompilasi AOT ke biner mesin native, dilengkapi model konkurensi Event Loop serta Isolates.",
+          en: "Statically typed object-oriented language with Sound Null Safety combining JIT compilation (sub-second Stateful Hot Reload) and AOT native machine-code compilation, backed by non-blocking Event Loops and memory-isolated Isolates.",
         },
-        codeFile: "sync_worker.dart",
-        codeSnippet: `Stream<SyncStatus> watchQueue(Box<Map> box) async* {\n  await for (final event in connectivity.onStatusChange) {\n    if (event == NetworkStatus.online) {\n      yield await reconcilePendingRecords(box);\n    }\n  }\n}`,
+        coreCapabilities: {
+          id: [
+            "Pemrograman asinkron non-blocking menggunakan Future, Stream, async* generator, & Isolates",
+            "Pemodelan domain imutabel dengan sealed class, pattern matching (Dart 3), & ekstensi tipe",
+            "Serialisasi JSON bertipe aman, penanganan eksepsi terstruktur, & manajemen memori bebas null",
+          ],
+          en: [
+            "Non-blocking asynchronous pipelines using Futures, Streams, async* generators, & Isolates",
+            "Immutable domain modeling with Dart 3 sealed classes, exhaustive pattern matching, & type extensions",
+            "Type-safe JSON serialization, structured error handling, and sound null-safe memory guarantees",
+          ],
+        },
+        codeFile: "result_sealed.dart",
+        codeSnippet: `sealed class Result<T> {\n  const Result();\n}\nfinal class Ok<T> extends Result<T> {\n  const Ok(this.data);\n  final T data;\n}\nfinal class Err<T> extends Result<T> {\n  const Err(this.message);\n  final String message;\n}`,
         companions: ["flutter", "riverpod", "hive-sqlite"],
-        activeTiers: ["tampilan", "data"],
-        usedInProjects: ["STPI Mobile", "WarungKu POS"],
       },
       {
         id: "riverpod",
         name: "Riverpod & MVVM",
         brandHex: "#6366F1",
-        archRole: {
-          id: "State Reaktif & Clean Architecture",
-          en: "Reactive State & Clean Architecture",
+        categoryTag: {
+          id: "Manajemen State Reaktif & Clean Architecture",
+          en: "Reactive State Graph & Clean Architecture",
         },
-        usageProof: {
-          id: "Memisahkan lapisan Presentation, Domain, dan Data secara tegas agar aliran state prediktif dan mudah diuji.",
-          en: "Enforces strict Presentation, Domain, and Data boundaries with predictable, testable state flows.",
+        techSummary: {
+          id: "Kerangka kerja injeksi dependensi dan manajemen state reaktif yang aman pada waktu kompilasi (compile-safe) tanpa ketergantungan pada BuildContext, dipadukan dengan pola MVVM & Clean Architecture untuk memisahkan UI dari logika bisnis.",
+          en: "Compile-safe reactive caching and dependency-injection graph decoupled from Flutter's BuildContext, paired with MVVM & Clean Architecture to enforce strict boundaries between UI, Domain, and Data layers.",
         },
-        codeFile: "screening_viewmodel.dart",
-        codeSnippet: `final screeningVmProvider =\n  AsyncNotifierProvider<ScreeningVm, ScreeningState>(ScreeningVm.new);\n\nclass ScreeningVm extends AsyncNotifier<ScreeningState> {\n  @override\n  Future<ScreeningState> build() => ref.watch(repoProvider).loadAll();\n}`,
+        coreCapabilities: {
+          id: [
+            "Pengelolaan state asinkron memakai AsyncNotifier, FutureProvider, & autoDispose lifecycle",
+            "Pemisahan tegas lapisan Presentation (ViewModel), Domain (UseCase/Entity), & Data (Repository)",
+            "Injeksi dependensi modular untuk pengujian unit (mocking repository) tanpa menyentuh widget",
+          ],
+          en: [
+            "Asynchronous state orchestration with AsyncNotifier, FutureProvider, & autoDispose lifecycles",
+            "Strict separation of Presentation (ViewModel), Domain (UseCase/Entity), & Data (Repository) layers",
+            "Constructor/provider dependency injection enabling isolated unit testing with mocked repositories",
+          ],
+        },
+        codeFile: "session_notifier.dart",
+        codeSnippet: `final sessionProvider =\n    AsyncNotifierProvider.autoDispose<SessionVm, UserSession>(SessionVm.new);\n\nclass SessionVm extends AutoDisposeAsyncNotifier<UserSession> {\n  @override\n  Future<UserSession> build() => ref.watch(authRepoProvider).current();\n}`,
         companions: ["flutter", "dart", "hive-sqlite", "supabase"],
-        activeTiers: ["tampilan", "data"],
-        usedInProjects: ["STPI Mobile", "WarungKu POS"],
       },
       {
         id: "nextjs",
         name: "Next.js",
         brandHex: "var(--ink)",
-        archRole: {
-          id: "Framework Web App Router",
-          en: "React App Router Framework",
+        categoryTag: {
+          id: "Framework Web Full-Stack · React App Router",
+          en: "Full-Stack Web Framework · React App Router",
         },
-        usageProof: {
-          id: "Membangun aplikasi web produksi cepat dengan Server Components dan optimasi statis termasuk portofolio ini.",
-          en: "Builds fast, SEO-optimized web applications using Server Components and static pre-rendering.",
+        techSummary: {
+          id: "Framework React produksi berbasis App Router yang menyatukan React Server Components (RSC), Static Site Generation (SSG), Server-Side Rendering (SSR), dan optimasi aset otomatis untuk waktu muat awal yang sangat ringan.",
+          en: "Production React framework built on the App Router unifying React Server Components (RSC), Static Site Generation (SSG), streaming SSR, and automatic code-splitting for minimal client JavaScript payloads.",
+        },
+        coreCapabilities: {
+          id: [
+            "Arsitektur hibrida Server Components & Client Islands untuk menekan ukuran bundle JavaScript",
+            "Pre-rendering halaman statis, metadata SEO terstruktur, & pemisahan kode otomatis per rute",
+            "Optimasi pemuatan font, gambar modern (WebP/AVIF), & tree-shaking pustaka ikon skala besar",
+          ],
+          en: [
+            "Hybrid Server Components & Client Islands architecture minimizing client hydration overhead",
+            "Static route pre-rendering, structured SEO metadata APIs, & automatic per-route code splitting",
+            "Zero-CLS font loading, modern image pipelines, & aggressive package import tree-shaking",
+          ],
         },
         codeFile: "next.config.ts",
-        codeSnippet: `export default function nextConfig(phase: string): NextConfig {\n  const isDev = phase === PHASE_DEVELOPMENT_SERVER;\n  return {\n    distDir: isDev ? ".next-dev" : ".next",\n    experimental: { optimizePackageImports: ["react-icons"] },\n  };\n}`,
+        codeSnippet: `const nextConfig: NextConfig = {\n  reactStrictMode: true,\n  experimental: {\n    optimizePackageImports: ["@phosphor-icons/react", "react-icons"],\n  },\n};\nexport default nextConfig;`,
         companions: ["react", "typescript", "tailwindcss"],
-        activeTiers: ["tampilan"],
-        usedInProjects: ["Web Portfolio"],
       },
       {
         id: "react",
         name: "React",
         brandHex: "#06B6D4",
-        archRole: {
-          id: "Pustaka Antarmuka Deklaratif",
-          en: "Declarative Component Library",
+        categoryTag: {
+          id: "Pustaka Antarmuka Deklaratif · Virtual DOM & Hooks",
+          en: "Declarative UI Library · Concurrent Rendering & Hooks",
         },
-        usageProof: {
-          id: "Merancang komponen interaktif terisolasi dan simulasi perangkat real-time tanpa re-render berlebihan.",
-          en: "Architects isolated interactive islands and real-time device simulations with minimal re-renders.",
+        techSummary: {
+          id: "Pustaka antarmuka berbasis komponen deklaratif yang menyinkronkan state aplikasi ke DOM secara efisien melalui rekonsiliasi Fiber, komposisi Custom Hooks, dan isolasi alur data satu arah (unidirectional data flow).",
+          en: "Component-driven UI library synchronizing application state to the DOM via Fiber reconciliation, composable Hooks, Portals, and predictable unidirectional data flow.",
         },
-        codeFile: "useViewportPause.ts",
-        codeSnippet: `useEffect(() => {\n  const io = new IntersectionObserver(\n    ([entry]) => setInViewport(entry.isIntersecting),\n    { threshold: 0.15 }\n  );\n  if (ref.current) io.observe(ref.current);\n  return () => io.disconnect();\n}, []);`,
+        coreCapabilities: {
+          id: [
+            "Perancangan Custom Hooks modular, Context API, & optimasi render dengan useMemo/useCallback",
+            "Sinkronisasi sistem eksternal (Canvas 2D, ResizeObserver, IntersectionObserver) via siklus useEffect",
+            "Manajemen aksesibilitas interaktif (fokus keyboard, ARIA, & rendering modal lintas DOM via Portal)",
+          ],
+          en: [
+            "Composable Custom Hooks, Context state providers, & render memoization via useMemo/useCallback",
+            "External browser API synchronization (Canvas 2D, ResizeObserver, IntersectionObserver) in useEffect",
+            "Accessible interactive primitives (keyboard navigation, ARIA semantics, & DOM Portals)",
+          ],
+        },
+        codeFile: "useInViewport.ts",
+        codeSnippet: `export function useInViewport<T extends Element>(ref: RefObject<T | null>) {\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    if (!ref.current) return;\n    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));\n    io.observe(ref.current);\n    return () => io.disconnect();\n  }, [ref]);\n  return visible;\n}`,
         companions: ["nextjs", "typescript", "tailwindcss"],
-        activeTiers: ["tampilan"],
-        usedInProjects: ["Web Portfolio"],
       },
       {
         id: "typescript",
         name: "TypeScript",
         brandHex: "#3178C6",
-        archRole: {
-          id: "Kontrak Tipe Data Statis",
-          en: "Compile-Time Type Contracts",
+        categoryTag: {
+          id: "Superset JavaScript Bertipe Statis",
+          en: "Statically Typed JavaScript Superset",
         },
-        usageProof: {
-          id: "Menjamin konsistensi skema data dari lapisan repositori hingga komponen UI sebelum aplikasi dijalankan.",
-          en: "Guarantees end-to-end schema safety from data repositories straight to UI components.",
+        techSummary: {
+          id: "Superset JavaScript dengan sistem tipe struktural tingkat lanjut yang menangkap kesalahan kontrak data, null reference, dan ketidakcocokan antarmuka pada tahap kompilasi sebelum kode dijalankan di produksi.",
+          en: "Structural static type system over JavaScript catching schema mismatches, unhandled edge cases, and null dereferences at compile time with zero runtime overhead.",
         },
-        codeFile: "portfolio.ts",
-        codeSnippet: `export type LocalizedText = Record<"id" | "en", string>;\n\nexport interface ArchitectureScenario {\n  id: ScenarioId;\n  title: LocalizedText;\n  chain: readonly SkillIconKey[];\n}`,
+        coreCapabilities: {
+          id: [
+            "Pemodelan state presisi menggunakan Discriminated Unions, Generics, & Type Narrowing",
+            "Transformasi tipe utilitas (Record, Pick, Omit, Readonly) & inferensi tipe otomatis yang ketat",
+            "Kontrak skema ujung-ke-ujung antara respons REST API, repositori data, dan props komponen UI",
+          ],
+          en: [
+            "Impossible-state elimination via Discriminated Unions, Generics, & exhaustive Type Narrowing",
+            "Utility type transformations (Record, Pick, Omit, Readonly) & strict compiler flag enforcement",
+            "End-to-end type contracts bridging API payloads, data repositories, and UI component props",
+          ],
+        },
+        codeFile: "api_contract.ts",
+        codeSnippet: `export type ApiResponse<T> =\n  | { status: "ok"; data: T; latencyMs: number }\n  | { status: "error"; code: string; message: string };\n\nexport function unwrapOrNull<T>(res: ApiResponse<T>): T | null {\n  return res.status === "ok" ? res.data : null;\n}`,
         companions: ["nextjs", "react", "tailwindcss"],
-        activeTiers: ["tampilan"],
-        usedInProjects: ["Web Portfolio"],
       },
       {
         id: "tailwindcss",
         name: "Tailwind CSS",
         brandHex: "#14B8A6",
-        archRole: {
-          id: "Sistem Token Desain Responsif",
-          en: "Design-Token Utility System",
+        categoryTag: {
+          id: "Utility-First CSS Engine & Design Tokens",
+          en: "Utility-First CSS Engine & Design Tokens",
         },
-        usageProof: {
-          id: "Menyusun antarmuka klinis yang bersih di Poliklinik Portal dan tata letak mobile-first berbasis CSS variables.",
-          en: "Drives clean clinical dashboards in Poliklinik Portal and token-based mobile-first web layouts.",
+        techSummary: {
+          id: "Kerangka kerja CSS berbasis kelas utilitas atomik yang dikompilasi secara statis hanya untuk kelas yang terpakai, memadukan kecepatan penyusunan antarmuka responsif dengan konsistensi variabel token desain (CSS Custom Properties).",
+          en: "Build-time atomic CSS engine generating minimal stylesheets by scanning used utilities, uniting rapid responsive layout composition with strict CSS Custom Property design tokens.",
         },
-        codeFile: "globals.css",
-        codeSnippet: `.arch-surface {\n  background-color: var(--glass);\n  box-shadow: inset 0 0 0 1px var(--glass-border);\n  backdrop-filter: blur(12px);\n}`,
-        companions: ["laravel", "nextjs", "react"],
-        activeTiers: ["tampilan", "logika"],
-        usedInProjects: ["Poliklinik Portal", "Web Portfolio"],
+        coreCapabilities: {
+          id: [
+            "Arsitektur tema ganda (Dark/Light) berbasis CSS variables tanpa duplikasi stylesheet besar",
+            "Grid responsif mobile-first (CSS Grid, Flexbox, container queries, & tipografi proporsional clamp)",
+            "Transisi mikro terakselerasi GPU serta dukungan penuh preferensi aksesibilitas reduced-motion",
+          ],
+          en: [
+            "Zero-flicker Dark/Light theming driven by semantic CSS Custom Properties",
+            "Mobile-first CSS Grid/Flexbox choreography, fluid clamp() typography, & responsive breakpoints",
+            "GPU-composited micro-transitions respecting prefers-reduced-motion accessibility queries",
+          ],
+        },
+        codeFile: "tokens.css",
+        codeSnippet: `:root {\n  --surface: rgba(255, 255, 255, 0.06);\n  --border-subtle: rgba(233, 236, 251, 0.12);\n}\n.card-shell {\n  background: var(--surface);\n  box-shadow: inset 0 0 0 1px var(--border-subtle);\n}`,
+        companions: ["nextjs", "react", "laravel"],
       },
     ],
   },
   {
     id: "logika",
     tierCode: "LAYER 02",
-    title: { id: "Backend & Services", en: "Backend & Services" },
+    title: { id: "Backend & Distributed Systems", en: "Backend & Distributed Systems" },
     subtitle: {
-      id: "Orkestrasi REST API, microservices, antrean worker & kontainer",
-      en: "REST APIs, microservices, async worker queues & containers",
+      id: "Arsitektur REST API, microservices, message broker & kontainerisasi",
+      en: "REST API frameworks, microservices, message brokers & containerization",
     },
     surfaceCssVar: "var(--glass)",
     skills: [
@@ -223,155 +223,235 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
         id: "laravel",
         name: "Laravel 11",
         brandHex: "#FF2D20",
-        archRole: {
-          id: "Arsitektur Web & API Inti",
-          en: "Core Web & REST API Framework",
+        categoryTag: {
+          id: "Framework Web & REST API PHP Ekspresif",
+          en: "Full-Stack PHP & REST API Framework",
         },
-        usageProof: {
-          id: "Menggerakkan CaterNear (Midtrans Snap + FilamentPHP 3), Poliklinik Portal (middleware RBAC), dan portal Presensi Online.",
-          en: "Powers CaterNear (Midtrans Snap + FilamentPHP 3), Poliklinik Portal (RBAC), and Online Presence portal.",
+        techSummary: {
+          id: "Framework backend PHP modern berarsitektur MVC dengan Service Container injeksi dependensi yang kuat, Eloquent ActiveRecord ORM, sistem antrean job bawaan, serta ekosistem keamanan terintegrasi untuk aplikasi skala enterprise.",
+          en: "Modern PHP backend framework built around a powerful IoC Service Container, Eloquent ORM, middleware pipelines, background job queues, and first-party authentication security.",
         },
-        codeFile: "routes/api.php",
-        codeSnippet: `Route::middleware(['auth:sanctum', 'role:doctor,admin'])\n  ->prefix('poliklinik')\n  ->group(function () {\n    Route::post('/rekam-medis', [MedicalRecordController::class, 'store']);\n    Route::get('/jadwal', [ScheduleController::class, 'index']);\n  });`,
-        companions: ["php", "mysql", "flask", "tailwindcss"],
-        activeTiers: ["tampilan", "logika", "data"],
-        usedInProjects: ["CaterNear", "Poliklinik Portal", "Presensi Online AI"],
+        coreCapabilities: {
+          id: [
+            "Perancangan RESTful API & aplikasi monolitik modular dengan Eloquent ORM dan pencegahan N+1 query",
+            "Keamanan otentikasi token (Sanctum), otorisasi Role-Based Access Control (Gate/Policy/Middleware)",
+            "Penanganan transaksi database atomik, validasi FormRequest, webhook eksternal, & FilamentPHP",
+          ],
+          en: [
+            "Modular RESTful APIs & MVC apps with Eloquent ORM relationships and eager-loading optimization",
+            "Token authentication (Sanctum) & multi-role RBAC authorization via Policies and Middleware",
+            "Atomic DB transactions, FormRequest validation, signed payment webhooks, & FilamentPHP panels",
+          ],
+        },
+        codeFile: "RoleMiddleware.php",
+        codeSnippet: `public function handle(Request $request, Closure $next, string ...$roles): Response {\n  $user = $request->user();\n  abort_unless($user && in_array($user->role, $roles, true), 403);\n  return $next($request);\n}`,
+        companions: ["php", "mysql", "tailwindcss", "flask"],
       },
       {
         id: "php",
         name: "PHP",
         brandHex: "#8B8FDB",
-        archRole: {
-          id: "Pemrosesan Transaksi Backend",
-          en: "Transactional Server Runtime",
+        categoryTag: {
+          id: "Bahasa Pemrograman Server-Side · PHP 8+ JIT",
+          en: "Server-Side Scripting Runtime · PHP 8+ Typed",
         },
-        usageProof: {
-          id: "Menangani logika bisnis transaksi pembayaran katering, rekam medis pasien, dan pelaporan data terstruktur.",
-          en: "Executes payment webhook reconciliation, medical record access rules, and structured reporting.",
+        techSummary: {
+          id: "Bahasa pemrograman sisi server matang yang pada generasi PHP 8+ menghadirkan sistem deklarasi tipe ketat (strict_types), union types, attributes, enum, dan kompilator JIT dengan siklus eksekusi stateless per-request yang andal.",
+          en: "Battle-tested server-side language modernized in PHP 8+ with strict type declarations, enums, readonly properties, attributes, and JIT compilation over an isolated share-nothing request lifecycle.",
         },
-        codeFile: "MidtransWebhookService.php",
-        codeSnippet: `public function handleNotification(array $payload): Order {\n  return DB::transaction(function () use ($payload) {\n    $order = Order::where('code', $payload['order_id'])->lockForUpdate()->firstOrFail();\n    $order->markPaidIfSettled($payload['transaction_status']);\n    return $order;\n  });\n}`,
+        coreCapabilities: {
+          id: [
+            "Penulisan OOP bersih berbasis PHP 8+ (strict_types, Backed Enum, Readonly Class, & Interface)",
+            "Integrasi REST client antar-layanan, verifikasi signature HMAC webhook, & pemrosesan payload JSON",
+            "Pengelolaan eksepsi terpusat, penguncian baris transaksi SQL (pessimistic locking), & sanitasi input",
+          ],
+          en: [
+            "Clean object-oriented design leveraging PHP 8+ strict_types, Backed Enums, & Readonly classes",
+            "Inter-service HTTP clients, cryptographic HMAC webhook verification, & JSON stream parsing",
+            "Centralized exception handling, pessimistic SQL row locking, & strict input sanitization",
+          ],
+        },
+        codeFile: "SignatureVerifier.php",
+        codeSnippet: `declare(strict_types=1);\n\nfinal readonly class SignatureVerifier {\n  public function isValid(string $orderId, string $code, string $gross, string $sig): bool {\n    $hash = hash('sha512', $orderId . $code . $gross . $this->serverKey);\n    return hash_equals($hash, $sig);\n  }\n}`,
         companions: ["laravel", "mysql"],
-        activeTiers: ["logika", "data"],
-        usedInProjects: ["CaterNear", "Poliklinik Portal"],
       },
       {
         id: "django",
         name: "Django REST",
         brandHex: "#10B981",
-        archRole: {
-          id: "Backend API Trafik Tinggi",
-          en: "High-Concurrency API Engine",
+        categoryTag: {
+          id: "High-Security Python Web & API Toolkit",
+          en: "High-Security Python Web & API Toolkit",
         },
-        usageProof: {
-          id: "Fondasi LMS Backend API dalam kontainer Docker untuk melayani trafik portal pembelajaran skala besar.",
-          en: "Backbone of the containerized LMS Backend API built for high-traffic academic course portals.",
+        techSummary: {
+          id: "Kombinasi Django dan Django REST Framework (DRF) yang menyediakan lapisan serialisasi skema ketat, ORM relasional tangguh, proteksi keamanan berlapis (CSRF/SQLi/XSS), serta autentikasi JWT/Token siap produksi.",
+          en: "Python web and API toolkit pairing Django's battle-hardened ORM and security stack with DRF's declarative serializers, viewsets, throttling, and token/JWT authentication.",
         },
-        codeFile: "views/certificates.py",
-        codeSnippet: `class CertificateIssueView(APIView):\n    permission_classes = [IsAuthenticated]\n\n    def post(self, request, course_id: int):\n        generate_certificate_pdf.delay(request.user.id, course_id)\n        return Response({"status": "queued"}, status=202)`,
+        coreCapabilities: {
+          id: [
+            "Serialisasi & validasi payload kompleks memakai ModelSerializer, ViewSet, & custom permission",
+            "Optimasi kueri ORM menggunakan select_related, prefetch_related, & pengindeksan migrasi skema",
+            "Pembatasan laju trafik (rate throttling), pagination kursor/halaman, & delegasi task ke Celery",
+          ],
+          en: [
+            "Declarative payload validation & transformation via ModelSerializers, APIViews, & permissions",
+            "ORM query optimization with select_related, prefetch_related, & zero-downtime schema migrations",
+            "Endpoint rate throttling, cursor pagination, & non-blocking task delegation to Celery workers",
+          ],
+        },
+        codeFile: "serializers.py",
+        codeSnippet: `class EnrollmentSerializer(serializers.ModelSerializer):\n    student_name = serializers.CharField(source="student.full_name", read_only=True)\n\n    class Meta:\n        model = Enrollment\n        fields = ("id", "course", "student_name", "status", "created_at")`,
         companions: ["python", "celery", "rabbitmq", "postgresql", "redis", "docker"],
-        activeTiers: ["logika", "data"],
-        usedInProjects: ["LMS Backend API"],
       },
       {
         id: "flask",
         name: "Flask",
         brandHex: "#38BDF8",
-        archRole: {
-          id: "Microservice Inferensi AI",
-          en: "AI Inference Microservice",
+        categoryTag: {
+          id: "Micro-Framework WSGI Python Ringan",
+          en: "Lightweight Python WSGI Microframework",
         },
-        usageProof: {
-          id: "Layanan Python terpisah yang mengekstrak vektor wajah DeepFace ArcFace dan mengembalikan skor ke Laravel 11.",
-          en: "Dedicated Python microservice running DeepFace ArcFace face verification isolated from Laravel web workers.",
+        techSummary: {
+          id: "Micro-framework web Python berdesain minimalis dan bebas beban bawaan berlebih, sangat ideal untuk membungkus model Machine Learning/Computer Vision menjadi layanan microservice HTTP yang terisolasi dan cepat.",
+          en: "Minimalist, unopinionated Python microframework ideal for wrapping compute-heavy Machine Learning and Computer Vision models into isolated, low-overhead HTTP microservices.",
         },
-        codeFile: "app/verify_service.py",
-        codeSnippet: `@app.post("/api/v1/verify-face")\ndef verify_student_face():\n    live_emb = extract_arcface_vector(request.files["frame"])\n    score = cosine_similarity(live_emb, load_student_emb(request.form["nim"]))\n    return jsonify({"verified": bool(score >= 0.68), "score": round(score, 4)})`,
-        companions: ["python", "laravel", "pytorch", "mysql"],
-        activeTiers: ["logika", "data"],
-        usedInProjects: ["Presensi Online AI"],
+        coreCapabilities: {
+          id: [
+            "Penyusunan endpoint REST microservice terisolasi dengan pemuatan model AI satu kali di memori",
+            "Pemrosesan multipart citra/dokumen biner in-memory tanpa penulisan disk sementara yang lambat",
+            "Struktur modular berbasis Blueprint, validasi skema request, & komunikasi internal antar-backend",
+          ],
+          en: [
+            "Stateless inference endpoints pre-loading ML weights once in worker memory at startup",
+            "In-memory multipart image/binary buffer processing avoiding costly temporary disk I/O",
+            "Modular Blueprint routing, structured JSON error envelopes, & internal service-to-service APIs",
+          ],
+        },
+        codeFile: "inference_bp.py",
+        codeSnippet: `inference_bp = Blueprint("inference", __name__, url_prefix="/v1")\n\n@inference_bp.post("/embed")\ndef create_embedding():\n    buf = np.frombuffer(request.files["image"].read(), np.uint8)\n    vec = model_Singleton.encode(cv2.imdecode(buf, cv2.IMREAD_COLOR))\n    return jsonify({"dims": len(vec), "norm": float(np.linalg.norm(vec))})`,
+        companions: ["python", "pytorch", "laravel", "docker"],
       },
       {
         id: "python",
         name: "Python",
         brandHex: "#EAB308",
-        archRole: {
-          id: "Bahasa Sistem Backend & AI",
-          en: "Backend & Machine Learning Core",
+        categoryTag: {
+          id: "Bahasa Pemrograman Backend, Data & AI",
+          en: "Backend, Data Science & AI Core Language",
         },
-        usageProof: {
-          id: "Menjembatani layanan API asinkron (Django/Celery) sekaligus pipeline visi komputer dan agen LLM.",
-          en: "Unifies asynchronous backend workers (Django/Celery) with computer vision and LLM pipelines.",
+        techSummary: {
+          id: "Bahasa pemrograman multiparadigma berproduktivitas tinggi yang menjadi tulang punggung komputasi ilmiah, kecerdasan buatan (NumPy/PyTorch/Scikit-learn), serta otomasi layanan backend modern bertipe anotasi (Type Hints).",
+          en: "High-productivity multiparadigm language serving as the universal backbone for scientific computing, deep learning (NumPy/PyTorch/Scikit-learn), and modern type-annotated backend services.",
         },
-        codeFile: "similarity.py",
-        codeSnippet: `def cosine_similarity(vec_a: np.ndarray, vec_b: np.ndarray) -> float:\n    denom = np.linalg.norm(vec_a) * np.linalg.norm(vec_b)\n    return float(np.dot(vec_a, vec_b) / max(denom, 1e-8))`,
+        coreCapabilities: {
+          id: [
+            "Komputasi vektor & matriks terakselerasi C menggunakan NumPy, Pandas, serta Scikit-learn",
+            "Penulisan kode bersih dengan Python Type Hints, dataclasses/Pydantic, generator, & context manager",
+            "Otomasi pemrosesan data, orkestrasi worker asinkron, & integrasi pustaka Deep Learning/LLM",
+          ],
+          en: [
+            "Vectorized numerical & tabular pipelines powered by NumPy, Pandas, and Scikit-learn",
+            "Maintainable architecture with static Type Hints, dataclasses, generators, & context managers",
+            "End-to-end glue bridging backend REST services, background workers, and AI/LLM inference",
+          ],
+        },
+        codeFile: "vector_ops.py",
+        codeSnippet: `def l2_normalize(matrix: np.ndarray, eps: float = 1e-8) -> np.ndarray:\n    norms = np.linalg.norm(matrix, axis=-1, keepdims=True)\n    return matrix / np.maximum(norms, eps)`,
         companions: ["django", "flask", "celery", "pytorch", "langchain"],
-        activeTiers: ["logika", "data"],
-        usedInProjects: ["LMS Backend API", "Presensi Online AI"],
       },
       {
         id: "celery",
         name: "Celery",
         brandHex: "#22C55E",
-        archRole: {
-          id: "Worker Tugas Terdistribusi",
-          en: "Distributed Background Worker",
+        categoryTag: {
+          id: "Distributed Task Queue & Worker Pool",
+          en: "Distributed Task Queue & Worker Pool",
         },
-        usageProof: {
-          id: "Mengeksekusi pembuatan ribuan sertifikat PDF dan pengiriman email otomatis di latar belakang tanpa menahan HTTP request.",
-          en: "Offloads heavy PDF certificate rendering and automated email dispatch out of the main HTTP cycle.",
+        techSummary: {
+          id: "Mesin antrean tugas terdistribusi (Distributed Task Queue) untuk mengeksekusi operasi berat secara asinkron di luar siklus request-response HTTP menggunakan kumpulan worker paralel, retry eksponensial, dan penjadwalan Celery Beat.",
+          en: "Distributed asynchronous task queue offloading CPU- or I/O-intensive jobs out of the HTTP request cycle across concurrent worker pools with exponential backoff retries and scheduled Beat cron jobs.",
         },
-        codeFile: "lms/tasks.py",
-        codeSnippet: `@shared_task(bind=True, max_retries=3, default_retry_delay=15)\ndef generate_certificate_pdf(self, user_id: int, course_id: int):\n    pdf_path = render_course_certificate(user_id, course_id)\n    send_certificate_email.delay(user_id, pdf_path)`,
-        companions: ["django", "rabbitmq", "redis", "docker"],
-        activeTiers: ["logika", "data"],
-        usedInProjects: ["LMS Backend API"],
+        coreCapabilities: {
+          id: [
+            "Dekorator task idempoten dengan kebijakan autoretry, exponential backoff, & batas waktu eksekusi",
+            "Pemisahan jalur antrean prioritas (dedicated routing queues) agar job lambat tidak memblokir job cepat",
+            "Orkestrasi alur kerja kompleks menggunakan primitif Canvas (chain, group, & chord)",
+          ],
+          en: [
+            "Idempotent task design with automatic retries, exponential backoff, & hard/soft time limits",
+            "Dedicated priority queue routing preventing heavy batch jobs from starving real-time tasks",
+            "Multi-step distributed workflows composed via Celery Canvas primitives (chain, group, chord)",
+          ],
+        },
+        codeFile: "worker_tasks.py",
+        codeSnippet: `@shared_task(bind=True, autoretry_for=(IOError,), retry_backoff=True, max_retries=4)\ndef compile_report_pdf(self, payload_id: str) -> str:\n    artifact = render_pdf_bytes(payload_id)\n    return storage.put(f"reports/{payload_id}.pdf", artifact)`,
+        companions: ["django", "python", "rabbitmq", "redis", "docker"],
       },
       {
         id: "rabbitmq",
         name: "RabbitMQ",
         brandHex: "#FF6600",
-        archRole: {
-          id: "Message Broker Asinkron",
-          en: "Asynchronous Message Broker",
+        categoryTag: {
+          id: "Message Broker Enterprise · Protokol AMQP",
+          en: "Enterprise Message Broker · AMQP Protocol",
         },
-        usageProof: {
-          id: "Mengatur antrean pesan antara layanan Django REST dan worker Celery dengan jaminan pengiriman tugas.",
-          en: "Routes durable task queues between Django REST producers and Celery worker pools.",
+        techSummary: {
+          id: "Message broker berstandar protokol AMQP 0-9-1 yang menjamin keandalan pengiriman pesan antar-layanan terdistribusi melalui topologi Exchange, antrean persisten di disk, konfirmasi ACK konsumen, dan Dead-Letter Exchange.",
+          en: "AMQP message broker guaranteeing decoupled, fault-tolerant delivery between distributed producers and consumers via flexible Exchanges, durable queues, consumer ACKs, and Dead-Letter routing.",
         },
-        codeFile: "lms/celery_config.py",
-        codeSnippet: `CELERY_BROKER_URL = "amqp://lms:secret@rabbitmq:5672//"\nCELERY_TASK_ACKS_LATE = True\nCELERY_TASK_ROUTES = {\n    "lms.tasks.generate_certificate_pdf": {"queue": "pdf_workers"},\n}`,
-        companions: ["django", "celery", "docker"],
-        activeTiers: ["logika"],
-        usedInProjects: ["LMS Backend API"],
+        coreCapabilities: {
+          id: [
+            "Perutean pesan terarah menggunakan Direct, Topic, dan Fanout Exchange antar worker",
+            "Jaminan durabilitas pesan (persistent delivery + manual ACK) agar antrean aman saat proses restart",
+            "Pengendalian tekanan beban (prefetch limit / backpressure) & isolasi pesan gagal ke Dead-Letter Queue",
+          ],
+          en: [
+            "Flexible message routing topologies across Direct, Topic, and Fanout Exchanges",
+            "At-least-once delivery durability via persistent messages and late consumer acknowledgments",
+            "Worker backpressure tuning (QoS prefetch counts) & failed-payload isolation in Dead-Letter Queues",
+          ],
+        },
+        codeFile: "broker_topology.py",
+        codeSnippet: `CELERY_TASK_ACKS_LATE = True\nCELERY_WORKER_PREFETCH_MULTIPLIER = 1\nCELERY_TASK_QUEUES = (\n    Queue("high_priority", routing_key="prio.high"),\n    Queue("batch_pdf", routing_key="batch.pdf"),\n)`,
+        companions: ["celery", "django", "docker"],
       },
       {
         id: "docker",
         name: "Docker",
         brandHex: "#2496ED",
-        archRole: {
-          id: "Orkestrasi Multi-Kontainer",
-          en: "Containerized Service Topology",
+        categoryTag: {
+          id: "Platform Kontainerisasi & Orkestrasi Layanan",
+          en: "OS-Level Containerization & Service Compose",
         },
-        usageProof: {
-          id: "Mengemas API Django, Celery, RabbitMQ, Redis, PostgreSQL, dan MongoDB dalam satu jaringan Docker Compose.",
-          en: "Orchestrates API, Celery workers, RabbitMQ, Redis, PostgreSQL, and MongoDB via Docker Compose.",
+        techSummary: {
+          id: "Platform kontainerisasi ringan berbasis isolasi namespace dan cgroups Linux yang mengemas kode aplikasi beserta seluruh dependensi sistemnya ke dalam image deterministik yang berjalan identik di lokal maupun server produksi.",
+          en: "Container runtime isolating applications and system dependencies via Linux namespaces and cgroups into reproducible, immutable images that run identically from laptop to production.",
         },
-        codeFile: "docker-compose.yml",
-        codeSnippet: `services:\n  api:\n    build: .\n    depends_on: [postgres, rabbitmq, redis]\n  celery_worker:\n    command: celery -A lms worker -Q pdf_workers,default -l info`,
+        coreCapabilities: {
+          id: [
+            "Penyusunan multi-stage Dockerfile berukuran ramping dengan user non-root & caching layer optimal",
+            "Orkestrasi multi-layanan (API, worker, broker, database) dalam jaringan internal Docker Compose",
+            "Konfigurasi healthcheck antar-kontainer, named volumes persisten, & isolasi environment variables",
+          ],
+          en: [
+            "Slim multi-stage Dockerfiles optimizing layer cache reuse and non-root runtime security",
+            "Multi-container topology orchestration (API, workers, brokers, DBs) via Docker Compose networks",
+            "Service dependency healthchecks, persistent named volumes, & strict environment secret injection",
+          ],
+        },
+        codeFile: "Dockerfile",
+        codeSnippet: `FROM python:3.12-slim AS runtime\nWORKDIR /app\nENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nUSER 1001`,
         companions: ["django", "celery", "rabbitmq", "postgresql", "redis"],
-        activeTiers: ["logika", "data"],
-        usedInProjects: ["LMS Backend API"],
       },
     ],
   },
   {
     id: "data",
     tierCode: "LAYER 03",
-    title: { id: "Data, Cloud & AI", en: "Data, Cloud & AI" },
+    title: { id: "Database, Cloud & AI", en: "Database, Cloud & AI" },
     subtitle: {
-      id: "Persistensi offline-first, basis data relasional/NoSQL & deep learning",
-      en: "Offline-first persistence, SQL/NoSQL stores & deep learning",
+      id: "Penyimpanan lokal offline-first, basis data SQL/NoSQL, visi komputer & LLM",
+      en: "Offline-first embedded stores, SQL/NoSQL engines, computer vision & LLMs",
     },
     surfaceCssVar: "var(--glass)",
     skills: [
@@ -379,127 +459,197 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
         id: "supabase",
         name: "Supabase",
         brandHex: "#10B981",
-        archRole: {
-          id: "Sinkronisasi Cloud & Auth",
-          en: "Cloud Sync & Postgres BaaS",
+        categoryTag: {
+          id: "Backend-as-a-Service · Managed PostgreSQL",
+          en: "Open-Source BaaS · Managed PostgreSQL",
         },
-        usageProof: {
-          id: "Tujuan rekonsiliasi otomatis antrean data pasien STPI Mobile saat perangkat lapangan kembali mendapat sinyal.",
-          en: "Cloud synchronization target reconciling offline field records in STPI Mobile and WarungKu POS.",
+        techSummary: {
+          id: "Platform cloud open-source berbasis PostgreSQL murni yang menyediakan REST/GraphQL API otomatis (PostgREST), autentikasi JWT, keamanan baris data (Row-Level Security), langganan WebSocket real-time, serta penyimpanan objek.",
+          en: "Open-source cloud platform built directly on dedicated PostgreSQL instances, pairing auto-generated PostgREST APIs, JWT Auth, Row-Level Security (RLS), Realtime CDC streams, and Object Storage.",
         },
-        codeFile: "supabase_sync_datasource.dart",
-        codeSnippet: `Future<void> pushBatch(List<ScreeningDto> pending) async {\n  await supabase\n      .from('tb_screenings')\n      .upsert(pending.map((e) => e.toJson()).toList());\n}`,
-        companions: ["flutter", "riverpod", "hive-sqlite", "postgresql"],
-        activeTiers: ["tampilan", "data"],
-        usedInProjects: ["STPI Mobile", "WarungKu POS"],
+        coreCapabilities: {
+          id: [
+            "Kebijakan keamanan tingkat baris (PostgreSQL Row-Level Security / RLS) berbasis identitas JWT",
+            "Operasi batch upsert idempoten untuk sinkronisasi rekonsiliasi data dari perangkat mobile offline",
+            "Integrasi Supabase Auth, Edge/RPC PostgreSQL Functions, & manajemen bucket media terproteksi",
+          ],
+          en: [
+            "Fine-grained PostgreSQL Row-Level Security (RLS) policies tied directly to JWT user claims",
+            "Idempotent batch upserts reconciling queued offline mutations from mobile clients",
+            "Supabase Auth session flows, server-side RPC functions, & access-controlled Storage buckets",
+          ],
+        },
+        codeFile: "rls_policy.sql",
+        codeSnippet: `ALTER TABLE field_records ENABLE ROW LEVEL SECURITY;\n\nCREATE POLICY "officer_own_region_records"\nON field_records FOR ALL\nUSING (auth.uid() = officer_id);`,
+        companions: ["postgresql", "flutter", "riverpod", "hive-sqlite"],
       },
       {
         id: "hive-sqlite",
         name: "SQLite & Hive DB",
         brandHex: "#0EA5E9",
-        archRole: {
-          id: "Penyimpanan Lokal Offline-First",
-          en: "Offline-First Device Storage",
+        categoryTag: {
+          id: "Embedded On-Device SQL & Key-Value Engines",
+          en: "Embedded On-Device SQL & Key-Value Engines",
         },
-        usageProof: {
-          id: "Menyimpan rekaman skrining TB tanpa sinyal di STPI Mobile (Hive) dan katalog produk instan di WarungKu POS (sqflite).",
-          en: "Persists zero-signal TB screenings in STPI Mobile (Hive) and instant POS product caches (sqflite).",
+        techSummary: {
+          id: "Duo mesin penyimpanan tertanam langsung di perangkat (on-device): SQLite menyediakan basis data relasional SQL ACID penuh dalam satu berkas lokal, sementara Hive menawarkan penyimpanan key-value biner berkecepatan tinggi di Dart.",
+          en: "Embedded on-device persistence engines: SQLite delivers full ACID relational SQL queries inside a single local file, while Hive provides ultra-fast binary key-value box storage for Dart.",
         },
-        codeFile: "product_cache_dao.dart",
-        codeSnippet: `Future<Product?> findByBarcode(String code) async {\n  final rows = await db.query(\n    'products',\n    where: 'barcode = ?',\n    whereArgs: [code],\n    limit: 1,\n  );\n  return rows.isEmpty ? null : Product.fromMap(rows.first);\n}`,
+        coreCapabilities: {
+          id: [
+            "Arsitektur Offline-First (baca/tulis lokal sub-milidetik tetap jalan 100% tanpa sinyal internet)",
+            "Pencarian terindeks cepat di SQLite (sqflite) & antrean mutasi sinkronisasi (outbox pattern) di Hive",
+            "Migrasi skema tabel lokal bertahap serta manajemen transaksi batch bebas korupsi data",
+          ],
+          en: [
+            "Offline-First persistence guaranteeing sub-millisecond reads/writes with zero network connectivity",
+            "Indexed local SQL lookups (sqflite) & durable sync-outbox mutation queues in binary Hive boxes",
+            "Versioned on-device schema migrations and atomic batch writes preventing local corruption",
+          ],
+        },
+        codeFile: "local_outbox_dao.dart",
+        codeSnippet: `Future<void> enqueueMutation(Database db, Map<String, Object?> row) async {\n  await db.transaction((txn) async {\n    await txn.insert('local_items', row, conflictAlgorithm: ConflictAlgorithm.replace);\n    await txn.insert('sync_outbox', {'entity_id': row['id'], 'synced': 0});\n  });\n}`,
         companions: ["flutter", "dart", "riverpod", "supabase"],
-        activeTiers: ["tampilan", "data"],
-        usedInProjects: ["STPI Mobile", "WarungKu POS"],
       },
       {
         id: "postgresql",
         name: "PostgreSQL",
         brandHex: "#3B82F6",
-        archRole: {
-          id: "Basis Data Relasional ACID",
-          en: "Primary ACID Relational DB",
+        categoryTag: {
+          id: "Enterprise Object-Relational SQL Database",
+          en: "Enterprise Object-Relational SQL Database",
         },
-        usageProof: {
-          id: "Menjaga integritas data relasional pasien kesehatan di Supabase dan transaksi akademik di LMS Backend.",
-          en: "Maintains strict relational integrity across healthcare screenings and high-traffic LMS data.",
+        techSummary: {
+          id: "Sistem basis data objek-relasional open-source berstandar ACID ketat dengan arsitektur konkurensi MVCC (pembaca tidak memblokir penulis), perencana kueri cerdas, pengindeksan B-Tree/GIN/Partial, serta tipe JSONB native.",
+          en: "ACID-compliant object-relational database engineered with Multi-Version Concurrency Control (MVCC), advanced B-Tree/GIN/partial indexing, window functions, and native binary JSONB storage.",
         },
-        codeFile: "migrations/004_index_screenings.sql",
-        codeSnippet: `CREATE INDEX CONCURRENTLY idx_screenings_district_sync\nON tb_screenings (district_id, synced_at DESC)\nWHERE deleted_at IS NULL;`,
+        coreCapabilities: {
+          id: [
+            "Pemodelan skema relasional ternormalisasi, foreign key constraints, & tipe data hibrida JSONB",
+            "Optimasi performa baca memakai Composite/Partial Index serta analisis rencana eksekusi EXPLAIN",
+            "Kontrol konkurensi transaksi tingkat tinggi (MVCC) untuk beban baca-tulis simultan tanpa deadlock",
+          ],
+          en: [
+            "Normalized relational modeling, strict referential integrity, & hybrid structured JSONB columns",
+            "Query latency tuning via Composite/Partial indexes and EXPLAIN ANALYZE execution plans",
+            "High-concurrency MVCC transaction isolation handling simultaneous read/write workloads cleanly",
+          ],
+        },
+        codeFile: "partial_index.sql",
+        codeSnippet: `CREATE INDEX CONCURRENTLY idx_orders_pending_created\nON course_enrollments (course_id, created_at DESC)\nWHERE payment_status = 'pending';`,
         companions: ["supabase", "django", "docker"],
-        activeTiers: ["logika", "data"],
-        usedInProjects: ["STPI Mobile", "LMS Backend API"],
       },
       {
         id: "mysql",
         name: "MySQL",
         brandHex: "#F59E0B",
-        archRole: {
-          id: "Penyimpanan SQL Transaksional",
-          en: "Transactional SQL Engine",
+        categoryTag: {
+          id: "Relational Database Management System · InnoDB",
+          en: "Relational Database Management System · InnoDB",
         },
-        usageProof: {
-          id: "Menyimpan pesanan katering Midtrans, rekam medis ber-RBAC di Poliklinik, dan riwayat presensi wajah.",
-          en: "Backs catering orders, RBAC-protected medical records, and biometric attendance logs.",
+        techSummary: {
+          id: "Basis data relasional populer bermesin penyimpanan InnoDB yang mengutamakan kecepatan pembacaan OLTP, clustered primary-key index, penguncian level baris (row-level locking), serta fungsi kalkulasi koordinat geospasial bawaan.",
+          en: "Widely deployed RDBMS powered by the InnoDB storage engine featuring clustered primary-key indexes, row-level ACID locking, fast OLTP read throughput, and built-in spatial geometry functions.",
         },
-        codeFile: "queries/nearby_vendors.sql",
-        codeSnippet: `SELECT id, vendor_name,\n  ST_Distance_Sphere(POINT(lng, lat), POINT(:userLng, :userLat)) AS meters\nFROM catering_vendors\nWHERE is_open = 1 HAVING meters <= 5000\nORDER BY meters ASC;`,
+        coreCapabilities: {
+          id: [
+            "Perancangan tabel InnoDB dengan clustered index optimal, relasi JOIN kompleks, & agregasi laporan",
+            "Perhitungan jarak radius bumi langsung di SQL memakai fungsi geospasial ST_Distance_Sphere",
+            "Keamanan transaksi finansial/medis dengan isolasi InnoDB & row locking (SELECT ... FOR UPDATE)",
+          ],
+          en: [
+            "InnoDB schema design with clustered primary keys, multi-table JOINs, & reporting aggregations",
+            "Earth-surface radius filtering directly in SQL using spatial ST_Distance_Sphere functions",
+            "Transactional consistency using InnoDB isolation levels and SELECT ... FOR UPDATE row locks",
+          ],
+        },
+        codeFile: "spatial_radius.sql",
+        codeSnippet: `SELECT id, name,\n  ST_Distance_Sphere(POINT(lng, lat), POINT(:uLng, :uLat)) AS distance_m\nFROM vendors\nWHERE is_active = 1\nHAVING distance_m <= 5000\nORDER BY distance_m ASC;`,
         companions: ["laravel", "php", "flask"],
-        activeTiers: ["logika", "data"],
-        usedInProjects: ["CaterNear", "Poliklinik Portal", "Presensi Online AI"],
       },
       {
         id: "redis",
         name: "Redis & MongoDB",
         brandHex: "#EF4444",
-        archRole: {
-          id: "Cache Memori & Dokumen NoSQL",
-          en: "In-Memory Cache & NoSQL Store",
+        categoryTag: {
+          id: "In-Memory Key-Value Store & Document NoSQL",
+          en: "In-Memory Key-Value Store & Document NoSQL",
         },
-        usageProof: {
-          id: "Mempercepat respons endpoint dan penyimpanan hasil status task asinkron Celery pada LMS Backend.",
-          en: "Accelerates high-read API endpoints and stores flexible async Celery worker states in LMS Backend.",
+        techSummary: {
+          id: "Kombinasi penyimpanan non-relasional berkecepatan tinggi: Redis menyimpan struktur data langsung di RAM untuk respons sub-milidetik, caching, dan state task worker; MongoDB menyimpan dokumen BSON berskema fleksibel.",
+          en: "High-throughput NoSQL duo: Redis holds data structures in RAM for sub-millisecond caching, rate-limiting, and worker result states; MongoDB stores flexible, nested BSON documents.",
         },
-        codeFile: "lms/cache_layer.py",
-        codeSnippet: `key = f"lms:course_outline:{course_id}"\npayload = redis_client.get(key)\nif payload is None:\n    payload = build_course_outline_json(course_id)\n    redis_client.setex(key, 600, payload)`,
+        coreCapabilities: {
+          id: [
+            "Strategi Cache-Aside dengan kedaluwarsa TTL terukur untuk memangkas beban baca database utama",
+            "Penyimpanan result backend worker asinkron, penghitung atomik rate-limit, & manajemen sesi cepat",
+            "Penyimpanan log aktivitas dan dokumen bersarang dinamis (schema-less BSON) di MongoDB",
+          ],
+          en: [
+            "Cache-Aside invalidation & TTL strategies offloading repetitive reads from primary SQL stores",
+            "Atomic rate-limit counters, ephemeral session storage, & Celery task-state result backends",
+            "Flexible nested BSON document persistence and high-write event logging in MongoDB",
+          ],
+        },
+        codeFile: "cache_aside.py",
+        codeSnippet: `def get_cached_catalog(key: str, ttl: int = 300) -> dict:\n    raw = redis_conn.get(key)\n    if raw is not None:\n        return json.loads(raw)\n    fresh = query_catalog_from_db()\n    redis_conn.setex(key, ttl, json.dumps(fresh))\n    return fresh`,
         companions: ["django", "celery", "docker"],
-        activeTiers: ["logika", "data"],
-        usedInProjects: ["LMS Backend API"],
       },
       {
         id: "pytorch",
         name: "PyTorch & ArcFace",
         brandHex: "#EE4C2C",
-        archRole: {
-          id: "Deep Learning & Biometrik",
-          en: "Deep Learning & Face Embeddings",
+        categoryTag: {
+          id: "Deep Learning Tensor Framework & Face Biometrics",
+          en: "Deep Learning Tensor Framework & Face Biometrics",
         },
-        usageProof: {
-          id: "Mengekstrak embedding wajah 512-dimensi dengan Cosine Similarity di Presensi AI & proyek sertifikasi IBM.",
-          en: "Computes facial embeddings with Cosine Similarity in Presence AI and neural models in IBM AI Engineering.",
+        techSummary: {
+          id: "Framework Deep Learning berbasis grafik komputasi dinamis (autograd tensor) dipadukan dengan arsitektur CNN Additive Angular Margin Loss (ArcFace) untuk memetakan citra wajah ke ruang vektor hipersferis berdimensi 512.",
+          en: "Dynamic-graph deep learning tensor framework paired with Additive Angular Margin Loss (ArcFace) CNNs projecting facial imagery into highly discriminative 512-dimensional hyperspherical embeddings.",
         },
-        codeFile: "arcface_embedder.py",
-        codeSnippet: `reps = DeepFace.represent(\n    img_path=frame_bgr,\n    model_name="ArcFace",\n    detector_backend="retinaface",\n)\nembedding = np.asarray(reps[0]["embedding"], dtype=np.float32)`,
+        coreCapabilities: {
+          id: [
+            "Pelatihan jaringan saraf tiruan (CNN/MLP), fine-tuning transfer learning, & optimasi gradien",
+            "Deteksi wajah (RetinaFace) & ekstraksi representasi vektor biometrik 512-dimensi dengan ArcFace",
+            "Pencocokan kemiripan metrik sudut (Cosine Similarity / Euclidean L2) & kalibrasi threshold FAR/FRR",
+          ],
+          en: [
+            "Neural network training loops, transfer learning fine-tuning, & autograd tensor operations",
+            "Face alignment (RetinaFace) & 512-D biometric feature vector extraction via ArcFace backbones",
+            "Metric-space matching with Cosine Similarity / L2 distance & ROC threshold calibration",
+          ],
+        },
+        codeFile: "metric_match.py",
+        codeSnippet: `@torch.inference_mode()\ndef is_same_identity(emb_a: torch.Tensor, emb_b: torch.Tensor, tau: float = 0.68) -> bool:\n    a = F.normalize(emb_a, p=2, dim=-1)\n    b = F.normalize(emb_b, p=2, dim=-1)\n    return bool(torch.sum(a * b).item() >= tau)`,
         companions: ["python", "flask", "langchain"],
-        activeTiers: ["logika", "data"],
-        usedInProjects: ["Presensi Online AI", "IBM AI Engineering"],
       },
       {
         id: "langchain",
         name: "LangChain & RAG",
         brandHex: "#14B8A6",
-        archRole: {
-          id: "Orkestrasi Agen AI & LLM",
-          en: "RAG Pipelines & AI Agents",
+        categoryTag: {
+          id: "Orkestrasi LLM, Vector Search & Agen AI",
+          en: "LLM Orchestration, Vector Search & AI Agents",
         },
-        usageProof: {
-          id: "Membangun agen otomatis berbasis Retrieval-Augmented Generation (RAG) pada sertifikasi profesional IBM (2026).",
-          en: "Builds Retrieval-Augmented Generation (RAG) pipelines and LLM agents (IBM AI Engineering 2026).",
+        techSummary: {
+          id: "Kerangka kerja orkestrasi Large Language Model (LLM) dan arsitektur Retrieval-Augmented Generation (RAG) yang menghubungkan model bahasa dengan basis data vektor eksternal dan pemanggilan alat (tool-calling) agar jawaban akurat dan faktual.",
+          en: "LLM orchestration framework and Retrieval-Augmented Generation (RAG) architecture grounding generative models in external vector knowledge bases and structured tool-calling workflows.",
         },
-        codeFile: "rag_agent.py",
-        codeSnippet: `retriever = vector_store.as_retriever(search_kwargs={"k": 4})\nrag_chain = (\n    {"context": retriever, "question": RunnablePassthrough()}\n    | prompt_template\n    | llm\n)`,
+        coreCapabilities: {
+          id: [
+            "Pipeline pengindeksan dokumen: semantic chunking, pembuatan vector embeddings, & similarity search",
+            "Penyusunan rantai deklaratif LCEL (PromptTemplate, Retriever, OutputParser) untuk menekan halusinasi",
+            "Perancangan agen otonom berbasis penalaran bertahap (ReAct / tool-calling) di atas data privat",
+          ],
+          en: [
+            "Document ingestion pipelines: semantic chunking, dense vector embeddings, & top-k retrieval",
+            "Composable LCEL chains (PromptTemplate, Retriever, OutputParser) minimizing model hallucination",
+            "Tool-calling agent workflows reasoning over domain-specific documents and structured APIs",
+          ],
+        },
+        codeFile: "rag_pipeline.py",
+        codeSnippet: `rag_chain = (\n    {"context": vector_db.as_retriever(k=4), "query": RunnablePassthrough()}\n    | ChatPromptTemplate.from_template("Jawab berdasar konteks:\\n{context}\\n\\nQ: {query}")\n    | llm\n    | StrOutputParser()\n)`,
         companions: ["python", "pytorch"],
-        activeTiers: ["data"],
-        usedInProjects: ["IBM AI Engineering"],
       },
     ],
   },
