@@ -14,6 +14,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portofolio-gibranrais.vercel.app"),
   title: `${developerProfile.fullName} — ${developerProfile.roleTitle.id}`,
   description: developerProfile.heroDescription.id,
   keywords: [
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${developerProfile.fullName} — ${developerProfile.roleTitle.id}`,
     description: developerProfile.heroDescription.id,
+    url: "https://portofolio-gibranrais.vercel.app/",
     locale: "id_ID",
     alternateLocale: ["en_US"],
     type: "website",
@@ -64,6 +66,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: developerProfile.fullName,
+  url: "https://portofolio-gibranrais.vercel.app/",
   jobTitle: developerProfile.roleTitle.en,
   description: developerProfile.heroDescription.en,
   address: {
