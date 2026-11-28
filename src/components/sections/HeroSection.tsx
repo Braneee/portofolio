@@ -7,7 +7,6 @@ import {
 } from "@phosphor-icons/react";
 import {
   developerProfile,
-  engineeringVitals,
   heroSlides,
 } from "@/data/profile";
 import { uiStrings } from "@/data/navigation";
@@ -104,10 +103,8 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="s-home"
-      className="relative z-10 mx-auto max-w-[1200px] px-5 pb-16 pt-24 sm:px-8 lg:px-[6vw] lg:pb-24 lg:pt-24"
+      className="relative z-10 mx-auto grid min-h-[100dvh] max-w-[1200px] grid-cols-1 items-center gap-10 px-5 pb-20 pt-24 sm:gap-12 sm:px-8 lg:grid-cols-[1.14fr_0.86fr] lg:gap-[4vw] lg:px-[6vw] lg:pb-28 lg:pt-24"
     >
-      {/* Main Hero Viewport Row */}
-      <div className="grid min-h-[calc(100dvh-130px)] grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-[1.14fr_0.86fr] lg:gap-[4vw]">
         <div data-bounds className="max-w-xl">
           <h1 className="text-[clamp(34px,7.8vw,70px)] font-semibold leading-[1.03] tracking-[-0.04em] text-[var(--ink)]">
             {developerProfile.heroHeadline[locale]}
@@ -237,41 +234,6 @@ export function HeroSection() {
             />
           </PhoneFrame>
         </div>
-      </div>
-
-      {/* Mobile & Systems Engineering Vitals Strip (Below Hero) */}
-      <div
-        data-bounds
-        className="mt-12 pt-8 sm:mt-14"
-        style={{ borderTop: "1px solid rgba(var(--ir), 0.14)" }}
-      >
-        <span className="mb-4 block text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--mut)]">
-          {t.vitalsEyebrow}
-        </span>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {engineeringVitals.map((vital) => (
-            <div
-              key={vital.id}
-              className="rounded-[16px] p-4 sm:p-5"
-              style={{
-                backgroundColor: "var(--glass)",
-                boxShadow: "inset 0 0 0 1px var(--glass-border)",
-              }}
-            >
-              <strong className="block text-[22px] font-bold leading-none tracking-[-0.03em] text-[var(--hl)] sm:text-[24px]">
-                {vital.metric}
-              </strong>
-              <span className="mt-2 block text-[14.5px] font-bold text-[var(--ink)]">
-                {vital.label[locale]}
-              </span>
-              <p className="mt-1.5 text-[13px] leading-[1.48] text-[var(--mut)]">
-                {vital.detail[locale]}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
