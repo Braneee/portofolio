@@ -45,6 +45,9 @@ function resolveContextualBadge(
     if (href.includes("linkedin.com")) {
       return "LinkedIn ↗";
     }
+    if (href.includes("instagram.com")) {
+      return "Instagram ↗";
+    }
     if (href.includes("coursera.org")) {
       return locale === "id" ? "Verifikasi ↗" : "Verify ↗";
     }

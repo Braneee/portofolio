@@ -284,10 +284,7 @@ export function AboutSection() {
         </motion.div>
 
         {/* Right: Interactive 3D Physics Engineer ID Lanyard Pass */}
-        <EngineerLanyardPass
-          locale={locale}
-          linkedinUrl={developerProfile.linkedinUrl}
-        />
+        <EngineerLanyardPass locale={locale} />
       </div>
 
       {/* PART 2: Asymmetric Dispatch Console (Tactile WhatsApp Composer + Android Build Spec Easter Egg) */}
