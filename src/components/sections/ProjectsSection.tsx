@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowUpRight,
   BookOpenText,
@@ -580,22 +581,24 @@ function CaseStudyModal({
     };
   }, [onClose]);
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-black/65 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/72 backdrop-blur-md sm:items-center sm:p-6"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[86dvh] w-full max-w-[660px] overflow-y-auto rounded-t-[24px] p-5 shadow-2xl sm:rounded-[20px] sm:p-7"
+        className="max-h-[88dvh] w-full max-w-[680px] overflow-y-auto rounded-t-[24px] p-5 shadow-2xl sm:rounded-[20px] sm:p-8"
         style={{
           backgroundColor: "var(--bg)",
           color: "var(--ink)",
           boxShadow:
-            "0 0 0 1px rgba(var(--ir), 0.16), 0 28px 70px rgba(0, 0, 0, 0.45)",
+            "0 0 0 1px rgba(var(--ir), 0.2), 0 32px 80px rgba(0, 0, 0, 0.6)",
           paddingBottom: "calc(24px + env(safe-area-inset-bottom, 0px))",
         }}
       >
@@ -604,9 +607,12 @@ function CaseStudyModal({
           className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[var(--mut)]/40 sm:hidden"
         />
 
-        <div className="flex items-start justify-between gap-4">
+        <div
+          className="flex items-start justify-between gap-4 pb-4"
+          style={{ borderBottom: "1px solid rgba(var(--ir), 0.14)" }}
+        >
           <div>
-            <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--hl)]">
+            <span className="font-mono text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--hl)]">
               {project.caseStudy.year} · {project.caseStudy.role[locale]}
             </span>
             <h3
@@ -621,8 +627,11 @@ function CaseStudyModal({
             type="button"
             onClick={onClose}
             aria-label={t.closeModal}
-            className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--ink)] transition-transform active:scale-95"
-            style={{ backgroundColor: "var(--glass)" }}
+            className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--ink)] transition-transform hover:scale-105 active:scale-95"
+            style={{
+              backgroundColor: "var(--glass)",
+              boxShadow: "inset 0 0 0 1px var(--glass-border)",
+            }}
           >
             <X size={20} weight="bold" aria-hidden="true" />
           </button>
@@ -630,36 +639,61 @@ function CaseStudyModal({
 
         <div className="mt-5 space-y-5">
           <div>
-            <h4 className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-[var(--hl)]">
+            <h4 className="text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--hl)]">
               {t.caseStudyProblem}
             </h4>
-            <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--ink)]">
+            <p className="mt-1.5 text-[15px] leading-[1.62] text-[var(--ink)]">
               {project.caseStudy.problem[locale]}
             </p>
           </div>
 
           <div>
-            <h4 className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-[var(--hl)]">
+            <h4 className="text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--hl)]">
               {t.caseStudyArchitecture}
             </h4>
-            <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--ink)]">
+            <p className="mt-1.5 text-[15px] leading-[1.62] text-[var(--ink)]">
               {project.caseStudy.architecture[locale]}
             </p>
           </div>
 
           <div>
-            <h4 className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-[var(--hl)]">
+            <h4 className="text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--hl)]">
               {t.caseStudyHighlights}
             </h4>
-            <ul className="mt-2 list-disc space-y-2 pl-4 text-[14.5px] leading-[1.56] text-[var(--ink)]">
+            <ul className="mt-2 space-y-2 text-[14.5px] leading-[1.58] text-[var(--ink)]">
               {project.caseStudy.highlights[locale].map((bullet, idx) => (
-                <li key={idx}>{bullet}</li>
+                <li key={idx} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--hl)]"
+                  />
+                  <span>{bullet}</span>
+                </li>
               ))}
             </ul>
           </div>
 
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {project.caseStudy.techPills.map((pill) => (
+              <span
+                key={pill}
+                className="inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[12px] font-semibold text-[var(--ink)]"
+                style={{
+                  backgroundColor: "var(--glass)",
+                  boxShadow: "inset 0 0 0 1px var(--glass-border)",
+                }}
+              >
+                <StackPillLogo label={pill} />
+                <span>{pill}</span>
+              </span>
+            ))}
+          </div>
+
           {project.githubUrl && (
-            <div className="pt-2">
+            <div
+              className="pt-4"
+              style={{ borderTop: "1px solid rgba(var(--ir), 0.14)" }}
+            >
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -678,7 +712,8 @@ function CaseStudyModal({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
