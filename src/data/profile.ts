@@ -14,28 +14,28 @@ export const developerProfile: DeveloperProfile = {
     en: "Open for Internships, Full-Time & Freelance Projects",
   },
   roleTitle: {
-    id: "Mobile, Backend & Full-Stack Developer",
-    en: "Mobile, Backend & Full-Stack Developer",
+    id: "Mobile & Web Developer",
+    en: "Mobile & Web Developer",
   },
   heroHeadline: {
     id: "Aplikasi yang terasa ringan di jempol, tangguh di balik layar.",
     en: "Apps that feel effortless on the thumb, resilient under the hood.",
   },
   heroDescription: {
-    id: "Gibran Rais Hilmy Iskandar — pengembang Mobile (Flutter & Android Java), Backend, dan Web asal Brebes. Berpengalaman membangun ekosistem aplikasi mobile produksi, biometrik liveness, serta sistem microservices dan AI.",
-    en: "Gibran Rais Hilmy Iskandar — Mobile (Flutter & Android Java), Backend, and Web developer from Brebes, Indonesia. Experienced in shipping production mobile ecosystems, anti-spoofing biometrics, and scalable microservices.",
+    id: "Gibran Rais Hilmy Iskandar — Mobile & Web Developer asal Brebes. Berfokus membangun aplikasi mobile lintas platform (Flutter) & Android native (Java) serta aplikasi web modern yang responsif, bersih, dan siap produksi.",
+    en: "Gibran Rais Hilmy Iskandar — Mobile & Web Developer from Brebes, Indonesia. Focused on crafting responsive cross-platform Flutter & native Android (Java) mobile apps alongside clean, modern web applications.",
   },
   phoneDimensions: {
     widthDp: "360 dp",
     heightDp: "800 dp",
   },
   aboutPhilosophy: {
-    id: "Saya merancang aplikasi mobile yang tetap responsif dan andal, bahkan di perangkat kelas menengah maupun area minim sinyal.",
-    en: "I engineer mobile apps that stay responsive and reliable, even on mid-range devices and low-connectivity field areas.",
+    id: "Saya merancang aplikasi mobile dan web yang tetap responsif, intuitif, dan andal di berbagai perangkat maupun kondisi jaringan.",
+    en: "I craft mobile and web applications that stay responsive, intuitive, and reliable across devices and real-world network conditions.",
   },
   aboutBioDetail: {
-    id: "Berasal dari Brebes dan saat ini menempuh S1 Teknik Informatika semester 7 di Universitas Dian Nuswantoro (IPK 3,71/4,00 — Dean's List), dengan dua pengalaman magang industri membangun ekosistem aplikasi mobile multi-peran (Flutter & Android Java), biometrik liveness, aplikasi kesehatan, serta arsitektur backend berkinerja tinggi.",
-    en: "Originally from Brebes and currently a 7th-semester Informatics Engineering undergraduate at Dian Nuswantoro University (GPA 3.71/4.00 — Dean's List), backed by two software engineering internships shipping multi-app Flutter & Android Java ecosystems, anti-spoofing biometrics, healthcare platforms, and high-throughput backends.",
+    id: "Berasal dari Brebes dan saat ini menempuh S1 Teknik Informatika semester 7 di Universitas Dian Nuswantoro (IPK 3,71/4,00 — Dean's List), dengan dua pengalaman magang industri mengembangkan ekosistem aplikasi mobile multi-peran (Flutter & Android Java), aplikasi kesehatan lapangan, serta antarmuka dan portal web modern.",
+    en: "Originally from Brebes and currently a 7th-semester Informatics Engineering undergraduate at Dian Nuswantoro University (GPA 3.71/4.00 — Dean's List), backed by two industry internships shipping multi-app Flutter & Android Java mobile ecosystems, healthcare apps, and modern web portals.",
   },
   easterEggHint: {
     id: "Seperti di pengaturan Android: coba ketuk Nomor build 7 kali untuk membuka Opsi pengembang.",
@@ -63,8 +63,8 @@ export const developerProfile: DeveloperProfile = {
     {
       label: { id: "Fokus utama", en: "Primary focus" },
       value: {
-        id: "Flutter & Android (Java), Backend API (Laravel/Django), & Web",
-        en: "Flutter & Android (Java), Backend APIs (Laravel/Django), & Web",
+        id: "Mobile App (Flutter & Android Java) & Web Development",
+        en: "Mobile Apps (Flutter & Android Java) & Web Development",
       },
     },
     {

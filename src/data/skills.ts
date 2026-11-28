@@ -3,11 +3,11 @@ import type { SkillLayerItem } from "@/types/portfolio";
 export const skillArchitectureLayers: SkillLayerItem[] = [
   {
     id: "tampilan",
-    tierCode: "LAYER 01",
-    title: { id: "Mobile & Frontend", en: "Mobile & Frontend" },
+    tierCode: "CORE FOCUS",
+    title: { id: "Mobile & Modern Web", en: "Mobile & Modern Web" },
     subtitle: {
-      id: "SDK antarmuka lintas platform, manajemen state reaktif & sistem desain web",
-      en: "Cross-platform UI SDKs, reactive state management & web design systems",
+      id: "Fokus utama: pengembangan aplikasi mobile (Flutter & Java) serta antarmuka web modern",
+      en: "Primary focus: cross-platform/native mobile apps (Flutter & Java) and modern web UIs",
     },
     surfaceCssVar: "var(--glass)",
     skills: [
@@ -239,11 +239,11 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
   },
   {
     id: "logika",
-    tierCode: "LAYER 02",
-    title: { id: "Backend & Distributed Systems", en: "Backend & Distributed Systems" },
+    tierCode: "WEB & API",
+    title: { id: "Web Frameworks & Integrasi API", en: "Web Frameworks & API Integration" },
     subtitle: {
-      id: "Arsitektur REST API, microservices, message broker & kontainerisasi",
-      en: "REST API frameworks, microservices, message brokers & containerization",
+      id: "Kerangka kerja aplikasi web full-stack dan integrasi layanan pendukung",
+      en: "Full-stack web application frameworks and supporting service integration",
     },
     surfaceCssVar: "var(--glass)",
     skills: [
@@ -475,11 +475,11 @@ export const skillArchitectureLayers: SkillLayerItem[] = [
   },
   {
     id: "data",
-    tierCode: "LAYER 03",
-    title: { id: "Database, Cloud & AI", en: "Database, Cloud & AI" },
+    tierCode: "SUPPORTING",
+    title: { id: "Penyimpanan Lokal, Cloud & Pendukung", en: "Local Storage, Cloud & Supporting Tools" },
     subtitle: {
-      id: "Penyimpanan lokal offline-first, basis data SQL/NoSQL, visi komputer & LLM",
-      en: "Offline-first embedded stores, SQL/NoSQL engines, computer vision & LLMs",
+      id: "Persistensi perangkat mobile, sinkronisasi cloud & kakas pendukung aplikasi",
+      en: "On-device mobile persistence, cloud sync & supporting application tools",
     },
     surfaceCssVar: "var(--glass)",
     skills: [

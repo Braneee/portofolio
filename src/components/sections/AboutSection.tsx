@@ -131,8 +131,8 @@ export function AboutSection() {
           : "Internship · Full-Time · Freelance",
     },
     {
-      k: locale === "id" ? "Spesialisasi" : "Core Focus",
-      v: "Flutter · Android Java · Backend",
+      k: locale === "id" ? "Fokus Utama" : "Primary Focus",
+      v: "Mobile (Flutter · Java) & Web",
     },
   ];
 

@@ -273,168 +273,17 @@ export const portfolioProjects: ProjectItem[] = [
     },
   },
   {
-    id: "lms-backend",
-    name: "LMS Backend API",
-    category: "backend",
-    techStack: "Django · Celery · Redis · RabbitMQ · Docker",
-    shortDescription: {
-      id: "Backend platform kursus berkinerja tinggi dalam kontainer Docker dengan pemrosesan antrean asinkron untuk sertifikat PDF dan pengiriman email.",
-      en: "Containerized high-throughput course platform API using Celery and RabbitMQ for asynchronous PDF certificate generation and email dispatch.",
-    },
-    impactBadge: {
-      id: "Async Queue · Dockerized API",
-      en: "Async Queue · Dockerized API",
-    },
-    githubUrl: "https://github.com/Braneee/final-project-pss",
-    screen: {
-      device: "laptop",
-      variant: "worker-telemetry",
-      windowUrl: "lms-api.docker:8000/worker-monitor",
-      appTitle: "Django REST + Celery",
-      surfaceHex: "#DCE4F2",
-      statusTitle: {
-        id: "Antrean Asinkron Sehat",
-        en: "Async Workers Healthy",
-      },
-      workers: [
-        {
-          label: { id: "Worker Sertifikat PDF", en: "PDF Cert Worker" },
-          value: "Celery OK",
-          dotColorHex: "#4F5FD0",
-        },
-        {
-          label: { id: "Broker Notifikasi Email", en: "Email Broker" },
-          value: "RabbitMQ",
-          dotColorHex: "#4E9F86",
-        },
-      ],
-      containerBadge: "Docker Compose · Redis 98%",
-    },
-    caseStudy: {
-      year: "2026",
-      role: {
-        id: "Backend & Systems Architect",
-        en: "Backend & Systems Architect",
-      },
-      problem: {
-        id: "Portal pembelajaran trafik tinggi mengalami bottleneck ketika ratusan mahasiswa mengunduh sertifikat PDF dan memicu notifikasi email secara bersamaan.",
-        en: "High-traffic student portals stall when synchronous HTTP requests generate PDF certificates and send transactional emails during peak exam completions.",
-      },
-      architecture: {
-        id: "Django REST Framework ter-containerize penuh dengan Docker Compose, memadukan PostgreSQL & MongoDB, caching Redis, message broker RabbitMQ, dan worker Celery.",
-        en: "Containerized Django REST Framework orchestrated via Docker Compose with PostgreSQL, MongoDB, Redis caching, RabbitMQ broker, and Celery workers.",
-      },
-      highlights: {
-        id: [
-          "Memindahkan pembuatan sertifikat PDF dan pengiriman email otomatis ke antrean latar belakang asinkron memakai Celery dan RabbitMQ.",
-          "Merancang orkestrasi multi-layanan menggunakan Docker Compose agar lingkungan pengembangan dan produksi identik.",
-          "Mengombinasikan PostgreSQL untuk transaksi relasional dan Redis/MongoDB untuk akses cepat.",
-        ],
-        en: [
-          "Offloaded heavy PDF certificate generation and automated email dispatching to asynchronous Celery + RabbitMQ workers.",
-          "Containerized the full multi-database stack using Docker Compose for reproducible high-concurrency deployment.",
-          "Combined PostgreSQL relational integrity with Redis caching and MongoDB document flexibility.",
-        ],
-      },
-      techPills: [
-        "Django REST",
-        "Python",
-        "Celery",
-        "RabbitMQ",
-        "Redis",
-        "PostgreSQL",
-        "MongoDB",
-        "Docker",
-      ],
-    },
-  },
-  {
-    id: "presensi-face-recognition",
-    name: "Presensi Online AI",
-    category: "ai",
-    techStack: "Laravel 11 · Flask · DeepFace ArcFace · MySQL",
-    shortDescription: {
-      id: "Sistem presensi web berarsitektur microservices yang menghubungkan portal Laravel 11 dengan mesin pengenalan wajah DeepFace ArcFace.",
-      en: "Web attendance platform built on microservices connecting Laravel 11 with a Python Flask DeepFace ArcFace recognition engine.",
-    },
-    impactBadge: {
-      id: "Microservices · ArcFace Biometrik",
-      en: "Microservices · ArcFace Biometrics",
-    },
-    githubUrl: "https://github.com/Braneee/sistem-presensi-ooad",
-    screen: {
-      device: "laptop",
-      variant: "ai-biometric",
-      windowUrl: "presensi-ai.portal/webcam-verify",
-      appTitle: "Presensi AI · ArcFace",
-      surfaceHex: "#DAE1EF",
-      scanBadge: "ArcFace 512-D",
-      similarityLabel: {
-        id: "Cosine Similarity: 0,94 (Cocok)",
-        en: "Cosine Similarity: 0.94 (Matched)",
-      },
-      services: [
-        {
-          label: { id: "Portal Laravel 11", en: "Laravel 11 Portal" },
-          value: "200 OK",
-          dotColorHex: "#4F5FD0",
-        },
-        {
-          label: { id: "Flask AI Engine", en: "Flask AI Engine" },
-          value: "Verified",
-          dotColorHex: "#4E9F86",
-        },
-      ],
-      ctaLabel: { id: "Catat Kehadiran", en: "Confirm Presence" },
-    },
-    caseStudy: {
-      year: "2026",
-      role: {
-        id: "Full-Stack & AI Systems Developer",
-        en: "Full-Stack & AI Systems Developer",
-      },
-      problem: {
-        id: "Presensi manual rentan titip absen, sedangkan pemrosesan deep learning secara langsung di aplikasi web utama berisiko membebani server transaksi.",
-        en: "Manual attendance is prone to proxy fraud, while running deep-learning inference inside a monolithic web app bottlenecks web workers.",
-      },
-      architecture: {
-        id: "Arsitektur Microservices yang memisahkan manajemen akademik & jadwal di Laravel 11 (MySQL) dari layanan inferensi biometrik Python Flask (DeepFace ArcFace).",
-        en: "Microservices architecture decoupling academic session management in Laravel 11 (MySQL) from an isolated Python Flask biometric inference engine (DeepFace ArcFace).",
-      },
-      highlights: {
-        id: [
-          "Membangun layanan verifikasi wajah berbasis webcam menggunakan ekstraksi fitur DeepFace ArcFace dan perhitungan Cosine Similarity.",
-          "Menghubungkan komunikasi antar-layanan Laravel 11 dan Flask secara bersih melalui REST API terautentikasi.",
-          "Menyimpan log kehadiran dan vektor identitas secara terstruktur di MySQL.",
-        ],
-        en: [
-          "Implemented webcam-based student verification using DeepFace ArcFace embeddings and Cosine Similarity matching.",
-          "Designed clean REST service communication between Laravel 11 and the Python Flask inference microservice.",
-          "Structured attendance logs and student verification records reliably in MySQL.",
-        ],
-      },
-      techPills: [
-        "Laravel 11",
-        "Python",
-        "Flask",
-        "DeepFace ArcFace",
-        "Cosine Similarity",
-        "MySQL",
-      ],
-    },
-  },
-  {
     id: "poliklinik-portal",
     name: "Poliklinik Portal",
     category: "backend",
-    techStack: "Laravel · MySQL · TailwindCSS · DaisyUI",
+    techStack: "Laravel · TailwindCSS · DaisyUI · MySQL",
     shortDescription: {
-      id: "Portal web pendaftaran pasien rawat jalan dan manajemen rekam medis aman dengan pembagian hak akses Dokter, Pasien, dan Administrator.",
-      en: "Web outpatient registration and electronic medical record portal secured with multi-role RBAC for Doctors, Patients, and Administrators.",
+      id: "Aplikasi web pendaftaran pasien rawat jalan dan manajemen rekam medis responsif dengan pembagian hak akses Dokter, Pasien, dan Administrator.",
+      en: "Responsive web outpatient registration and electronic medical record portal with multi-role access for Doctors, Patients, and Administrators.",
     },
     impactBadge: {
-      id: "Keamanan RBAC · Rekam Medis",
-      en: "Multi-Role RBAC · Medical Portal",
+      id: "Aplikasi Web · Portal Medis",
+      en: "Web App · Medical Portal",
     },
     githubUrl: "https://github.com/Braneee/poliklinik-app",
     screen: {
@@ -465,30 +314,179 @@ export const portfolioProjects: ProjectItem[] = [
     caseStudy: {
       year: "2026",
       role: {
-        id: "Full-Stack Web Developer",
-        en: "Full-Stack Web Developer",
+        id: "Web Developer",
+        en: "Web Developer",
       },
       problem: {
         id: "Layanan rawat jalan membutuhkan alur antrean terjadwal dan pencatatan rekam medis digital yang membatasi akses data sensitif sesuai peran pengguna.",
         en: "Outpatient clinics required streamlined appointment booking and digital medical records with strict role isolation over sensitive patient histories.",
       },
       architecture: {
-        id: "Aplikasi web Laravel dengan skema relasional MySQL, middleware Role-Based Access Control (RBAC) tiga tingkat, dan antarmuka responsif TailwindCSS + DaisyUI.",
-        en: "Laravel web application backed by relational MySQL schemas, three-tier Role-Based Access Control (RBAC) middleware, and responsive TailwindCSS + DaisyUI views.",
+        id: "Aplikasi web Laravel dengan antarmuka responsif TailwindCSS + DaisyUI, skema relasional MySQL, dan middleware Role-Based Access Control (RBAC) tiga tingkat.",
+        en: "Laravel web application crafted with responsive TailwindCSS + DaisyUI views, relational MySQL schemas, and three-tier Role-Based Access Control (RBAC).",
       },
       highlights: {
         id: [
+          "Membangun tampilan dashboard web bersih dan responsif yang nyaman diakses dari perangkat mobile maupun komputer klinik.",
+          "Menyederhanakan alur pendaftaran poli dan pemeriksaan resep pasien secara end-to-end.",
           "Mengimplementasikan RBAC ketat untuk memisahkan wewenang Dokter, Pasien, dan Administrator atas jadwal serta rekam medis.",
-          "Menyederhanakan alur pendaftaran poli dan pemeriksaan resep secara end-to-end.",
-          "Membangun tampilan dashboard bersih yang nyaman diakses dari perangkat mobile maupun komputer klinik.",
         ],
         en: [
-          "Engineered granular RBAC middleware isolating Doctor, Patient, and Administrator permissions across schedules and medical records.",
+          "Crafted clean, mobile-responsive clinic dashboards using TailwindCSS and DaisyUI.",
           "Streamlined end-to-end outpatient registration, examination notes, and prescription workflows.",
-          "Crafted clean, mobile-responsive interfaces using TailwindCSS and DaisyUI.",
+          "Engineered granular RBAC middleware isolating Doctor, Patient, and Administrator permissions.",
         ],
       },
-      techPills: ["Laravel", "PHP", "MySQL", "RBAC", "TailwindCSS", "DaisyUI"],
+      techPills: ["Laravel", "TailwindCSS", "DaisyUI", "PHP", "MySQL", "RBAC"],
+    },
+  },
+  {
+    id: "presensi-face-recognition",
+    name: "Presensi Online Web",
+    category: "backend",
+    techStack: "Laravel 11 · Web Webcam UI · Flask · MySQL",
+    shortDescription: {
+      id: "Portal web presensi akademik interaktif berbasis Laravel 11 dengan antarmuka pemindaian webcam langsung yang terhubung ke layanan verifikasi wajah.",
+      en: "Interactive Laravel 11 web attendance portal featuring a live browser webcam verification interface connected to a face-matching service.",
+    },
+    impactBadge: {
+      id: "Aplikasi Web · Webcam Portal",
+      en: "Web App · Live Webcam UI",
+    },
+    githubUrl: "https://github.com/Braneee/sistem-presensi-ooad",
+    screen: {
+      device: "laptop",
+      variant: "ai-biometric",
+      windowUrl: "presensi.portal/webcam-verify",
+      appTitle: "Presensi Online Web",
+      surfaceHex: "#DAE1EF",
+      scanBadge: "ArcFace 512-D",
+      similarityLabel: {
+        id: "Cosine Similarity: 0,94 (Cocok)",
+        en: "Cosine Similarity: 0.94 (Matched)",
+      },
+      services: [
+        {
+          label: { id: "Portal Web Laravel 11", en: "Laravel 11 Web Portal" },
+          value: "200 OK",
+          dotColorHex: "#4F5FD0",
+        },
+        {
+          label: { id: "Verifikasi Wajah", en: "Face Verification" },
+          value: "Verified",
+          dotColorHex: "#4E9F86",
+        },
+      ],
+      ctaLabel: { id: "Catat Kehadiran", en: "Confirm Presence" },
+    },
+    caseStudy: {
+      year: "2026",
+      role: {
+        id: "Web Developer",
+        en: "Web Developer",
+      },
+      problem: {
+        id: "Presensi kelas membutuhkan antarmuka web yang cepat digunakan mahasiswa lewat browser sekaligus mampu memvalidasi kehadiran secara otomatis tanpa membebani halaman utama.",
+        en: "Classroom attendance needed a responsive browser portal for students and lecturers with automated webcam identity verification.",
+      },
+      architecture: {
+        id: "Portal aplikasi web Laravel 11 untuk pengelolaan kelas, jadwal, dan riwayat kehadiran (MySQL) yang terintegrasi secara bersih dengan layanan verifikasi wajah berbasis Flask.",
+        en: "Laravel 11 web portal managing class schedules, attendance dashboards, and webcam capture, integrated via REST with an isolated Flask face-verification service.",
+      },
+      highlights: {
+        id: [
+          "Merancang antarmuka web presensi kelas dan pengambilan frame webcam langsung dari browser.",
+          "Menghubungkan portal web Laravel 11 dengan layanan verifikasi wajah DeepFace ArcFace secara mulus.",
+          "Menyajikan rekap kehadiran mahasiswa secara real-time di dashboard akademik.",
+        ],
+        en: [
+          "Built responsive web attendance dashboards and in-browser webcam capture flows in Laravel 11.",
+          "Connected the web portal seamlessly to a Flask DeepFace ArcFace verification endpoint.",
+          "Delivered real-time student attendance logs and session summaries.",
+        ],
+      },
+      techPills: [
+        "Laravel 11",
+        "PHP",
+        "MySQL",
+        "Flask",
+        "DeepFace ArcFace",
+      ],
+    },
+  },
+  {
+    id: "lms-backend",
+    name: "LMS Course API",
+    category: "ai",
+    techStack: "Django · Celery · Redis · RabbitMQ · Docker",
+    shortDescription: {
+      id: "Layanan API pendukung platform kursus pembelajaran dengan pemrosesan latar belakang untuk pembuatan sertifikat PDF otomatis dan notifikasi email.",
+      en: "Supporting course platform service handling background PDF certificate generation and automated email notifications.",
+    },
+    impactBadge: {
+      id: "Pendukung · Layanan API Kursus",
+      en: "Supporting · Course API Service",
+    },
+    githubUrl: "https://github.com/Braneee/final-project-pss",
+    screen: {
+      device: "laptop",
+      variant: "worker-telemetry",
+      windowUrl: "lms-api.docker:8000/worker-monitor",
+      appTitle: "Django REST + Celery",
+      surfaceHex: "#DCE4F2",
+      statusTitle: {
+        id: "Antrean Asinkron Sehat",
+        en: "Async Workers Healthy",
+      },
+      workers: [
+        {
+          label: { id: "Worker Sertifikat PDF", en: "PDF Cert Worker" },
+          value: "Celery OK",
+          dotColorHex: "#4F5FD0",
+        },
+        {
+          label: { id: "Broker Notifikasi Email", en: "Email Broker" },
+          value: "RabbitMQ",
+          dotColorHex: "#4E9F86",
+        },
+      ],
+      containerBadge: "Docker Compose · Redis 98%",
+    },
+    caseStudy: {
+      year: "2026",
+      role: {
+        id: "Web & API Developer",
+        en: "Web & API Developer",
+      },
+      problem: {
+        id: "Portal kursus online mengalami jeda waktu muat ketika banyak peserta mengunduh sertifikat PDF dan memicu pengiriman email secara bersamaan.",
+        en: "Online course portals slow down when synchronous web requests generate PDF certificates and send emails simultaneously.",
+      },
+      architecture: {
+        id: "Layanan Django REST Framework dalam Docker Compose dengan antrean latar belakang Celery & RabbitMQ serta penyimpanan PostgreSQL dan Redis.",
+        en: "Containerized Django REST service orchestrated via Docker Compose with Celery & RabbitMQ background queues, PostgreSQL, and Redis.",
+      },
+      highlights: {
+        id: [
+          "Memindahkan pembuatan sertifikat PDF dan pengiriman email otomatis ke proses latar belakang agar halaman web kursus tetap responsif.",
+          "Mengemas layanan dalam Docker Compose untuk kemudahan integrasi dengan antarmuka web utama.",
+          "Mengombinasikan PostgreSQL dan caching Redis untuk mempercepat pembacaan materi kursus.",
+        ],
+        en: [
+          "Offloaded PDF certificate rendering and email dispatch to background workers so web portals remain fast.",
+          "Packaged services cleanly with Docker Compose for straightforward web frontend integration.",
+          "Paired PostgreSQL with Redis caching to keep course catalog responses snappy.",
+        ],
+      },
+      techPills: [
+        "Django REST",
+        "Python",
+        "Celery",
+        "RabbitMQ",
+        "Redis",
+        "PostgreSQL",
+        "Docker",
+      ],
     },
   },
 ];

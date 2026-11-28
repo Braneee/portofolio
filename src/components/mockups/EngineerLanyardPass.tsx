@@ -389,7 +389,7 @@ export function EngineerLanyardPass({ locale }: EngineerLanyardPassProps) {
                   Gibran Rais Hilmy Iskandar
                 </strong>
                 <span className="mt-0.5 block text-[11px] font-semibold text-[#9AA6D6]">
-                  Mobile (Flutter · Java) &amp; Backend
+                  Mobile &amp; Web Developer
                 </span>
               </div>
 
