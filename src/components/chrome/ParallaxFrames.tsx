@@ -1,115 +1,122 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { parallaxWireframeSpecs } from "@/data/navigation";
+import React, { useEffect, useRef } from "react";
+import { useReducedMotion } from "motion/react";
 import { usePortfolioShell } from "./PortfolioShellProvider";
-import type { ParallaxFrameConfig } from "@/types/portfolio";
 
-interface ViewportMetrics {
-  width: number;
-  height: number;
+interface BeamSpec {
+  originRatio: number;
+  baseAngleDeg: number;
+  swayDeg: number;
+  swaySpeed: number;
+  driftPx: number;
+  halfWidth: number;
+  flareRatio: number;
+  rgbDark: string;
+  rgbLight: string;
+  peakDark: number;
+  peakLight: number;
+  parallaxDepth: number;
+  phase: number;
 }
 
-interface Point2D {
-  x: number;
-  y: number;
-}
-
-interface GridPulse {
+interface DustMote {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  speed: number;
-  tailLen: number;
-  nextNodeDist: number;
-  corners: Point2D[];
-  accentIdx: 0 | 1;
+  radius: number;
+  phase: number;
+  twinkleSpeed: number;
 }
 
-function WireframeSilhouette({
-  spec,
-  index,
-  viewport,
-  reducedMotion,
-}: {
-  spec: ParallaxFrameConfig;
-  index: number;
-  viewport: ViewportMetrics;
-  reducedMotion: boolean;
-}) {
-  const { scrollY } = useScroll();
-  const scaleFactor = Math.max(0.5, Math.min(1, viewport.width / 1000));
-  const frameWidth = spec.width * scaleFactor;
-  const frameHeight = frameWidth * 2.1;
-  const loopSpan = viewport.height + frameHeight;
-  const xOffset = spec.xRatio * viewport.width - frameWidth / 2;
-
-  const yOffset = useTransform(scrollY, (st) => {
-    const effectiveScroll = reducedMotion ? 0 : st;
-    return (
-      (((spec.yRatio * viewport.height - effectiveScroll * spec.velocity) %
-        loopSpan) +
-        loopSpan) %
-        loopSpan -
-      frameHeight
-    );
-  });
-
-  const floatDuration = 7.5 + (index % 4) * 1.4;
-  const floatAmp = index % 2 === 0 ? -15 : 15;
-  const tiltAmp = index % 2 === 0 ? 1.8 : -1.8;
-
-  return (
-    <motion.div
-      style={{
-        width: frameWidth,
-        height: frameHeight,
-        x: xOffset,
-        y: yOffset,
-        rotate: spec.rotationDeg,
-      }}
-      className="absolute left-0 top-0 will-change-transform"
-    >
-      <motion.div
-        animate={
-          reducedMotion
-            ? undefined
-            : {
-                y: [0, floatAmp, 0],
-                rotate: [0, tiltAmp, 0],
-              }
-        }
-        transition={
-          reducedMotion
-            ? undefined
-            : {
-                duration: floatDuration,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }
-        }
-        style={{
-          borderRadius: frameWidth * 0.14,
-          borderColor: "var(--frc)",
-        }}
-        className="h-full w-full border-[1.5px] bg-transparent"
-      />
-    </motion.div>
-  );
-}
+const AURORA_BEAMS: BeamSpec[] = [
+  {
+    originRatio: 0.16,
+    baseAngleDeg: 24,
+    swayDeg: 3.2,
+    swaySpeed: 0.26,
+    driftPx: 54,
+    halfWidth: 165,
+    flareRatio: 1.65,
+    rgbDark: "82, 118, 255",
+    rgbLight: "79, 95, 208",
+    peakDark: 0.115,
+    peakLight: 0.11,
+    parallaxDepth: 0.045,
+    phase: 0.2,
+  },
+  {
+    originRatio: 0.34,
+    baseAngleDeg: 21,
+    swayDeg: 2.6,
+    swaySpeed: 0.34,
+    driftPx: 42,
+    halfWidth: 92,
+    flareRatio: 1.5,
+    rgbDark: "56, 189, 248",
+    rgbLight: "14, 165, 233",
+    peakDark: 0.135,
+    peakLight: 0.125,
+    parallaxDepth: 0.075,
+    phase: 1.7,
+  },
+  {
+    originRatio: 0.52,
+    baseAngleDeg: 19,
+    swayDeg: 3.6,
+    swaySpeed: 0.22,
+    driftPx: 68,
+    halfWidth: 210,
+    flareRatio: 1.75,
+    rgbDark: "120, 148, 255",
+    rgbLight: "99, 116, 228",
+    peakDark: 0.09,
+    peakLight: 0.095,
+    parallaxDepth: 0.035,
+    phase: 3.1,
+  },
+  {
+    originRatio: 0.68,
+    baseAngleDeg: 17,
+    swayDeg: 2.8,
+    swaySpeed: 0.39,
+    driftPx: 48,
+    halfWidth: 84,
+    flareRatio: 1.45,
+    rgbDark: "45, 212, 191",
+    rgbLight: "2, 132, 199",
+    peakDark: 0.095,
+    peakLight: 0.09,
+    parallaxDepth: 0.065,
+    phase: 4.4,
+  },
+  {
+    originRatio: 0.84,
+    baseAngleDeg: 15,
+    swayDeg: 3.0,
+    swaySpeed: 0.29,
+    driftPx: 52,
+    halfWidth: 150,
+    flareRatio: 1.6,
+    rgbDark: "96, 165, 250",
+    rgbLight: "59, 130, 246",
+    peakDark: 0.1,
+    peakLight: 0.095,
+    parallaxDepth: 0.05,
+    phase: 5.5,
+  },
+];
 
 /**
- * Interactive 60fps Blueprint Coordinate Grid & Orthogonal Signal Pulses
+ * Volumetric Aurora Light Beams & Atmospheric Micro-Dust Canvas
+ * - Feathered Gaussian diagonal light shafts with zero hard polygon edges
+ * - Subtle interactive mouse & scroll parallax
+ * - Floating micro-dust motes that brighten optically inside light shafts
  */
-function BlueprintSignalCanvas({
-  theme,
-  reducedMotion,
-}: {
-  theme: "dark" | "light";
-  reducedMotion: boolean;
-}) {
+export function ParallaxFrames() {
+  const { theme } = usePortfolioShell();
+  const prefersReducedMotion = useReducedMotion() ?? false;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -121,21 +128,18 @@ function BlueprintSignalCanvas({
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let gridSize = width < 640 ? 56 : 68;
 
-    const pointer = {
-      tx: -9999,
-      ty: -9999,
-      x: -9999,
-      y: -9999,
-      active: false,
+    const ptr = {
+      tx: width * 0.5,
+      ty: height * 0.35,
+      x: width * 0.5,
+      y: height * 0.35,
     };
 
     const syncCanvasSize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      gridSize = width < 640 ? 56 : 68;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -145,310 +149,166 @@ function BlueprintSignalCanvas({
 
     syncCanvasSize();
 
-    const spawnPulse = (initialRandomInside: boolean): GridPulse => {
-      const cols = Math.max(2, Math.floor(width / gridSize));
-      const rows = Math.max(2, Math.floor(height / gridSize));
-      const speed = 78 + Math.random() * 58;
-      const tailLen = 95 + Math.random() * 45;
-      const accentIdx: 0 | 1 = Math.random() < 0.55 ? 0 : 1;
+    const moteCount = width < 640 ? 24 : 42;
+    const motes: DustMote[] = Array.from({ length: moteCount }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.35) * 0.012,
+      vy: -(0.008 + Math.random() * 0.016),
+      radius: 0.85 + Math.random() * 1.45,
+      phase: Math.random() * Math.PI * 2,
+      twinkleSpeed: 1.1 + Math.random() * 1.4,
+    }));
 
-      if (initialRandomInside) {
-        const col = Math.floor(Math.random() * (cols + 1));
-        const row = Math.floor(Math.random() * (rows + 1));
-        const dirs: [number, number][] = [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-        ];
-        const [vx, vy] = dirs[Math.floor(Math.random() * dirs.length)];
-        const x = col * gridSize;
-        const y = row * gridSize;
-        return {
-          x,
-          y,
-          vx,
-          vy,
-          speed,
-          tailLen,
-          nextNodeDist: gridSize,
-          corners: [{ x, y }],
-          accentIdx,
-        };
-      }
-
-      // Spawn cleanly from one of the 4 viewport edges along a grid line
-      const edge = Math.floor(Math.random() * 4);
-      let x = 0;
-      let y = 0;
-      let vx = 1;
-      let vy = 0;
-
-      if (edge === 0) {
-        // Left edge -> moving right
-        x = 0;
-        y = (1 + Math.floor(Math.random() * Math.max(1, rows - 1))) * gridSize;
-        vx = 1;
-        vy = 0;
-      } else if (edge === 1) {
-        // Right edge -> moving left
-        x = cols * gridSize;
-        y = (1 + Math.floor(Math.random() * Math.max(1, rows - 1))) * gridSize;
-        vx = -1;
-        vy = 0;
-      } else if (edge === 2) {
-        // Top edge -> moving down
-        x = (1 + Math.floor(Math.random() * Math.max(1, cols - 1))) * gridSize;
-        y = 0;
-        vx = 0;
-        vy = 1;
-      } else {
-        // Bottom edge -> moving up
-        x = (1 + Math.floor(Math.random() * Math.max(1, cols - 1))) * gridSize;
-        y = rows * gridSize;
-        vx = 0;
-        vy = -1;
-      }
-
-      return {
-        x,
-        y,
-        vx,
-        vy,
-        speed,
-        tailLen,
-        nextNodeDist: gridSize,
-        corners: [{ x, y }],
-        accentIdx,
-      };
-    };
-
-    const pulseCount = width < 640 ? 5 : 8;
-    const pulses: GridPulse[] = Array.from({ length: pulseCount }, () =>
-      spawnPulse(true)
-    );
-
-    const drawStaticGrid = () => {
-      ctx.clearRect(0, 0, width, height);
+    const drawScene = (timeSec: number, dt: number) => {
       const isDark = theme === "dark";
-      const lineStroke = isDark
-        ? "rgba(174, 185, 255, 0.045)"
-        : "rgba(58, 74, 184, 0.055)";
-      const crossStroke = isDark
-        ? "rgba(174, 185, 255, 0.13)"
-        : "rgba(58, 74, 184, 0.14)";
+      ctx.clearRect(0, 0, width, height);
 
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = lineStroke;
-      ctx.beginPath();
-      for (let x = 0; x <= width; x += gridSize) {
-        ctx.moveTo(x + 0.5, 0);
-        ctx.lineTo(x + 0.5, height);
-      }
-      for (let y = 0; y <= height; y += gridSize) {
-        ctx.moveTo(0, y + 0.5);
-        ctx.lineTo(width, y + 0.5);
-      }
-      ctx.stroke();
+      ptr.x += (ptr.tx - ptr.x) * 0.06;
+      ptr.y += (ptr.ty - ptr.y) * 0.06;
 
-      // Architectural '+' crosshairs at every 2nd intersection
-      ctx.strokeStyle = crossStroke;
-      ctx.beginPath();
-      for (let x = gridSize; x < width; x += gridSize * 2) {
-        for (let y = gridSize; y < height; y += gridSize * 2) {
-          ctx.moveTo(x - 3.5, y + 0.5);
-          ctx.lineTo(x + 4.5, y + 0.5);
-          ctx.moveTo(x + 0.5, y - 3.5);
-          ctx.lineTo(x + 0.5, y + 4.5);
+      const mouseOffsetX = ptr.x - width * 0.5;
+      const scrollFactor = window.scrollY * 0.03;
+      const beamLength = Math.hypot(width, height) * 1.18;
+      const mobileWidthScale = width < 640 ? 0.65 : 1;
+
+      // Additive luminous blending in Dark Mode; clean translucent blending in Light Mode
+      ctx.save();
+      ctx.globalCompositeOperation = isDark ? "lighter" : "source-over";
+
+      const beamCentersX: number[] = [];
+
+      for (let i = 0; i < AURORA_BEAMS.length; i++) {
+        const b = AURORA_BEAMS[i];
+        const sway = Math.sin(timeSec * b.swaySpeed + b.phase);
+        const drift = Math.cos(timeSec * (b.swaySpeed * 0.8) + b.phase) * b.driftPx;
+
+        const originX =
+          width * b.originRatio +
+          drift +
+          mouseOffsetX * b.parallaxDepth -
+          scrollFactor * (i % 2 === 0 ? 0.5 : -0.35);
+        const originY = -height * 0.16;
+
+        beamCentersX.push(originX + height * 0.38);
+
+        const angleRad = ((b.baseAngleDeg + sway * b.swayDeg) * Math.PI) / 180;
+        const topHalf = b.halfWidth * mobileWidthScale;
+        const botHalf = topHalf * b.flareRatio;
+        const rgb = isDark ? b.rgbDark : b.rgbLight;
+        const peak = (isDark ? b.peakDark : b.peakLight) * (0.88 + 0.12 * Math.sin(timeSec * 0.5 + b.phase));
+
+        ctx.save();
+        ctx.translate(originX, originY);
+        ctx.rotate(-angleRad);
+
+        // Cross-beam Gaussian softness gradient (zero hard edges on left/right)
+        const crossGrad = ctx.createLinearGradient(-botHalf, 0, botHalf, 0);
+        crossGrad.addColorStop(0, `rgba(${rgb}, 0)`);
+        crossGrad.addColorStop(0.22, `rgba(${rgb}, ${(peak * 0.35).toFixed(4)})`);
+        crossGrad.addColorStop(0.5, `rgba(${rgb}, ${peak.toFixed(4)})`);
+        crossGrad.addColorStop(0.78, `rgba(${rgb}, ${(peak * 0.35).toFixed(4)})`);
+        crossGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+
+        ctx.fillStyle = crossGrad;
+        ctx.beginPath();
+        ctx.moveTo(-topHalf, 0);
+        ctx.lineTo(topHalf, 0);
+        ctx.lineTo(botHalf, beamLength);
+        ctx.lineTo(-botHalf, beamLength);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      // Soft bottom vignette fade so beams dissolve naturally into deeper sections
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      const fadeGrad = ctx.createLinearGradient(0, height * 0.58, 0, height);
+      fadeGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
+      fadeGrad.addColorStop(1, "rgba(0, 0, 0, 0.52)");
+      ctx.fillStyle = fadeGrad;
+      ctx.fillRect(0, height * 0.58, width, height * 0.42);
+      ctx.restore();
+
+      // Floating Luminous Atmospheric Micro-Dust Motes
+      ctx.save();
+      ctx.globalCompositeOperation = isDark ? "lighter" : "source-over";
+
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        if (dt > 0) {
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          if (m.y < -0.04) {
+            m.y = 1.04;
+            m.x = Math.random();
+          }
+          if (m.x < -0.04) m.x = 1.04;
+          if (m.x > 1.04) m.x = -0.04;
         }
+
+        const px = m.x * width + Math.sin(timeSec * 0.7 + m.phase) * 14;
+        const py = m.y * height;
+
+        // Brighten motes optically when passing near a light shaft or pointer
+        let catchlight = 0;
+        for (let k = 0; k < beamCentersX.length; k++) {
+          const distBeam = Math.abs(px - beamCentersX[k]);
+          if (distBeam < 140) {
+            catchlight = Math.max(catchlight, 1 - distBeam / 140);
+          }
+        }
+        const distPtr = Math.hypot(px - ptr.x, py - ptr.y);
+        if (distPtr < 180) {
+          catchlight = Math.max(catchlight, (1 - distPtr / 180) * 0.9);
+        }
+
+        const twinkle =
+          0.18 +
+          0.26 * (0.5 + 0.5 * Math.sin(timeSec * m.twinkleSpeed + m.phase)) +
+          catchlight * 0.34;
+        const verticalFade = 1 - Math.max(0, (m.y - 0.75) / 0.25) * 0.65;
+        const alpha = Math.min(0.75, twinkle * verticalFade);
+
+        ctx.fillStyle = isDark
+          ? `rgba(216, 232, 255, ${alpha.toFixed(3)})`
+          : `rgba(58, 82, 196, ${(alpha * 0.58).toFixed(3)})`;
+
+        ctx.beginPath();
+        ctx.arc(px, py, m.radius + catchlight * 0.45, 0, Math.PI * 2);
+        ctx.fill();
       }
-      ctx.stroke();
+
+      ctx.restore();
     };
 
-    if (reducedMotion) {
-      drawStaticGrid();
+    if (prefersReducedMotion) {
+      drawScene(1.5, 0);
       const onResizeStatic = () => {
         syncCanvasSize();
-        drawStaticGrid();
+        drawScene(1.5, 0);
       };
       window.addEventListener("resize", onResizeStatic, { passive: true });
       return () => window.removeEventListener("resize", onResizeStatic);
     }
 
     const handlePointerMove = (e: PointerEvent) => {
-      pointer.tx = e.clientX;
-      pointer.ty = e.clientY;
-      if (!pointer.active) {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-        pointer.active = true;
-      }
-    };
-
-    const handlePointerLeave = () => {
-      pointer.active = false;
+      ptr.tx = e.clientX;
+      ptr.ty = e.clientY;
     };
 
     let rafId = 0;
     let lastTime = performance.now();
 
-    const extractTailPolyline = (p: GridPulse): Point2D[] => {
-      const pts: Point2D[] = [{ x: p.x, y: p.y }];
-      let rem = p.tailLen;
-      let curX = p.x;
-      let curY = p.y;
-
-      for (let i = p.corners.length - 1; i >= 0 && rem > 0; i--) {
-        const c = p.corners[i];
-        const dx = c.x - curX;
-        const dy = c.y - curY;
-        const segLen = Math.hypot(dx, dy);
-        if (segLen <= 0.001) continue;
-
-        if (segLen >= rem) {
-          const ratio = rem / segLen;
-          pts.push({
-            x: curX + dx * ratio,
-            y: curY + dy * ratio,
-          });
-          rem = 0;
-        } else {
-          pts.push({ x: c.x, y: c.y });
-          rem -= segLen;
-          curX = c.x;
-          curY = c.y;
-        }
-      }
-
-      // Trim excess old corners to keep array tiny
-      if (p.corners.length > 6) {
-        p.corners.splice(0, p.corners.length - 6);
-      }
-
-      return pts;
-    };
-
-    const renderFrame = (now: number) => {
+    const loop = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
-
-      drawStaticGrid();
-
-      const isDark = theme === "dark";
-
-      // 1. Interactive Cursor Blueprint Spotlight
-      if (pointer.active) {
-        pointer.x += (pointer.tx - pointer.x) * 0.14;
-        pointer.y += (pointer.ty - pointer.y) * 0.14;
-
-        const spotR = 240;
-        const minCol = Math.max(0, Math.floor((pointer.x - spotR) / gridSize));
-        const maxCol = Math.ceil((pointer.x + spotR) / gridSize);
-        const minRow = Math.max(0, Math.floor((pointer.y - spotR) / gridSize));
-        const maxRow = Math.ceil((pointer.y + spotR) / gridSize);
-
-        for (let col = minCol; col <= maxCol; col++) {
-          for (let row = minRow; row <= maxRow; row++) {
-            const gx = col * gridSize;
-            const gy = row * gridSize;
-            const dist = Math.hypot(gx - pointer.x, gy - pointer.y);
-            if (dist >= spotR) continue;
-
-            const falloff = Math.pow(1 - dist / spotR, 2);
-            const alpha = falloff * (isDark ? 0.42 : 0.34);
-            ctx.strokeStyle = isDark
-              ? `rgba(147, 176, 255, ${alpha.toFixed(3)})`
-              : `rgba(58, 74, 184, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(gx - 4.5, gy + 0.5);
-            ctx.lineTo(gx + 5.5, gy + 0.5);
-            ctx.moveTo(gx + 0.5, gy - 4.5);
-            ctx.lineTo(gx + 0.5, gy + 5.5);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // 2. Autonomous Orthogonal Signal Pulses
-      for (let i = 0; i < pulses.length; i++) {
-        const p = pulses[i];
-        let step = p.speed * dt;
-
-        while (step > 0) {
-          if (step >= p.nextNodeDist) {
-            p.x += p.vx * p.nextNodeDist;
-            p.y += p.vy * p.nextNodeDist;
-            p.x = Math.round(p.x / gridSize) * gridSize;
-            p.y = Math.round(p.y / gridSize) * gridSize;
-            step -= p.nextNodeDist;
-
-            // 32% chance to make a crisp 90-degree orthogonal turn at intersection
-            if (Math.random() < 0.32) {
-              const turnSign = Math.random() < 0.5 ? 1 : -1;
-              const nextVx = -p.vy * turnSign;
-              const nextVy = p.vx * turnSign;
-              p.vx = nextVx;
-              p.vy = nextVy;
-              p.corners.push({ x: p.x, y: p.y });
-            }
-            p.nextNodeDist = gridSize;
-          } else {
-            p.x += p.vx * step;
-            p.y += p.vy * step;
-            p.nextNodeDist -= step;
-            step = 0;
-          }
-        }
-
-        // Respawn if well outside viewport bounds
-        const margin = p.tailLen + 60;
-        if (
-          p.x < -margin ||
-          p.x > width + margin ||
-          p.y < -margin ||
-          p.y > height + margin
-        ) {
-          pulses[i] = spawnPulse(false);
-          continue;
-        }
-
-        const poly = extractTailPolyline(p);
-        if (poly.length >= 2) {
-          const rgb = isDark
-            ? p.accentIdx === 0
-              ? "162, 180, 255"
-              : "56, 189, 248"
-            : p.accentIdx === 0
-              ? "67, 83, 204"
-              : "2, 132, 199";
-
-          const tailPt = poly[poly.length - 1];
-          const grad = ctx.createLinearGradient(tailPt.x, tailPt.y, p.x, p.y);
-          grad.addColorStop(0, `rgba(${rgb}, 0)`);
-          grad.addColorStop(0.55, `rgba(${rgb}, ${isDark ? "0.22" : "0.18"})`);
-          grad.addColorStop(1, `rgba(${rgb}, ${isDark ? "0.72" : "0.58"})`);
-
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.6;
-          ctx.lineCap = "round";
-          ctx.lineJoin = "round";
-          ctx.beginPath();
-          ctx.moveTo(poly[0].x + 0.5, poly[0].y + 0.5);
-          for (let k = 1; k < poly.length; k++) {
-            ctx.lineTo(poly[k].x + 0.5, poly[k].y + 0.5);
-          }
-          ctx.stroke();
-
-          // Leading signal spark dot
-          ctx.fillStyle = `rgba(${rgb}, ${isDark ? "0.9" : "0.75"})`;
-          ctx.beginPath();
-          ctx.arc(p.x + 0.5, p.y + 0.5, 2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      rafId = window.requestAnimationFrame(renderFrame);
+      drawScene(now * 0.001, dt);
+      rafId = window.requestAnimationFrame(loop);
     };
 
     const handleVisibility = () => {
@@ -456,7 +316,7 @@ function BlueprintSignalCanvas({
         window.cancelAnimationFrame(rafId);
       } else {
         lastTime = performance.now();
-        rafId = window.requestAnimationFrame(renderFrame);
+        rafId = window.requestAnimationFrame(loop);
       }
     };
 
@@ -464,39 +324,17 @@ function BlueprintSignalCanvas({
     window.addEventListener("pointermove", handlePointerMove, {
       passive: true,
     });
-    document.addEventListener("mouseleave", handlePointerLeave);
     document.addEventListener("visibilitychange", handleVisibility);
 
-    rafId = window.requestAnimationFrame(renderFrame);
+    rafId = window.requestAnimationFrame(loop);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", syncCanvasSize);
       window.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("mouseleave", handlePointerLeave);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [theme, reducedMotion]);
-
-  return <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />;
-}
-
-export function ParallaxFrames() {
-  const { theme } = usePortfolioShell();
-  const prefersReducedMotion = useReducedMotion() ?? false;
-  const [viewport, setViewport] = useState<ViewportMetrics | null>(null);
-
-  useEffect(() => {
-    const updateSize = () => {
-      setViewport({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-    };
-    updateSize();
-    window.addEventListener("resize", updateSize, { passive: true });
-    return () => window.removeEventListener("resize", updateSize);
-  }, []);
+  }, [theme, prefersReducedMotion]);
 
   const isLight = theme === "light";
 
@@ -505,41 +343,28 @@ export function ParallaxFrames() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Layer 1: Breathing Ambient Atmospheric Radial Glows */}
+      {/* Upper Sky Horizon Source Glow */}
       <div
-        className="ambient-drift-a absolute -left-[12%] -top-[14%] h-[58vw] max-h-[680px] min-h-[320px] w-[58vw] max-w-[680px] min-w-[320px] rounded-full blur-[110px]"
+        className="ambient-drift-a absolute -top-[22%] left-[8%] h-[54vh] w-[78vw] rounded-full blur-[120px]"
         style={{
           background: isLight
-            ? "radial-gradient(circle, rgba(125, 146, 244, 0.26) 0%, transparent 70%)"
-            : "radial-gradient(circle, rgba(64, 88, 214, 0.22) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        className="ambient-drift-b absolute -bottom-[16%] -right-[10%] h-[54vw] max-h-[640px] min-h-[300px] w-[54vw] max-w-[640px] min-w-[300px] rounded-full blur-[115px]"
-        style={{
-          background: isLight
-            ? "radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, transparent 70%)"
-            : "radial-gradient(circle, rgba(14, 116, 190, 0.18) 0%, transparent 70%)",
+            ? "radial-gradient(ellipse, rgba(112, 138, 248, 0.24) 0%, rgba(56, 189, 248, 0.12) 48%, transparent 75%)"
+            : "radial-gradient(ellipse, rgba(68, 104, 235, 0.24) 0%, rgba(14, 165, 233, 0.12) 48%, transparent 75%)",
         }}
       />
 
-      {/* Layer 2: Interactive Blueprint Grid + Live Orthogonal Signal Pulses */}
-      <BlueprintSignalCanvas
-        theme={theme}
-        reducedMotion={prefersReducedMotion}
+      {/* Subtle Counter-Balance Deep Ambient Glow */}
+      <div
+        className="ambient-drift-b absolute -bottom-[20%] -right-[8%] h-[46vh] w-[52vw] rounded-full blur-[130px]"
+        style={{
+          background: isLight
+            ? "radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 72%)"
+            : "radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, transparent 72%)",
+        }}
       />
 
-      {/* Layer 3: Floating + Scroll-Parallax Wireframe Silhouettes */}
-      {viewport &&
-        parallaxWireframeSpecs.map((spec, idx) => (
-          <WireframeSilhouette
-            key={idx}
-            index={idx}
-            spec={spec}
-            viewport={viewport}
-            reducedMotion={prefersReducedMotion}
-          />
-        ))}
+      {/* Volumetric Diagonal Aurora Light Shafts & Dust Motes */}
+      <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
     </div>
   );
 }
