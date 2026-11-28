@@ -912,95 +912,71 @@ export function ProjectsSection() {
         })}
       </div>
 
-      {/* Main Master–Detail Showcase Split: Editorial Brief (Left) | Grounded Hardware Stage (Right) */}
+      {/* Main Master–Detail Showcase Split: Editorial Brief (Left) | Floating Hardware Preview (Right) */}
       <div className="mt-8 grid grid-cols-1 items-center gap-10 sm:mt-11 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14">
-        {/* Hardware Stage — First on Mobile for immediate visual feedback, Right on Desktop */}
+        {/* Hardware Preview — Floats directly on website background (First on Mobile, Right on Desktop) */}
         <div
           data-bounds
-          className="order-1 relative flex min-h-[340px] w-full flex-col items-center justify-center rounded-[20px] px-4 py-7 sm:min-h-[470px] sm:px-6 sm:py-9 lg:order-2"
-          style={{
-            backgroundColor: "var(--glass)",
-            boxShadow: "inset 0 0 0 1px var(--glass-border)",
-          }}
+          className="order-1 relative flex min-h-[340px] w-full items-center justify-center py-2 sm:min-h-[460px] lg:order-2"
         >
-          {/* Subtle Architectural Corner Registration Ticks (Zero Slop) */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-4 h-3 w-3 border-l border-t border-[var(--mut)]/40"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute right-4 top-4 h-3 w-3 border-r border-t border-[var(--mut)]/40"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-[var(--mut)]/40"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-[var(--mut)]/40"
-          />
-
-          <div className="flex flex-1 items-center justify-center">
-            <AnimatePresence mode="wait" initial={false}>
-              {isLaptopActive ? (
-                <motion.div
-                  key="device-laptop"
-                  initial={
-                    prefersReducedMotion
-                      ? false
-                      : { opacity: 0, scale: 0.95, y: 10 }
-                  }
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, scale: 0.96, y: -8 }
-                  }
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <LaptopFrame windowUrl={activeLaptopUrl}>
-                    {laptopProjects.map((project) => (
-                      <LaptopProjectScreen
-                        key={project.id}
-                        spec={project.screen}
-                        active={project.id === activeProject.id}
-                        locale={locale}
-                      />
-                    ))}
-                  </LaptopFrame>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="device-phone"
-                  initial={
-                    prefersReducedMotion
-                      ? false
-                      : { opacity: 0, scale: 0.95, y: 10 }
-                  }
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, scale: 0.96, y: -8 }
-                  }
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <PhoneFrame size="project">
-                    {phoneProjects.map((project) => (
-                      <PhoneProjectScreen
-                        key={project.id}
-                        projectId={project.id}
-                        spec={project.screen}
-                        active={project.id === activeProject.id}
-                        locale={locale}
-                      />
-                    ))}
-                  </PhoneFrame>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            {isLaptopActive ? (
+              <motion.div
+                key="device-laptop"
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, scale: 0.95, y: 10 }
+                }
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.96, y: -8 }
+                }
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <LaptopFrame windowUrl={activeLaptopUrl}>
+                  {laptopProjects.map((project) => (
+                    <LaptopProjectScreen
+                      key={project.id}
+                      spec={project.screen}
+                      active={project.id === activeProject.id}
+                      locale={locale}
+                    />
+                  ))}
+                </LaptopFrame>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="device-phone"
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, scale: 0.95, y: 10 }
+                }
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.96, y: -8 }
+                }
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <PhoneFrame size="project">
+                  {phoneProjects.map((project) => (
+                    <PhoneProjectScreen
+                      key={project.id}
+                      projectId={project.id}
+                      spec={project.screen}
+                      active={project.id === activeProject.id}
+                      locale={locale}
+                    />
+                  ))}
+                </PhoneFrame>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Focused Editorial Project Brief — Second on Mobile, Left on Desktop */}

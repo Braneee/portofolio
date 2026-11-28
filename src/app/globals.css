@@ -341,6 +341,41 @@ a:focus-visible {
     inset 0 0 0 1px var(--glass-border);
 }
 
+/* Living Ambient Atmospheric Light Drift (GPU Transform Only) */
+.ambient-drift-a {
+  animation: ambientDriftA 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-drift-b {
+  animation: ambientDriftB 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes ambientDriftA {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-2%, 8%, 0) scale(0.96);
+  }
+}
+
+@keyframes ambientDriftB {
+  0% {
+    transform: translate3d(4%, 4%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-7%, -4%, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(3%, -7%, 0) scale(1.1);
+  }
+}
+
 /* Android Developer Options: Show Layout Bounds */
 html[data-layout-bounds="true"] [data-bounds] {
   outline: 1px dashed rgba(236, 72, 153, 0.65);
