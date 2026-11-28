@@ -59,6 +59,10 @@ export const uiStrings: Record<
     filterAi: string;
     openCaseStudy: string;
     viewGithub: string;
+    prevProjectAria: string;
+    nextProjectAria: string;
+    deviceCaptionPhone: string;
+    deviceCaptionLaptop: string;
     caseStudyProblem: string;
     caseStudyArchitecture: string;
     caseStudyHighlights: string;
@@ -130,8 +134,12 @@ export const uiStrings: Record<
     filterMobile: "Mobile (Flutter)",
     filterBackend: "Backend & Web",
     filterAi: "AI & Microservices",
-    openCaseStudy: "Studi kasus",
-    viewGithub: "GitHub",
+    openCaseStudy: "Konteks & Studi Kasus",
+    viewGithub: "Kode Sumber GitHub",
+    prevProjectAria: "Proyek sebelumnya",
+    nextProjectAria: "Proyek berikutnya",
+    deviceCaptionPhone: "Samsung Galaxy A73 5G · Pratinjau Aplikasi Mobile",
+    deviceCaptionLaptop: "Lenovo LOQ 15 · Klik tombol power untuk mode Fn+Q",
     caseStudyProblem: "Tantangan & Konteks",
     caseStudyArchitecture: "Arsitektur Sistem",
     caseStudyHighlights: "Kontribusi Teknis Utama",
@@ -211,8 +219,12 @@ export const uiStrings: Record<
     filterMobile: "Mobile (Flutter)",
     filterBackend: "Backend & Web",
     filterAi: "AI & Microservices",
-    openCaseStudy: "Case study",
-    viewGithub: "GitHub",
+    openCaseStudy: "Context & Case Study",
+    viewGithub: "Source on GitHub",
+    prevProjectAria: "Previous project",
+    nextProjectAria: "Next project",
+    deviceCaptionPhone: "Samsung Galaxy A73 5G · Mobile App Preview",
+    deviceCaptionLaptop: "Lenovo LOQ 15 · Click power button for Fn+Q mode",
     caseStudyProblem: "Problem & Context",
     caseStudyArchitecture: "System Architecture",
     caseStudyHighlights: "Key Engineering Contributions",
