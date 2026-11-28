@@ -218,31 +218,40 @@ export interface ExperienceItem {
   period: LocalizedText;
   badge: LocalizedText;
   bullets: Record<Locale, string[]>;
+  tags: string[];
+  impactNote: LocalizedText;
 }
 
 export interface EducationItem {
+  id: string;
   degree: LocalizedText;
   institution: string;
   location: string;
   period: LocalizedText;
-  gpaBadge: LocalizedText;
+  gpaBadge?: LocalizedText;
   focus: LocalizedText;
+  tags?: string[];
+  activities?: {
+    title: string;
+    organizer: string;
+    year: string;
+  }[];
 }
+
+export type CertFilterTrack = "featured" | "ai-llm" | "ml-data" | "all";
 
 export interface CertificationItem {
   id: string;
   title: string;
   issuer: string;
-  year: string;
-  kind: "certification" | "seminar";
-  highlights?: Record<Locale, string[]>;
-}
-
-export interface ImpactHighlightItem {
-  id: string;
-  source: string;
-  badge: LocalizedText;
-  summary: LocalizedText;
+  issuedDate: string;
+  track: "ai-llm" | "ml-data";
+  isFeatured?: boolean;
+  credentialType: LocalizedText;
+  previewWebp: string;
+  pdfUrl: string;
+  verifyUrl: string;
+  skillsCovered: string[];
 }
 
 export interface DeviceInfoRow {

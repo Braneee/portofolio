@@ -75,10 +75,21 @@ export const uiStrings: Record<
     connectedStackLabel: string;
     usedInLabel: string;
     careerHeading: string;
+    careerSub: string;
     experienceSubheading: string;
     educationSubheading: string;
+    seminarsLabel: string;
     certificationsSubheading: string;
-    impactSubheading: string;
+    certVaultSub: string;
+    certFilterFeatured: string;
+    certFilterAi: string;
+    certFilterMl: string;
+    certFilterAll: (count: number) => string;
+    zoomCertificate: string;
+    openOriginalPdf: string;
+    verifyCoursera: string;
+    prevCertAria: string;
+    nextCertAria: string;
     aboutHeading: string;
     cvContactNote: string;
     chatWhatsapp: string;
@@ -138,10 +149,23 @@ export const uiStrings: Record<
     connectedStackLabel: "Terhubung langsung dengan",
     usedInLabel: "Diterapkan pada",
     careerHeading: "Karier, Pendidikan & Sertifikasi",
+    careerSub:
+      "Jejak magang industri, rekam akademik, serta arsip sertifikat resmi IBM & Coursera yang dapat diperiksa langsung.",
     experienceSubheading: "Pengalaman Industri",
-    educationSubheading: "Pendidikan Akademik",
-    certificationsSubheading: "Sertifikasi & Seminar Nasional",
-    impactSubheading: "Sorotan Dampak Rekayasa",
+    educationSubheading: "Pendidikan Formal",
+    seminarsLabel: "Seminar Nasional & Organisasi",
+    certificationsSubheading: "Arsip Sertifikat & Kredensial Resmi",
+    certVaultSub:
+      "Pilih sertifikat di daftar kiri untuk melihat pratinjau dokumen aslinya atau klik gambar untuk memperbesar.",
+    certFilterFeatured: "Utama (4)",
+    certFilterAi: "AI & Deep Learning",
+    certFilterMl: "Machine Learning",
+    certFilterAll: (count) => `Semua (${count})`,
+    zoomCertificate: "Perbesar sertifikat",
+    openOriginalPdf: "PDF Asli",
+    verifyCoursera: "Verifikasi Coursera",
+    prevCertAria: "Sertifikat sebelumnya",
+    nextCertAria: "Sertifikat berikutnya",
     aboutHeading: "Tentang & Kontak",
     cvContactNote: "Kontak email resmi tercantum di dalam berkas CV (PDF).",
     chatWhatsapp: "WhatsApp langsung",
@@ -206,10 +230,23 @@ export const uiStrings: Record<
     connectedStackLabel: "Directly wired with",
     usedInLabel: "Deployed in",
     careerHeading: "Career, Education & Certifications",
+    careerSub:
+      "Industry internship milestones, academic honors, and verifiable IBM & Coursera credentials with live document previews.",
     experienceSubheading: "Industry Experience",
-    educationSubheading: "Academic Education",
-    certificationsSubheading: "Certifications & National Seminars",
-    impactSubheading: "Engineering Impact Highlights",
+    educationSubheading: "Formal Education",
+    seminarsLabel: "National Seminars & Activities",
+    certificationsSubheading: "Official Certificate Vault",
+    certVaultSub:
+      "Select any credential on the left to inspect its live certificate preview, or click the document to zoom.",
+    certFilterFeatured: "Featured (4)",
+    certFilterAi: "AI & Deep Learning",
+    certFilterMl: "Machine Learning",
+    certFilterAll: (count) => `All (${count})`,
+    zoomCertificate: "Zoom certificate",
+    openOriginalPdf: "Original PDF",
+    verifyCoursera: "Verify on Coursera",
+    prevCertAria: "Previous certificate",
+    nextCertAria: "Next certificate",
     aboutHeading: "About & Contact",
     cvContactNote: "Official email contact is provided inside the CV (PDF).",
     chatWhatsapp: "Chat on WhatsApp",

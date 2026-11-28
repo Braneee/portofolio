@@ -2,7 +2,6 @@ import type {
   CertificationItem,
   EducationItem,
   ExperienceItem,
-  ImpactHighlightItem,
 } from "@/types/portfolio";
 
 export const careerExperiences: ExperienceItem[] = [
@@ -25,125 +24,401 @@ export const careerExperiences: ExperienceItem[] = [
     bullets: {
       id: [
         "Mengembangkan STPI Mobile, aplikasi lintas platform berbasis Flutter untuk skrining aktif tuberkulosis dan pelacakan pasien di lapangan.",
-        "Menerapkan Clean Architecture dan pola MVVM dengan state management Riverpod sehingga kode sangat modular dan mudah dipelihara.",
+        "Menerapkan Clean Architecture dan pola MVVM dengan state management Riverpod sehingga kode modular, bersih, dan mudah dipelihara.",
         "Membangun pipeline sinkronisasi offline-first memakai Hive DB dan Supabase agar input data di daerah terpencil minim sinyal berjalan tanpa hambatan.",
       ],
       en: [
         "Developed STPI Mobile, a cross-platform Flutter application for active tuberculosis screening and field patient tracking.",
-        "Implemented Clean Architecture and MVVM patterns with Riverpod state management for a highly modular, maintainable codebase.",
+        "Implemented Clean Architecture and MVVM patterns with Riverpod state management for a modular, maintainable codebase.",
         "Built an offline-first synchronization pipeline using Hive DB and Supabase, enabling seamless data entry in remote low-connectivity areas.",
       ],
     },
+    tags: ["Flutter", "Dart", "Clean MVVM", "Riverpod", "Hive DB", "Supabase"],
+    impactNote: {
+      id: "Dampak Lapangan: Petugas kesehatan dapat mencatat rekaman skrining pasien secara luring penuh tanpa risiko kehilangan data saat sinyal terputus.",
+      en: "Field Impact: Enabled healthcare workers to capture TB screening records completely offline with zero data loss upon reconnection.",
+    },
   },
 ];
 
-export const academicEducation: EducationItem = {
-  degree: {
-    id: "Sarjana Komputer — S1 Teknik Informatika",
-    en: "Bachelor of Computer Science (Technical Informatics)",
+export const educationHistory: EducationItem[] = [
+  {
+    id: "udinus",
+    degree: {
+      id: "S1 Teknik Informatika (Sarjana Komputer)",
+      en: "B.Sc. in Informatics Engineering (Computer Science)",
+    },
+    institution: "Universitas Dian Nuswantoro (UDINUS)",
+    location: "Semarang, Indonesia",
+    period: {
+      id: "2023 – Sekarang · Semester 6",
+      en: "2023 – Present · 6th Semester",
+    },
+    gpaBadge: {
+      id: "IPK 3,68 / 4,00 · Dean's List",
+      en: "GPA 3.68 / 4.00 · Dean's List",
+    },
+    focus: {
+      id: "Fokus pada Rekayasa Perangkat Lunak, Pemrograman Berorientasi Objek (OOP), Struktur Data & Algoritma, Basis Data Relasional, serta Pengembangan Aplikasi Mobile & Web.",
+      en: "Focused on Software Engineering, Object-Oriented Programming (OOP), Data Structures & Algorithms, Relational Databases, and Mobile & Web Development.",
+    },
+    tags: ["OOP", "Data Structures", "Software Eng.", "SQL", "Mobile & Web"],
+    activities: [
+      {
+        title: "National Seminar: Web Security & Cloud",
+        organizer: "DOSCOM Udinus",
+        year: "2025",
+      },
+      {
+        title: "National Seminar: Leveraging Cloud & Linux",
+        organizer: "DOSCOM Udinus",
+        year: "2024",
+      },
+    ],
   },
-  institution: "Universitas Dian Nuswantoro (UDINUS)",
-  location: "Semarang, Indonesia",
-  period: {
-    id: "2023 – Sekarang (Semester 6)",
-    en: "2023 – Present (6th Semester)",
+  {
+    id: "sman2-brebes",
+    degree: {
+      id: "Matematika dan Ilmu Pengetahuan Alam (MIPA)",
+      en: "Mathematics and Natural Sciences (MIPA)",
+    },
+    institution: "SMAN 02 Brebes",
+    location: "Brebes, Indonesia",
+    period: {
+      id: "2020 – 2023",
+      en: "2020 – 2023",
+    },
+    focus: {
+      id: "Pendidikan menengah atas peminatan Matematika dan Ilmu Pengetahuan Alam di Kabupaten Brebes.",
+      en: "Senior high school concentration in Mathematics and Natural Sciences in Brebes.",
+    },
   },
-  gpaBadge: {
-    id: "IPK 3,68 / 4,00 · Dean's List",
-    en: "GPA 3.68 / 4.00 · Dean's List",
-  },
-  focus: {
-    id: "Fokus Akademik: Pemrograman Berorientasi Objek (OOP), Struktur Data & Algoritma, Rekayasa Perangkat Lunak, Sistem Basis Data Relasional, serta Pengembangan Web & Mobile.",
-    en: "Academic Focus: Object-Oriented Programming (OOP), Data Structures & Algorithms, Software Engineering, Relational Database Systems, and Web & Mobile Development.",
-  },
-};
+];
 
 export const certificationsList: CertificationItem[] = [
   {
-    id: "ibm-ai-eng",
+    id: "ibm-ai-eng-pro",
     title: "IBM AI Engineering Professional Certificate",
     issuer: "IBM · Coursera",
-    year: "2026",
-    kind: "certification",
-    highlights: {
-      id: [
-        "Generative AI & LLMs: Pemodelan bahasa, arsitektur Transformer, dan Fine-Tuning LLM tingkat lanjut.",
-        "AI Agents & Applications: Membangun agen otomatis dengan arsitektur RAG dan LangChain.",
-        "Deep Learning & Neural Networks: Membangun jaringan saraf dalam memakai PyTorch, Keras, dan TensorFlow.",
-      ],
-      en: [
-        "Generative AI & LLMs: Language modeling, Transformers, and advanced LLM fine-tuning.",
-        "AI Agents & Applications: Building automated agents using RAG architecture and LangChain.",
-        "Deep Learning & Neural Networks: Building deep networks using PyTorch, Keras, and TensorFlow.",
-      ],
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    isFeatured: true,
+    credentialType: {
+      id: "Sertifikat Profesional · 13 Kursus",
+      en: "Professional Certificate · 13 Courses",
     },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-professional-ibm-ai-engineering.webp",
+    pdfUrl: "/sertifikat/coursera-sertif-professional-ibm-ai-engineering.pdf",
+    verifyUrl: "https://coursera.org/verify/professional-cert/P7ERT5XP0XA8",
+    skillsCovered: [
+      "Generative AI",
+      "LLMs & Transformers",
+      "RAG & LangChain",
+      "PyTorch",
+      "TensorFlow",
+    ],
   },
   {
-    id: "ibm-ml-spec",
+    id: "ibm-ml-pro",
     title: "IBM Machine Learning Specialization",
     issuer: "IBM · Coursera",
-    year: "2025",
-    kind: "certification",
-    highlights: {
-      id: [
-        "Supervised & Unsupervised Learning: Regresi, klasifikasi, klasterisasi, dan reduksi dimensi.",
-        "Deep Learning & Reinforcement Learning: Fondasi jaringan dalam dan paradigma penguatan.",
-      ],
-      en: [
-        "Supervised & Unsupervised Learning: Regression, classification, clustering, and dimensionality reduction.",
-        "Deep Learning & Reinforcement Learning: Foundations of deep networks and reinforcement paradigms.",
-      ],
+    issuedDate: "Nov 2025",
+    track: "ml-data",
+    isFeatured: true,
+    credentialType: {
+      id: "Spesialisasi Profesional · 6 Kursus",
+      en: "Professional Specialization · 6 Courses",
     },
+    previewWebp: "/sertifikat/previews/sertifikat-ibm-machine-learning.webp",
+    pdfUrl: "/sertifikat/sertifikat-ibm-machine-learning.pdf",
+    verifyUrl: "https://coursera.org/verify/professional-cert/9YYGQL2BRS23",
+    skillsCovered: [
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Reinforcement Learning",
+      "Feature Engineering",
+    ],
   },
   {
-    id: "ibm-intro-ai",
+    id: "rag-langchain-project",
+    title: "Project: Generative AI Applications with RAG and LangChain",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    isFeatured: true,
+    credentialType: {
+      id: "Proyek Terapan AI",
+      en: "Applied AI Project Certificate",
+    },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-project-generative-ai-applications-with-rag-and-langchain.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-project-generative-ai-applications-with-rag-and-langchain.pdf",
+    verifyUrl: "https://coursera.org/verify/M88LA4DV2PJK",
+    skillsCovered: ["RAG", "LangChain", "Vector Databases", "Document QA"],
+  },
+  {
+    id: "ml-capstone",
+    title: "Machine Learning Capstone",
+    issuer: "IBM · Coursera",
+    issuedDate: "Nov 2025",
+    track: "ml-data",
+    isFeatured: true,
+    credentialType: {
+      id: "Proyek Capstone ML",
+      en: "ML Capstone Certificate",
+    },
+    previewWebp: "/sertifikat/previews/coursera-materi-terakhir.webp",
+    pdfUrl: "/sertifikat/coursera-materi-terakhir.pdf",
+    verifyUrl: "https://coursera.org/verify/C6OMCM7NEZNT",
+    skillsCovered: ["Recommender Systems", "Model Evaluation", "End-to-End ML"],
+  },
+  {
+    id: "ai-agents-rag",
+    title: "Fundamentals of AI Agents Using RAG and LangChain",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-fundamentals-of-ai-agents-using-rag-and-langchain.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-fundamentals-of-ai-agents-using-rag-and-langchain.pdf",
+    verifyUrl: "https://coursera.org/verify/43UWVU5DZ44S",
+    skillsCovered: ["AI Agents", "LangChain", "Prompt Chaining", "RAG"],
+  },
+  {
+    id: "genai-adv-finetuning",
+    title: "Generative AI Advance Fine-Tuning for LLMs",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-generative-ai-advance-fine-tuning-for-llms.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-generative-ai-advance-fine-tuning-for-llms.pdf",
+    verifyUrl: "https://coursera.org/verify/P54CILPUU28H",
+    skillsCovered: ["LoRA / QLoRA", "RLHF", "PEFT", "LLM Alignment"],
+  },
+  {
+    id: "genai-finetuning-transformers",
+    title: "Generative AI Engineering and Fine-Tuning Transformers",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-ai-engineering-and-fine-tuning-transformers.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-ai-engineering-and-fine-tuning-transformers.pdf",
+    verifyUrl: "https://coursera.org/verify/J1ZCPXD568ZI",
+    skillsCovered: ["Hugging Face", "Transformers", "PyTorch Fine-Tuning"],
+  },
+  {
+    id: "genai-transformers-lm",
+    title: "Generative AI Language Modeling with Transformers",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-generative-ai-language-modeling-with-transformers.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-generative-ai-language-modeling-with-transformers.pdf",
+    verifyUrl: "https://coursera.org/verify/K070JIMWOCNP",
+    skillsCovered: ["Self-Attention", "GPT / BERT", "Tokenization"],
+  },
+  {
+    id: "genai-nlp-foundations",
+    title: "Gen AI Foundational Models for NLP & Language Understanding",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-gen-ai-foundational-models-for-nlp-language-understanding.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-gen-ai-foundational-models-for-nlp-language-understanding.pdf",
+    verifyUrl: "https://coursera.org/verify/1XZTZH6C81TM",
+    skillsCovered: ["NLP", "Word Embeddings", "Neural Language Models"],
+  },
+  {
+    id: "genai-arch-dataprep",
+    title: "Generative AI and LLMs: Architecture and Data Preparation",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-generative-ai-and-llms-arhitecture-and-data-preparation.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-generative-ai-and-llms-arhitecture-and-data-preparation.pdf",
+    verifyUrl: "https://coursera.org/verify/ZGN7M4HJEIRE",
+    skillsCovered: ["Data Curation", "Data Loaders", "LLM Architecture"],
+  },
+  {
+    id: "dl-pytorch",
+    title: "Deep Learning with PyTorch",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-deep-learning-with-pytorch.webp",
+    pdfUrl: "/sertifikat/coursera-sertif-deep-learning-with-pytorch.pdf",
+    verifyUrl: "https://coursera.org/verify/LCFTD98QXRHW",
+    skillsCovered: ["PyTorch", "CNNs", "Autograd", "Deep Neural Nets"],
+  },
+  {
+    id: "dl-keras-tf",
+    title: "Deep Learning with Keras and TensorFlow",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-deep-learning-with-keras-and-tensorflow.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-deep-learning-with-keras-and-tensorflow.pdf",
+    verifyUrl: "https://coursera.org/verify/6LDGR0K3TVA6",
+    skillsCovered: ["TensorFlow", "Keras", "Custom Layers", "Callbacks"],
+  },
+  {
+    id: "ai-capstone-dl",
+    title: "AI Capstone Project with Deep Learning",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Proyek", en: "Project Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-ai-capstone-project-with-deep-learning.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-ai-capstone-project-with-deep-learning.pdf",
+    verifyUrl: "https://coursera.org/verify/W32XKB27PEIE",
+    skillsCovered: ["Computer Vision", "Transfer Learning", "Model Deployment"],
+  },
+  {
+    id: "intro-nn-pytorch",
+    title: "Introduction to Neural Networks and PyTorch",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-introduction-to-neural-networks-and-pytorch.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-introduction-to-neural-networks-and-pytorch.pdf",
+    verifyUrl: "https://coursera.org/verify/9A45QOT2D7FN",
+    skillsCovered: ["Tensors", "Linear & Logistic Nets", "PyTorch"],
+  },
+  {
+    id: "intro-dl-keras",
+    title: "Introduction to Deep Learning & Neural Networks with Keras",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-introduction-to-deep-learning-neural-networks-with-keras.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertif-introduction-to-deep-learning-neural-networks-with-keras.pdf",
+    verifyUrl: "https://coursera.org/verify/PT10D4GGO6S7",
+    skillsCovered: ["Backpropagation", "Keras API", "Activation Functions"],
+  },
+  {
+    id: "intro-ai",
     title: "Introduction to Artificial Intelligence (AI)",
     issuer: "IBM · Coursera",
-    year: "2025",
-    kind: "certification",
+    issuedDate: "Oct 2025",
+    track: "ai-llm",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp: "/sertifikat/previews/coursera-c78jv5ox08iv.webp",
+    pdfUrl: "/sertifikat/coursera-c78jv5ox08iv.pdf",
+    verifyUrl: "https://coursera.org/verify/C78JV5OX08IV",
+    skillsCovered: ["AI Ethics", "Neural Networks", "AI Applications"],
   },
   {
-    id: "doscom-2025",
-    title: "National Seminar: Web Security & Cloud",
-    issuer: "DOSCOM Udinus",
-    year: "2025",
-    kind: "seminar",
+    id: "ml-with-python",
+    title: "Machine Learning with Python",
+    issuer: "IBM · Coursera",
+    issuedDate: "Apr 2026",
+    track: "ml-data",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertif-machine-learning-with-python.webp",
+    pdfUrl: "/sertifikat/coursera-sertif-machine-learning-with-python.pdf",
+    verifyUrl: "https://coursera.org/verify/ML8CTE19BZK4",
+    skillsCovered: ["Scikit-Learn", "Classification", "Clustering", "Python"],
   },
   {
-    id: "doscom-2024",
-    title: "National Seminar: Leveraging Cloud & Linux",
-    issuer: "DOSCOM Udinus",
-    year: "2024",
-    kind: "seminar",
-  },
-];
-
-export const engineeringImpactHighlights: ImpactHighlightItem[] = [
-  {
-    id: "impact-stpi",
-    source: "STPI Mobile · Decodes Media",
-    badge: { id: "Dampak Lapangan Kesehatan", en: "Healthcare Field Impact" },
-    summary: {
-      id: "Memastikan petugas lapangan tetap dapat mencatat skrining pasien TB secara luring penuh di wilayah susah sinyal tanpa risiko kehilangan rekaman medis.",
-      en: "Enabled field officers to record TB patient screenings completely offline in low-signal zones with zero data loss upon reconnection.",
-    },
+    id: "dl-reinforcement",
+    title: "Deep Learning and Reinforcement Learning",
+    issuer: "IBM · Coursera",
+    issuedDate: "Nov 2025",
+    track: "ml-data",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-materi-deep-learning-adn-reinforcement-learning.webp",
+    pdfUrl:
+      "/sertifikat/coursera-materi-deep-learning-adn-reinforcement-learning.pdf",
+    verifyUrl: "https://coursera.org/verify/DMK1ALDQ6T6Y",
+    skillsCovered: ["Q-Learning", "RNNs", "Policy Gradients"],
   },
   {
-    id: "impact-pos",
-    source: "WarungKu POS · UMKM Retail",
-    badge: { id: "Efisiensi Operasional Kasir", en: "Retail Checkout Speed" },
-    summary: {
-      id: "Menggantikan input kode barang manual menjadi pemindaian barcode kamera instan yang terhubung langsung ke cache SQLite lokal.",
-      en: "Replaced manual SKU lookup with instant phone-camera barcode scanning backed by zero-latency local SQLite caching.",
-    },
+    id: "unsupervised-ml",
+    title: "Unsupervised Machine Learning",
+    issuer: "IBM · Coursera",
+    issuedDate: "Nov 2025",
+    track: "ml-data",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-mater-unsupervised-machine-learning.webp",
+    pdfUrl: "/sertifikat/coursera-mater-unsupervised-machine-learning.pdf",
+    verifyUrl: "https://coursera.org/verify/3CUY3D2TJ9L6",
+    skillsCovered: ["K-Means", "PCA", "DBSCAN", "Dimensionality Reduction"],
   },
   {
-    id: "impact-async",
-    source: "LMS Backend & Presensi AI",
-    badge: { id: "Skalabilitas Sistem", en: "System Scalability" },
-    summary: {
-      id: "Memisahkan beban berat (inferensi wajah ArcFace & cetak ribuan sertifikat PDF) ke layanan terpisah sehingga portal utama tetap cepat.",
-      en: "Isolated heavy workloads (ArcFace inference & bulk PDF rendering) into dedicated services and message queues so user-facing portals stay fast.",
-    },
+    id: "supervised-classification",
+    title: "Supervised Machine Learning: Classification",
+    issuer: "IBM · Coursera",
+    issuedDate: "Nov 2025",
+    track: "ml-data",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertifikat-datamining-supervised-machine-learning-classification-gibran.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertifikat-datamining-supervised-machine-learning-classification-gibran.pdf",
+    verifyUrl: "https://coursera.org/verify/IQXXLCTI9TPO",
+    skillsCovered: ["Random Forest", "SVM", "KNN", "ROC-AUC"],
+  },
+  {
+    id: "supervised-regression",
+    title: "Supervised Machine Learning: Regression",
+    issuer: "IBM · Coursera",
+    issuedDate: "Oct 2025",
+    track: "ml-data",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertifikat-datamining-supervised-machine-learning-regression-gibran.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertifikat-datamining-supervised-machine-learning-regression-gibran.pdf",
+    verifyUrl: "https://coursera.org/verify/SJJI5RTLTXG4",
+    skillsCovered: ["Ridge / Lasso", "Cross-Validation", "Regularization"],
+  },
+  {
+    id: "eda-ml",
+    title: "Exploratory Data Analysis for Machine Learning",
+    issuer: "IBM · Coursera",
+    issuedDate: "Oct 2025",
+    track: "ml-data",
+    credentialType: { id: "Sertifikat Kursus", en: "Course Certificate" },
+    previewWebp:
+      "/sertifikat/previews/coursera-sertifikat-datamining-exploratory-data-analysis-for-machine-learning-gibran.webp",
+    pdfUrl:
+      "/sertifikat/coursera-sertifikat-datamining-exploratory-data-analysis-for-machine-learning-gibran.pdf",
+    verifyUrl: "https://coursera.org/verify/HV7QGT6TT3I2",
+    skillsCovered: ["Pandas", "Hypothesis Testing", "Data Cleaning"],
   },
 ];
