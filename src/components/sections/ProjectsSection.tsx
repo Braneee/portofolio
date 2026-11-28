@@ -966,18 +966,6 @@ export function ProjectsSection() {
               )}
             </AnimatePresence>
           </div>
-
-          {/* Hardware Spec Caption */}
-          <div className="mt-6 flex items-center gap-2 text-[12px] font-medium text-[var(--mut)]">
-            {isLaptopActive ? (
-              <Laptop size={14} weight="bold" aria-hidden="true" />
-            ) : (
-              <DeviceMobile size={14} weight="bold" aria-hidden="true" />
-            )}
-            <span>
-              {isLaptopActive ? t.deviceCaptionLaptop : t.deviceCaptionPhone}
-            </span>
-          </div>
         </div>
 
         {/* Focused Editorial Project Brief — Second on Mobile, Left on Desktop */}
