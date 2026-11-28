@@ -103,16 +103,16 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="s-home"
-      className="relative z-10 mx-auto grid min-h-[100dvh] max-w-[1200px] grid-cols-1 items-center gap-10 px-5 pb-20 pt-24 sm:gap-12 sm:px-8 lg:grid-cols-[1.14fr_0.86fr] lg:gap-[4vw] lg:px-[6vw] lg:pb-28 lg:pt-24"
+      className="relative z-10 mx-auto grid min-h-[100dvh] w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-5 pb-20 pt-24 sm:gap-12 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12 lg:px-14 lg:pb-28 lg:pt-24"
     >
-        <div data-bounds className="max-w-xl">
-          <h1 className="text-[clamp(34px,7.8vw,70px)] font-semibold leading-[1.03] tracking-[-0.04em] text-[var(--ink)]">
-            {developerProfile.heroHeadline[locale]}
-          </h1>
+      <div data-bounds className="max-w-[680px]">
+        <h1 className="text-[clamp(35px,4.8vw,68px)] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--ink)]">
+          {developerProfile.heroHeadline[locale]}
+        </h1>
 
-          <p className="mt-4 max-w-[46ch] text-[15.5px] leading-[1.58] text-[var(--mut)] sm:mt-5 sm:text-[17.5px]">
-            {developerProfile.heroDescription[locale]}
-          </p>
+        <p className="mt-4 max-w-[52ch] text-[15.5px] leading-[1.58] text-[var(--mut)] sm:mt-5 sm:text-[18px]">
+          {developerProfile.heroDescription[locale]}
+        </p>
 
           {/* Primary + Secondary CTAs */}
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -144,7 +144,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="grid place-items-center">
+        <div className="grid place-items-center lg:justify-self-end lg:pr-3">
           <PhoneFrame
             size="hero"
             widthDpLabel={developerProfile.phoneDimensions.widthDp}

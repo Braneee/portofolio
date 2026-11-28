@@ -115,7 +115,7 @@ export function PortfolioShellProvider({
       },
       {
         root: null,
-        rootMargin: "-40% 0px -48% 0px",
+        rootMargin: "-32% 0px -52% 0px",
         threshold: 0,
       }
     );
@@ -124,7 +124,17 @@ export function PortfolioShellProvider({
       observer.observe(section);
     }
 
-    return () => observer.disconnect();
+    const handleTopReset = () => {
+      if (window.scrollY < 140) {
+        setActiveSection("home");
+      }
+    };
+    window.addEventListener("scroll", handleTopReset, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleTopReset);
+    };
   }, []);
 
   const toggleTheme = useCallback(() => {

@@ -223,7 +223,7 @@ a:focus-visible {
 
 @keyframes routeDraw {
   from {
-    stroke-dashoffset: 420;
+    stroke-dashoffset: 310;
   }
   to {
     stroke-dashoffset: 0;

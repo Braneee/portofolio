@@ -24,7 +24,7 @@ export function CareerSection() {
   return (
     <section
       id="s-karier"
-      className="relative z-10 mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:px-[6vw] lg:py-[11vh]"
+      className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-14 lg:py-[11vh]"
     >
       <h2 className="mb-8 text-[clamp(30px,4.5vw,52px)] font-semibold leading-none tracking-[-0.035em] sm:mb-10">
         {t.careerHeading}

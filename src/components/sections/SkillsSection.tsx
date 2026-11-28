@@ -355,7 +355,7 @@ export function SkillsSection() {
   return (
     <section
       id="s-keahlian"
-      className="relative z-10 mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:px-[6vw] lg:py-[11vh]"
+      className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-14 lg:py-[11vh]"
     >
       <div className="mb-6 sm:mb-8">
         <h2 className="text-[clamp(30px,4.5vw,52px)] font-semibold leading-none tracking-[-0.035em]">

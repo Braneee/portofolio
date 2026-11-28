@@ -33,11 +33,12 @@ export function TopChrome() {
 
   return (
     <header
-      className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 px-3 sm:px-6"
+      className="pointer-events-none fixed inset-x-0 top-0 z-40"
       style={{
-        paddingTop: "calc(10px + env(safe-area-inset-top, 0px))",
+        paddingTop: "calc(12px + env(safe-area-inset-top, 0px))",
       }}
     >
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 px-3.5 sm:px-8 lg:px-14">
       {/* Top-Left: Brand Logo/Name + Domicile (Brebes, Indonesia) aligned side-by-side */}
       <div className="pointer-events-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
         <button
@@ -166,6 +167,7 @@ export function TopChrome() {
             <Sun size={19} weight="bold" aria-hidden="true" />
           )}
         </button>
+      </div>
       </div>
     </header>
   );

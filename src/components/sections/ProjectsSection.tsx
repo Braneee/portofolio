@@ -594,7 +594,7 @@ export function ProjectsSection() {
   return (
     <section
       id="s-proyek"
-      className="relative z-10 mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:px-[6vw] lg:py-[11vh]"
+      className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-14 lg:py-[11vh]"
     >
       <div className="mb-6 sm:mb-8">
         <h2 className="text-[clamp(30px,4.5vw,52px)] font-semibold leading-none tracking-[-0.035em]">
@@ -636,7 +636,7 @@ export function ProjectsSection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_460px] lg:gap-[4vw]">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_480px] lg:gap-14">
         {/* Adaptive Device Stage (Phone <-> Laptop) — sticky on desktop, placed first on mobile */}
         <div className="order-1 flex w-full items-center justify-center lg:sticky lg:top-28 lg:order-2 lg:min-h-[490px]">
           <AnimatePresence mode="wait" initial={false}>

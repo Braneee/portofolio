@@ -87,7 +87,7 @@ export function AboutSection() {
   return (
     <section
       id="s-tentang"
-      className="relative z-10 mx-auto max-w-[1200px] px-5 pt-16 sm:px-8 sm:pt-24 lg:px-[6vw] lg:pt-[11vh]"
+      className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pt-16 sm:px-8 sm:pt-24 lg:px-14 lg:pt-[11vh]"
       style={{
         paddingBottom: "calc(136px + env(safe-area-inset-bottom, 0px))",
       }}
