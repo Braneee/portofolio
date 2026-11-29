@@ -140,7 +140,7 @@ export const uiStrings: Record<
     closeModal: "Tutup detail proyek",
     skillsHeading: "Keahlian & Tech Stack",
     skillsSub:
-      "Klik teknologi mana pun untuk melihat karakteristik teknisnya, kapabilitas yang dikuasai, relasi ekosistem, serta contoh pola kodenya.",
+      "Berfokus pada pengembangan aplikasi mobile dan antarmuka web modern. Ketuk teknologi untuk melihat catatan implementasi dan contoh kodenya.",
     tabOverview: "Spesifikasi",
     tabCodePattern: "Kode",
     techSummaryLabel: "Karakteristik Teknologi",
@@ -219,9 +219,9 @@ export const uiStrings: Record<
     caseStudyArchitecture: "System Architecture",
     caseStudyHighlights: "Key Engineering Contributions",
     closeModal: "Close project details",
-    skillsHeading: "Tech Stack & Capabilities",
+    skillsHeading: "Capabilities & Tech Stack",
     skillsSub:
-      "Select any technology node to inspect its core technical characteristics, mastered engineering capabilities, ecosystem pairings, and code patterns.",
+      "Focused on mobile and modern web engineering. Select any technology to inspect practical implementation notes and code patterns.",
     tabOverview: "Overview",
     tabCodePattern: "Code",
     techSummaryLabel: "Technical Overview",

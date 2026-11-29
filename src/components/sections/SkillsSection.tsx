@@ -1,22 +1,12 @@
 "use client";
 
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useEffect, useState } from "react";
 import {
   Check,
-  Code,
   Copy,
-  Cpu,
-  Database,
-  DeviceMobile,
-  GitMerge,
-  Sparkle,
+  Plus,
   TreeStructure,
+  X,
 } from "@phosphor-icons/react";
 import {
   SiCelery,
@@ -48,123 +38,262 @@ import { uiStrings } from "@/data/navigation";
 import { skillArchitectureLayers } from "@/data/skills";
 import { usePortfolioShell } from "@/components/chrome/PortfolioShellProvider";
 import type {
-  ArchTierId,
+  Locale,
   SkillChipItem,
   SkillIconKey,
 } from "@/types/portfolio";
 
-interface WireSegment {
-  id: string;
-  d: string;
-  color: string;
-  durationSec: number;
-}
+const QUINTIC_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+/**
+ * Monochrome-first brand glyph (uses `currentColor` so all icons share
+ * calm typographic harmony instead of clashing rainbow colors).
+ */
 function TechBrandLogo({
   iconKey,
-  size = 17,
-  color,
+  size = 18,
+  className = "",
 }: {
   iconKey: SkillIconKey;
   size?: number;
-  color: string;
+  className?: string;
 }) {
-  const style = { color };
   switch (iconKey) {
     case "flutter":
-      return <SiFlutter size={size} style={style} aria-hidden="true" />;
+      return <SiFlutter size={size} className={className} aria-hidden="true" />;
     case "dart":
-      return <SiDart size={size} style={style} aria-hidden="true" />;
+      return <SiDart size={size} className={className} aria-hidden="true" />;
     case "java":
-      return <SiOpenjdk size={size} style={style} aria-hidden="true" />;
+      return <SiOpenjdk size={size} className={className} aria-hidden="true" />;
     case "riverpod":
       return (
         <TreeStructure
           size={size + 1}
-          weight="bold"
-          style={style}
+          weight="regular"
+          className={className}
           aria-hidden="true"
         />
       );
     case "nextjs":
-      return <SiNextdotjs size={size} style={style} aria-hidden="true" />;
+      return (
+        <SiNextdotjs size={size} className={className} aria-hidden="true" />
+      );
     case "react":
-      return <SiReact size={size} style={style} aria-hidden="true" />;
+      return <SiReact size={size} className={className} aria-hidden="true" />;
     case "typescript":
-      return <SiTypescript size={size} style={style} aria-hidden="true" />;
+      return (
+        <SiTypescript size={size - 1} className={className} aria-hidden="true" />
+      );
     case "tailwindcss":
-      return <SiTailwindcss size={size} style={style} aria-hidden="true" />;
+      return (
+        <SiTailwindcss size={size} className={className} aria-hidden="true" />
+      );
     case "laravel":
-      return <SiLaravel size={size} style={style} aria-hidden="true" />;
+      return <SiLaravel size={size} className={className} aria-hidden="true" />;
     case "php":
-      return <SiPhp size={size + 2} style={style} aria-hidden="true" />;
+      return <SiPhp size={size + 3} className={className} aria-hidden="true" />;
     case "django":
-      return <SiDjango size={size} style={style} aria-hidden="true" />;
+      return <SiDjango size={size} className={className} aria-hidden="true" />;
     case "flask":
-      return <SiFlask size={size} style={style} aria-hidden="true" />;
+      return <SiFlask size={size} className={className} aria-hidden="true" />;
     case "python":
-      return <SiPython size={size} style={style} aria-hidden="true" />;
+      return <SiPython size={size} className={className} aria-hidden="true" />;
     case "celery":
-      return <SiCelery size={size} style={style} aria-hidden="true" />;
+      return <SiCelery size={size} className={className} aria-hidden="true" />;
     case "rabbitmq":
-      return <SiRabbitmq size={size} style={style} aria-hidden="true" />;
+      return (
+        <SiRabbitmq size={size - 1} className={className} aria-hidden="true" />
+      );
     case "docker":
-      return <SiDocker size={size + 1} style={style} aria-hidden="true" />;
+      return (
+        <SiDocker size={size + 1} className={className} aria-hidden="true" />
+      );
     case "supabase":
-      return <SiSupabase size={size} style={style} aria-hidden="true" />;
+      return (
+        <SiSupabase size={size - 1} className={className} aria-hidden="true" />
+      );
     case "firebase":
-      return <SiFirebase size={size} style={style} aria-hidden="true" />;
+      return (
+        <SiFirebase size={size} className={className} aria-hidden="true" />
+      );
     case "hive-sqlite":
-      return <SiSqlite size={size} style={style} aria-hidden="true" />;
+      return <SiSqlite size={size} className={className} aria-hidden="true" />;
     case "postgresql":
-      return <SiPostgresql size={size} style={style} aria-hidden="true" />;
+      return (
+        <SiPostgresql size={size} className={className} aria-hidden="true" />
+      );
     case "mysql":
-      return <SiMysql size={size + 2} style={style} aria-hidden="true" />;
+      return (
+        <SiMysql size={size + 3} className={className} aria-hidden="true" />
+      );
     case "redis":
-      return <SiRedis size={size} style={style} aria-hidden="true" />;
+      return (
+        <SiRedis size={size - 1} className={className} aria-hidden="true" />
+      );
     case "pytorch":
-      return <SiPytorch size={size} style={style} aria-hidden="true" />;
+      return <SiPytorch size={size} className={className} aria-hidden="true" />;
     case "langchain":
-      return <SiLangchain size={size + 1} style={style} aria-hidden="true" />;
-  }
-}
-
-const TIER_ACCENTS: Record<ArchTierId, string> = {
-  tampilan: "#29B6F6",
-  logika: "#F59E0B",
-  data: "#10B981",
-};
-
-function TierGlyph({ id }: { id: ArchTierId }) {
-  const color = TIER_ACCENTS[id];
-  switch (id) {
-    case "tampilan":
       return (
-        <DeviceMobile
-          size={18}
-          weight="bold"
-          style={{ color }}
-          aria-hidden="true"
-        />
-      );
-    case "logika":
-      return (
-        <Cpu size={18} weight="bold" style={{ color }} aria-hidden="true" />
-      );
-    case "data":
-      return (
-        <Database
-          size={18}
-          weight="bold"
-          style={{ color }}
-          aria-hidden="true"
-        />
+        <SiLangchain size={size + 1} className={className} aria-hidden="true" />
       );
   }
 }
 
-function resolveBrandAccent(brandHex: string): string {
-  return brandHex === "var(--ink)" ? "#38BDF8" : brandHex;
+interface InlineSkillSheetProps {
+  skill: SkillChipItem;
+  locale: Locale;
+  attachedToGrid?: boolean;
+  prefersReducedMotion: boolean;
+  copyLabel: string;
+  copiedLabel: string;
+  onClose: () => void;
+}
+
+function InlineSkillSheet({
+  skill,
+  locale,
+  attachedToGrid = false,
+  prefersReducedMotion,
+  copyLabel,
+  copiedLabel,
+  onClose,
+}: InlineSkillSheetProps) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setCopied(false);
+  }, [skill.id]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(skill.codeSnippet);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  };
+
+  return (
+    <motion.div
+      initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
+      animate={{ height: "auto", opacity: 1 }}
+      exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+      transition={{ duration: 0.34, ease: QUINTIC_EASE }}
+      className="overflow-hidden"
+    >
+      <div
+        className={
+          attachedToGrid
+            ? "border-t"
+            : "mt-3.5 overflow-hidden rounded-[12px] border"
+        }
+        style={{
+          borderColor: "rgba(var(--ir), 0.13)",
+          backgroundColor: "rgba(var(--ir), 0.03)",
+        }}
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={`${skill.id}-${locale}`}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.18, ease: QUINTIC_EASE }}
+            aria-live="polite"
+            className="grid grid-cols-1 lg:grid-cols-[1.06fr_0.94fr]"
+          >
+            {/* Left: Practical Engineering Notes (Zero nested sub-cards, zero 01/02/03 boxes) */}
+            <div className="p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <TechBrandLogo
+                    iconKey={skill.id}
+                    size={20}
+                    className="shrink-0 text-[var(--ink)]"
+                  />
+                  <div>
+                    <h4 className="text-[17px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)] sm:text-[18px]">
+                      {skill.name}
+                    </h4>
+                    <p className="mt-0.5 text-[12.5px] text-[var(--mut)]">
+                      {skill.categoryTag[locale]}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label={
+                    locale === "id"
+                      ? `Tutup detail ${skill.name}`
+                      : `Close ${skill.name} details`
+                  }
+                  className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-[8px] text-[var(--mut)] transition-colors hover:bg-[rgba(var(--ir),0.06)] hover:text-[var(--ink)] active:scale-95"
+                >
+                  <X size={15} weight="bold" aria-hidden="true" />
+                </button>
+              </div>
+
+              <p className="mt-3.5 text-[14px] leading-[1.62] text-[var(--mut)] sm:text-[14.5px]">
+                {skill.techSummary[locale]}
+              </p>
+
+              <ul className="mt-4 space-y-2.5">
+                {skill.coreCapabilities[locale].map((cap, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 text-[13.5px] leading-[1.56] text-[var(--ink)] sm:text-[14px]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-[10px] h-px w-3 shrink-0 bg-[var(--hl)]"
+                    />
+                    <span>{cap}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Right: Clean Implementation Code Frame */}
+            <div
+              className="flex flex-col border-t lg:border-l lg:border-t-0"
+              style={{
+                borderColor: "rgba(var(--ir), 0.13)",
+                backgroundColor: "rgba(var(--ir), 0.022)",
+              }}
+            >
+              <div
+                className="flex items-center justify-between px-4 py-2.5 text-[12px]"
+                style={{ borderBottom: "1px solid rgba(var(--ir), 0.1)" }}
+              >
+                <span className="font-mono text-[11.5px] text-[var(--mut)]">
+                  {skill.codeFile}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] px-2 py-0.5 text-[11.5px] font-semibold text-[var(--mut)] transition-colors hover:text-[var(--ink)] active:scale-95"
+                >
+                  {copied ? (
+                    <Check size={12} weight="bold" aria-hidden="true" />
+                  ) : (
+                    <Copy size={12} weight="bold" aria-hidden="true" />
+                  )}
+                  <span>{copied ? copiedLabel : copyLabel}</span>
+                </button>
+              </div>
+
+              <pre className="flex-1 overflow-x-auto p-4 font-mono text-[12px] leading-[1.66] text-[var(--ink)] select-text sm:p-5 sm:text-[12.5px]">
+                <code>{skill.codeSnippet}</code>
+              </pre>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </motion.div>
+  );
 }
 
 export function SkillsSection() {
@@ -172,561 +301,231 @@ export function SkillsSection() {
   const prefersReducedMotion = useReducedMotion() ?? false;
   const t = uiStrings[locale];
 
-  const allSkillsMap = useMemo(() => {
-    const map = new Map<SkillIconKey, SkillChipItem>();
-    for (const layer of skillArchitectureLayers) {
-      for (const skill of layer.skills) {
-        map.set(skill.id, skill);
-      }
-    }
-    return map;
-  }, []);
-
-  const [selectedId, setSelectedId] = useState<SkillIconKey>("flutter");
-  const [inspectorTab, setInspectorTab] = useState<"overview" | "code">(
-    "overview"
-  );
-  const [copiedCode, setCopiedCode] = useState(false);
-  const [wires, setWires] = useState<WireSegment[]>([]);
-
-  const stageRef = useRef<HTMLDivElement | null>(null);
-
-  const activeSkill =
-    allSkillsMap.get(selectedId) ?? skillArchitectureLayers[0].skills[0];
-
-  const activeAccentHex = resolveBrandAccent(activeSkill.brandHex);
-
-  // Direct ecosystem companions for the currently selected technology
-  const { engagedSet, directedEdges } = useMemo(() => {
-    const set = new Set<SkillIconKey>([
-      activeSkill.id,
-      ...activeSkill.companions,
-    ]);
-    const edges: [SkillIconKey, SkillIconKey, string][] =
-      activeSkill.companions.map((targetId) => [
-        activeSkill.id,
-        targetId,
-        activeAccentHex,
-      ]);
-
-    return { engagedSet: set, directedEdges: edges };
-  }, [activeSkill, activeAccentHex]);
-
-  // Measure real DOM positions of chips inside #graph-stage and compute smooth SVG Bezier wires
-  const recomputeWires = useCallback(() => {
-    const stageEl = stageRef.current;
-    if (!stageEl) return;
-    const stageRect = stageEl.getBoundingClientRect();
-    if (stageRect.width === 0) return;
-
-    const computed: WireSegment[] = [];
-
-    directedEdges.forEach(([fromId, toId, color], idx) => {
-      const fromEl = stageEl.querySelector<HTMLElement>(
-        `[data-skill-node="${fromId}"]`
-      );
-      const toEl = stageEl.querySelector<HTMLElement>(
-        `[data-skill-node="${toId}"]`
-      );
-      if (!fromEl || !toEl) return;
-
-      const a = fromEl.getBoundingClientRect();
-      const b = toEl.getBoundingClientRect();
-
-      const axCenter = a.left - stageRect.left + a.width / 2;
-      const ayCenter = a.top - stageRect.top + a.height / 2;
-      const bxCenter = b.left - stageRect.left + b.width / 2;
-      const byCenter = b.top - stageRect.top + b.height / 2;
-
-      const verticalGap = Math.abs(byCenter - ayCenter);
-      let d = "";
-
-      if (verticalGap > 30) {
-        const goingDown = ayCenter < byCenter;
-        const y1 = goingDown
-          ? a.bottom - stageRect.top
-          : a.top - stageRect.top;
-        const y2 = goingDown
-          ? b.top - stageRect.top
-          : b.bottom - stageRect.top;
-        const dy = Math.max(26, Math.abs(y2 - y1) * 0.52);
-        const cy1 = goingDown ? y1 + dy : y1 - dy;
-        const cy2 = goingDown ? y2 - dy : y2 + dy;
-        d = `M ${axCenter} ${y1} C ${axCenter} ${cy1}, ${bxCenter} ${cy2}, ${bxCenter} ${y2}`;
-      } else {
-        const y1 = a.bottom - stageRect.top;
-        const y2 = b.bottom - stageRect.top;
-        const arcDrop = 18;
-        d = `M ${axCenter} ${y1} C ${axCenter} ${y1 + arcDrop}, ${bxCenter} ${y2 + arcDrop}, ${bxCenter} ${y2}`;
-      }
-
-      computed.push({
-        id: `${fromId}-${toId}-${idx}`,
-        d,
-        color,
-        durationSec: 1.5 + idx * 0.22,
-      });
-    });
-
-    setWires(computed);
-  }, [directedEdges]);
+  // Collapsed by default so the section maintains calm editorial poise
+  const [selectedId, setSelectedId] = useState<SkillIconKey | null>(null);
 
   useEffect(() => {
-    const raf = requestAnimationFrame(recomputeWires);
-    const settleTimer = setTimeout(recomputeWires, 350);
-    return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(settleTimer);
+    if (!selectedId) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedId(null);
+      }
     };
-  }, [recomputeWires, locale]);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedId]);
 
-  useEffect(() => {
-    const stageEl = stageRef.current;
-    if (!stageEl) return;
-    const ro = new ResizeObserver(() => {
-      requestAnimationFrame(recomputeWires);
-    });
-    ro.observe(stageEl);
-    return () => ro.disconnect();
-  }, [recomputeWires]);
+  const handleToggleSkill = (id: SkillIconKey) => {
+    setSelectedId((prev) => (prev === id ? null : id));
+  };
 
-  const handleCardPointerMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleCellPointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType !== "mouse") return;
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
     e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
   };
 
-  const handleCopySnippet = async () => {
-    try {
-      await navigator.clipboard.writeText(activeSkill.codeSnippet);
-      setCopiedCode(true);
-      setTimeout(() => setCopiedCode(false), 2000);
-    } catch {
-      // Ignore clipboard permission errors
-    }
-  };
-
-  const activeBadgeTint =
-    activeSkill.brandHex === "var(--ink)"
-      ? "rgba(var(--ir), 0.12)"
-      : `${activeSkill.brandHex}22`;
-
   return (
     <section
       id="s-keahlian"
-      className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-14 lg:py-[11vh]"
+      className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-14 lg:py-32"
     >
-      {/* Clean Editorial Header (Zero Scenario Clutter) */}
-      <div
-        className="mb-8 flex flex-col justify-between gap-4 pb-6 sm:mb-10 lg:flex-row lg:items-end"
-        style={{ borderBottom: "1px solid rgba(var(--ir), 0.14)" }}
+      {/* Editorial Vertical Header (No split-header floater, no micro-caps counter) */}
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.65, ease: QUINTIC_EASE }}
+        className="mb-12 max-w-[580px] sm:mb-14"
       >
-        <div>
-          <h2 className="text-[clamp(30px,4.5vw,52px)] font-semibold leading-none tracking-[-0.035em]">
-            {t.skillsHeading}
-          </h2>
-          <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.55] text-[var(--mut)] sm:text-[16px]">
-            {t.skillsSub}
-          </p>
-        </div>
+        <h2 className="text-[clamp(30px,4.4vw,52px)] font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--ink)]">
+          {t.skillsHeading}
+        </h2>
+        <p className="mt-3.5 text-[15.5px] leading-[1.6] text-[var(--mut)] sm:text-[17px]">
+          {t.skillsSub}
+        </p>
+      </motion.div>
 
-        <span className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--hl)]">
-          {locale === "id"
-            ? `${allSkillsMap.size} Teknologi · 3 Lapisan`
-            : `${allSkillsMap.size} Technologies · 3 Tiers`}
-        </span>
-      </div>
+      {/* Open Architectural Ledger: 3 Horizontal Hairline Bands */}
+      <div
+        className="border-b"
+        style={{ borderColor: "rgba(var(--ir), 0.13)" }}
+      >
+        {skillArchitectureLayers.map((layer, layerIdx) => {
+          const isSupportingLayer = layer.id === "data";
+          const activeLayerSkill =
+            layer.skills.find((s) => s.id === selectedId) ?? null;
 
-      {/* Main Split: 3-Tier Interactive Stack Matrix (Left) + Technical Dossier Panel (Right) */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
-        {/* Left on Desktop / Second on Mobile: 3-Tier Stack Matrix + Live Ecosystem Bezier Wires */}
-        <div
-          ref={stageRef}
-          className="order-2 relative flex flex-col gap-4 lg:order-1"
-        >
-          {/* Real-Time Curved SVG Bezier Ecosystem Wire Layer */}
-          <svg
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible"
-          >
-            {wires.map((w) => (
-              <g key={w.id}>
-                <path
-                  d={w.d}
-                  fill="none"
-                  stroke={w.color}
-                  strokeWidth={4}
-                  strokeOpacity={0.11}
-                  strokeLinecap="round"
-                />
-                <path
-                  d={w.d}
-                  fill="none"
-                  stroke={w.color}
-                  strokeWidth={1.6}
-                  strokeOpacity={0.55}
-                  strokeDasharray="5 4"
-                  strokeLinecap="round"
-                />
-                {!prefersReducedMotion && (
-                  <circle r={3.2} fill={w.color}>
-                    <animateMotion
-                      dur={`${w.durationSec}s`}
-                      repeatCount="indefinite"
-                      path={w.d}
-                    />
-                  </circle>
-                )}
-              </g>
-            ))}
-          </svg>
-
-          {skillArchitectureLayers.map((layer) => (
-            <div
+          return (
+            <motion.div
               key={layer.id}
               data-bounds
-              onMouseMove={handleCardPointerMove}
-              className="arch-spotlight-card relative z-10 rounded-[16px] p-4 sm:p-5"
-              style={{
-                backgroundColor: "var(--glass)",
-                boxShadow: "inset 0 0 0 1px var(--glass-border)",
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.18 }}
+              transition={{
+                duration: 0.65,
+                delay: prefersReducedMotion ? 0 : layerIdx * 0.06,
+                ease: QUINTIC_EASE,
               }}
+              className="grid grid-cols-1 gap-7 border-t py-9 sm:py-12 lg:grid-cols-[310px_1fr] lg:gap-12 xl:grid-cols-[350px_1fr] xl:gap-16"
+              style={{ borderColor: "rgba(var(--ir), 0.13)" }}
             >
-              {/* Layer Header */}
-              <div className="mb-3.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px]"
-                    style={{
-                      backgroundColor: "var(--bg)",
-                      boxShadow: "inset 0 0 0 1px var(--glass-border)",
-                    }}
-                  >
-                    <TierGlyph id={layer.id} />
-                  </span>
-                  <div>
-                    <h3 className="text-[16.5px] font-bold leading-tight tracking-[-0.02em] sm:text-[18px]">
-                      {layer.title[locale]}
-                    </h3>
-                    <p className="text-[12px] font-medium text-[var(--mut)] sm:text-[12.5px]">
-                      {layer.subtitle[locale]}
-                    </p>
-                  </div>
-                </div>
-
-                <span className="hidden font-mono text-[11px] font-bold tracking-[0.08em] text-[var(--mut)]/75 sm:inline">
-                  {layer.tierCode}
-                </span>
-              </div>
-
-              {/* Tactile Keycap Technology Nodes */}
-              <div className="flex flex-wrap gap-2">
-                {layer.skills.map((chip) => {
-                  const isSelected = chip.id === selectedId;
-                  const isEngaged = engagedSet.has(chip.id);
-                  const tileTint =
-                    chip.brandHex === "var(--ink)"
-                      ? "rgba(var(--ir), 0.12)"
-                      : `${chip.brandHex}20`;
-                  const borderRing =
-                    chip.brandHex === "var(--ink)"
-                      ? "var(--hl)"
-                      : chip.brandHex;
-
-                  return (
-                    <motion.button
-                      key={chip.id}
-                      type="button"
-                      data-skill-node={chip.id}
-                      aria-pressed={isSelected}
-                      onClick={() => setSelectedId(chip.id)}
-                      whileTap={
-                        prefersReducedMotion ? undefined : { scale: 0.96 }
-                      }
-                      className={`tactile-keycap relative inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-[10px] px-2.5 py-1.5 text-[13px] transition-all duration-200 sm:min-h-[42px] sm:px-3 sm:text-[13.5px] ${
-                        isSelected
-                          ? "font-bold text-[var(--ink)] opacity-100"
-                          : isEngaged
-                            ? "font-semibold text-[var(--ink)] opacity-100"
-                            : "font-semibold text-[var(--ink)] opacity-75 hover:opacity-100"
-                      }`}
-                      style={{
-                        backgroundColor: isSelected
-                          ? "var(--ind)"
-                          : "var(--bg)",
-                        boxShadow: isSelected
-                          ? `inset 0 1px 0 rgba(255,255,255,0.22), inset 0 0 0 1.6px ${borderRing}`
-                          : isEngaged
-                            ? `inset 0 1px 0 rgba(255,255,255,0.14), inset 0 0 0 1.2px ${borderRing}90`
-                            : undefined,
-                      }}
-                    >
-                      <span
-                        className="grid h-6 w-6 shrink-0 place-items-center rounded-[6px]"
-                        style={{ backgroundColor: tileTint }}
-                      >
-                        <TechBrandLogo
-                          iconKey={chip.id}
-                          size={14}
-                          color={chip.brandHex}
-                        />
-                      </span>
-                      <span>{chip.name}</span>
-                    </motion.button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Right Sticky on Desktop / First on Mobile: Rich Technical Specification Dossier */}
-        <div
-          data-bounds
-          className="order-1 relative overflow-hidden rounded-[18px] p-5 sm:p-6 lg:sticky lg:top-28 lg:order-2"
-          style={{
-            backgroundColor: "var(--glass)",
-            boxShadow: "inset 0 0 0 1px var(--glass-border)",
-          }}
-        >
-          {/* Dynamic Brand-Colored Top Accent Line */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] transition-colors duration-300"
-            style={{ backgroundColor: activeAccentHex }}
-          />
-
-          {/* Dossier Header + Segmented Spesifikasi / Kode Switch */}
-          <div
-            className="flex flex-wrap items-start justify-between gap-3.5 pb-4"
-            style={{ borderBottom: "1px solid rgba(var(--ir), 0.13)" }}
-          >
-            <div className="flex min-w-0 items-center gap-3.5">
-              <div
-                className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] transition-colors duration-300"
-                style={{
-                  backgroundColor: activeBadgeTint,
-                  boxShadow: `inset 0 0 0 1px ${activeAccentHex}45`,
-                }}
-              >
-                <TechBrandLogo
-                  iconKey={activeSkill.id}
-                  size={25}
-                  color={activeSkill.brandHex}
-                />
-              </div>
-
-              <div className="min-w-0">
-                <h3 className="truncate text-[20px] font-bold leading-tight tracking-[-0.025em] text-[var(--ink)] sm:text-[23px]">
-                  {activeSkill.name}
+              {/* Left Column: Domain Heading & Practical Scope */}
+              <div className="max-w-[42ch]">
+                <h3 className="text-[20px] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--ink)] sm:text-[22px]">
+                  {layer.title[locale]}
                 </h3>
-                <span className="mt-0.5 block truncate font-mono text-[11.5px] font-semibold text-[var(--hl)] sm:text-[12px]">
-                  {activeSkill.categoryTag[locale]}
-                </span>
+                <p className="mt-2.5 text-[14.5px] leading-[1.62] text-[var(--mut)]">
+                  {layer.subtitle[locale]}
+                </p>
               </div>
-            </div>
 
-            {/* Segmented Tab Switch: Spesifikasi | Kode */}
-            <div
-              role="tablist"
-              aria-label="Mode spesifikasi teknologi"
-              className="inline-flex shrink-0 rounded-[9px] p-1"
-              style={{
-                backgroundColor: "var(--bg)",
-                boxShadow: "inset 0 0 0 1px var(--glass-border)",
-              }}
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={inspectorTab === "overview"}
-                onClick={() => setInspectorTab("overview")}
-                className={`cursor-pointer rounded-[6px] px-3 py-1.5 text-[12px] font-bold transition-colors ${
-                  inspectorTab === "overview"
-                    ? "bg-[var(--ind)] text-[var(--ink)]"
-                    : "text-[var(--mut)] hover:text-[var(--ink)]"
-                }`}
-              >
-                {t.tabOverview}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={inspectorTab === "code"}
-                onClick={() => setInspectorTab("code")}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] px-3 py-1.5 text-[12px] font-bold transition-colors ${
-                  inspectorTab === "code"
-                    ? "bg-[var(--ind)] text-[var(--ink)]"
-                    : "text-[var(--mut)] hover:text-[var(--ink)]"
-                }`}
-              >
-                <Code size={13} weight="bold" aria-hidden="true" />
-                <span>{t.tabCodePattern}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Animated Dossier Content */}
-          <AnimatePresence mode="wait" initial={false}>
-            {inspectorTab === "overview" ? (
-              <motion.div
-                key={`overview-${activeSkill.id}-${locale}`}
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0, y: 8 }
-                }
-                animate={{ opacity: 1, y: 0 }}
-                exit={
-                  prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
-                }
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                aria-live="polite"
-                className="mt-4 space-y-5"
-              >
-                {/* 1. Pure Technical Definition & Architecture */}
-                <div>
-                  <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--mut)]">
-                    {t.techSummaryLabel}
-                  </span>
-                  <p className="text-[14.5px] leading-[1.64] text-[var(--ink)] sm:text-[15px]">
-                    {activeSkill.techSummary[locale]}
-                  </p>
-                </div>
-
-                {/* 2. Structured Mastered Capabilities List */}
-                <div
-                  className="pt-4"
-                  style={{ borderTop: "1px solid rgba(var(--ir), 0.12)" }}
-                >
-                  <span className="mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--mut)]">
-                    <Sparkle
-                      size={13}
-                      weight="fill"
-                      style={{ color: activeAccentHex }}
-                      aria-hidden="true"
-                    />
-                    <span>{t.capabilitiesLabel}</span>
-                  </span>
-
-                  <div className="space-y-2">
-                    {activeSkill.coreCapabilities[locale].map((cap, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-start gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] leading-[1.52] text-[var(--ink)] sm:text-[14px]"
-                        style={{
-                          backgroundColor: "var(--bg)",
-                          boxShadow: "inset 0 0 0 1px var(--glass-border)",
-                        }}
-                      >
-                        <span
-                          className="mt-0.5 shrink-0 font-mono text-[11px] font-extrabold"
-                          style={{ color: activeAccentHex }}
-                        >
-                          0{idx + 1}
-                        </span>
-                        <span>{cap}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key={`code-${activeSkill.id}`}
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0, y: 8 }
-                }
-                animate={{ opacity: 1, y: 0 }}
-                exit={
-                  prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
-                }
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-4"
-              >
-                <div
-                  className="overflow-hidden rounded-[12px]"
-                  style={{
-                    backgroundColor: "var(--bg)",
-                    boxShadow: "inset 0 0 0 1px var(--glass-border)",
-                  }}
-                >
+              {/* Right Column: Seamless 1px Hairline Matrix for Primary Mobile & Web; Compact Pills for Supporting */}
+              <div className="min-w-0">
+                {!isSupportingLayer ? (
                   <div
-                    className="flex items-center justify-between px-3.5 py-2 text-[11.5px]"
-                    style={{
-                      borderBottom: "1px solid rgba(var(--ir), 0.1)",
-                    }}
+                    className="overflow-hidden rounded-[12px] border"
+                    style={{ borderColor: "rgba(var(--ir), 0.13)" }}
                   >
-                    <span className="font-mono font-semibold text-[var(--mut)]">
-                      {activeSkill.codeFile}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleCopySnippet}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] px-2.5 py-1 font-semibold text-[var(--ink)] transition-colors hover:text-[var(--hl)]"
-                      style={{ backgroundColor: "var(--glass)" }}
-                    >
-                      {copiedCode ? (
-                        <Check size={12} weight="bold" aria-hidden="true" />
-                      ) : (
-                        <Copy size={12} weight="bold" aria-hidden="true" />
+                    <div className="-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+                      {layer.skills.map((skill) => {
+                        const isSelected = skill.id === selectedId;
+                        return (
+                          <button
+                            key={skill.id}
+                            type="button"
+                            aria-expanded={isSelected}
+                            onClick={() => handleToggleSkill(skill.id)}
+                            onPointerMove={handleCellPointerMove}
+                            className={`arch-spotlight-card group relative flex min-h-[112px] cursor-pointer flex-col justify-between border-b border-r p-4 text-left transition-colors duration-200 sm:min-h-[120px] sm:p-5 ${
+                              isSelected
+                                ? "bg-[rgba(var(--ir),0.065)]"
+                                : "bg-transparent hover:bg-[rgba(var(--ir),0.025)]"
+                            }`}
+                            style={{ borderColor: "rgba(var(--ir), 0.13)" }}
+                          >
+                            {isSelected && (
+                              <motion.span
+                                layoutId="skill-ledger-active-bar"
+                                aria-hidden="true"
+                                transition={{
+                                  type: "spring",
+                                  stiffness: 380,
+                                  damping: 32,
+                                }}
+                                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[var(--hl)]"
+                              />
+                            )}
+
+                            <div className="relative z-10 flex w-full items-center justify-between gap-3">
+                              <TechBrandLogo
+                                iconKey={skill.id}
+                                size={19}
+                                className={`transition-colors duration-200 ${
+                                  isSelected
+                                    ? "text-[var(--ink)]"
+                                    : "text-[var(--mut)] group-hover:text-[var(--ink)]"
+                                }`}
+                              />
+                              <Plus
+                                size={14}
+                                weight="bold"
+                                aria-hidden="true"
+                                className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                                  isSelected
+                                    ? "rotate-45 text-[var(--hl)] opacity-100"
+                                    : "text-[var(--mut)] opacity-45 group-hover:text-[var(--ink)] group-hover:opacity-90"
+                                }`}
+                              />
+                            </div>
+
+                            <div className="relative z-10 mt-5">
+                              <span className="block text-[15.5px] font-semibold leading-snug tracking-[-0.015em] text-[var(--ink)] sm:text-[16px]">
+                                {skill.name}
+                              </span>
+                              <span className="mt-0.5 block text-[12.5px] leading-[1.42] text-[var(--mut)]">
+                                {skill.categoryTag[locale]}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <AnimatePresence initial={false}>
+                      {activeLayerSkill && (
+                        <InlineSkillSheet
+                          key="primary-inline-sheet"
+                          skill={activeLayerSkill}
+                          locale={locale}
+                          attachedToGrid={true}
+                          prefersReducedMotion={prefersReducedMotion}
+                          copyLabel={t.copySnippet}
+                          copiedLabel={t.snippetCopied}
+                          onClose={() => setSelectedId(null)}
+                        />
                       )}
-                      <span>
-                        {copiedCode ? t.snippetCopied : t.copySnippet}
-                      </span>
-                    </button>
+                    </AnimatePresence>
                   </div>
+                ) : (
+                  <>
+                    <div className="flex flex-wrap gap-2">
+                      {layer.skills.map((skill) => {
+                        const isSelected = skill.id === selectedId;
+                        return (
+                          <button
+                            key={skill.id}
+                            type="button"
+                            aria-expanded={isSelected}
+                            onClick={() => handleToggleSkill(skill.id)}
+                            className={`group inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-[8px] border px-3.5 py-1.5 text-[13px] transition-colors duration-200 active:scale-[0.98] sm:text-[13.5px] ${
+                              isSelected
+                                ? "bg-[rgba(var(--ir),0.08)] font-semibold text-[var(--ink)]"
+                                : "bg-transparent font-medium text-[var(--mut)] hover:bg-[rgba(var(--ir),0.03)] hover:text-[var(--ink)]"
+                            }`}
+                            style={{
+                              borderColor: isSelected
+                                ? "var(--hl)"
+                                : "rgba(var(--ir), 0.14)",
+                            }}
+                          >
+                            <TechBrandLogo
+                              iconKey={skill.id}
+                              size={14}
+                              className={`transition-colors duration-200 ${
+                                isSelected
+                                  ? "text-[var(--ink)]"
+                                  : "text-[var(--mut)] group-hover:text-[var(--ink)]"
+                              }`}
+                            />
+                            <span>{skill.name}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
 
-                  <pre className="overflow-x-auto p-4 font-mono text-[12px] leading-[1.64] text-[var(--ink)] select-text sm:text-[12.5px]">
-                    <code>{activeSkill.codeSnippet}</code>
-                  </pre>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Ecosystem Pairings Footer (Always Visible for Smooth Navigation) */}
-          {activeSkill.companions.length > 0 && (
-            <div
-              className="mt-5 pt-4"
-              style={{ borderTop: "1px solid rgba(var(--ir), 0.12)" }}
-            >
-              <span className="mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--mut)]">
-                <GitMerge
-                  size={14}
-                  weight="bold"
-                  style={{ color: activeAccentHex }}
-                  aria-hidden="true"
-                />
-                <span>{t.connectedStackLabel}</span>
-              </span>
-
-              <div className="flex flex-wrap gap-1.5">
-                {activeSkill.companions.map((compKey) => {
-                  const comp = allSkillsMap.get(compKey);
-                  if (!comp) return null;
-                  return (
-                    <button
-                      key={comp.id}
-                      type="button"
-                      onClick={() => setSelectedId(comp.id)}
-                      className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 py-1 text-[12px] font-semibold text-[var(--ink)] transition-all hover:scale-[1.02] active:scale-95"
-                      style={{
-                        backgroundColor: "var(--bg)",
-                        boxShadow: "inset 0 0 0 1px var(--glass-border)",
-                      }}
-                    >
-                      <TechBrandLogo
-                        iconKey={comp.id}
-                        size={13}
-                        color={comp.brandHex}
-                      />
-                      <span>{comp.name}</span>
-                    </button>
-                  );
-                })}
+                    <AnimatePresence initial={false}>
+                      {activeLayerSkill && (
+                        <InlineSkillSheet
+                          key="supporting-inline-sheet"
+                          skill={activeLayerSkill}
+                          locale={locale}
+                          attachedToGrid={false}
+                          prefersReducedMotion={prefersReducedMotion}
+                          copyLabel={t.copySnippet}
+                          copiedLabel={t.snippetCopied}
+                          onClose={() => setSelectedId(null)}
+                        />
+                      )}
+                    </AnimatePresence>
+                  </>
+                )}
               </div>
-            </div>
-          )}
-        </div>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );
