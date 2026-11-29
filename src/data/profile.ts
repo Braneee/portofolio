@@ -22,8 +22,8 @@ export const developerProfile: DeveloperProfile = {
     en: "Apps that feel effortless on the thumb, resilient under the hood.",
   },
   heroDescription: {
-    id: "Gibran Rais Hilmy Iskandar — Mobile & Web Developer asal Brebes. Berfokus membangun aplikasi mobile lintas platform (Flutter) & Android native (Java) serta aplikasi web modern yang responsif, bersih, dan siap produksi.",
-    en: "Gibran Rais Hilmy Iskandar — Mobile & Web Developer from Brebes, Indonesia. Focused on crafting responsive cross-platform Flutter & native Android (Java) mobile apps alongside clean, modern web applications.",
+    id: "Gibran Rais Hilmy Iskandar, Mobile & Web Developer asal Brebes. Berfokus membangun aplikasi mobile lintas platform (Flutter) & Android native (Java) serta aplikasi web modern yang responsif, bersih, dan siap produksi.",
+    en: "Gibran Rais Hilmy Iskandar, Mobile & Web Developer from Brebes, Indonesia. Focused on crafting responsive cross-platform Flutter & native Android (Java) mobile apps alongside clean, modern web applications.",
   },
   phoneDimensions: {
     widthDp: "360 dp",
@@ -34,8 +34,8 @@ export const developerProfile: DeveloperProfile = {
     en: "I craft mobile and web applications that stay responsive, intuitive, and reliable across devices and real-world network conditions.",
   },
   aboutBioDetail: {
-    id: "Berasal dari Brebes dan saat ini menempuh S1 Teknik Informatika semester 7 di Universitas Dian Nuswantoro (IPK 3,71/4,00 — Dean's List), dengan dua pengalaman magang industri mengembangkan ekosistem aplikasi mobile Flutter multi-peran & kesehatan lapangan, proyek tim biometrik Android Java, serta portal web modern.",
-    en: "Originally from Brebes and currently a 7th-semester Informatics Engineering undergraduate at Dian Nuswantoro University (GPA 3.71/4.00 — Dean's List), backed by two industry internships shipping multi-app Flutter mobile & healthcare ecosystems, alongside Android Java biometric apps and modern web portals.",
+    id: "Berasal dari Brebes dan saat ini menempuh S1 Teknik Informatika semester 7 di Universitas Dian Nuswantoro (IPK 3,71/4,00, Dean's List), dengan dua pengalaman magang industri mengembangkan ekosistem aplikasi mobile Flutter multi-peran & kesehatan lapangan, proyek tim biometrik Android Java, serta portal web modern.",
+    en: "Originally from Brebes and currently a 7th-semester Informatics Engineering undergraduate at Dian Nuswantoro University (GPA 3.71/4.00, Dean's List), backed by two industry internships shipping multi-app Flutter mobile & healthcare ecosystems, alongside Android Java biometric apps and modern web portals.",
   },
   easterEggHint: {
     id: "Seperti di pengaturan Android: coba ketuk Nomor build 7 kali untuk membuka Opsi pengembang.",
