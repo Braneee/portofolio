@@ -107,8 +107,8 @@ export const portfolioProjects: ProjectItem[] = [
     caseStudy: {
       year: "2026",
       role: {
-        id: "Mobile Developer Intern (PT Talangmas Anugerah Semesta)",
-        en: "Mobile Developer Intern (PT Talangmas Anugerah Semesta)",
+        id: "Mobile Developer (Proyek Tim UDINUS)",
+        en: "Mobile Developer (UDINUS Team Project)",
       },
       problem: {
         id: "Sistem absensi wajah rentan kecurangan video replay bila urutan gerakan selalu tetap, sering gagal mencocokkan wajah akibat rotasi EXIF rusak saat kompresi, serta putus koneksi saat inferensi ML server lambat.",

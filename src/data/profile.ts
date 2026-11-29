@@ -34,8 +34,8 @@ export const developerProfile: DeveloperProfile = {
     en: "I craft mobile and web applications that stay responsive, intuitive, and reliable across devices and real-world network conditions.",
   },
   aboutBioDetail: {
-    id: "Berasal dari Brebes dan saat ini menempuh S1 Teknik Informatika semester 7 di Universitas Dian Nuswantoro (IPK 3,71/4,00 — Dean's List), dengan dua pengalaman magang industri mengembangkan ekosistem aplikasi mobile multi-peran (Flutter & Android Java), aplikasi kesehatan lapangan, serta antarmuka dan portal web modern.",
-    en: "Originally from Brebes and currently a 7th-semester Informatics Engineering undergraduate at Dian Nuswantoro University (GPA 3.71/4.00 — Dean's List), backed by two industry internships shipping multi-app Flutter & Android Java mobile ecosystems, healthcare apps, and modern web portals.",
+    id: "Berasal dari Brebes dan saat ini menempuh S1 Teknik Informatika semester 7 di Universitas Dian Nuswantoro (IPK 3,71/4,00 — Dean's List), dengan dua pengalaman magang industri mengembangkan ekosistem aplikasi mobile Flutter multi-peran & kesehatan lapangan, proyek tim biometrik Android Java, serta portal web modern.",
+    en: "Originally from Brebes and currently a 7th-semester Informatics Engineering undergraduate at Dian Nuswantoro University (GPA 3.71/4.00 — Dean's List), backed by two industry internships shipping multi-app Flutter mobile & healthcare ecosystems, alongside Android Java biometric apps and modern web portals.",
   },
   easterEggHint: {
     id: "Seperti di pengaturan Android: coba ketuk Nomor build 7 kali untuk membuka Opsi pengembang.",
@@ -161,14 +161,14 @@ export const engineeringVitals: EngineeringVitalItem[] = [
   },
   {
     id: "shipped-systems",
-    metric: "7 Sistem",
+    metric: "7 Aplikasi",
     label: {
-      id: "Mobile, Backend & AI",
-      en: "Mobile, Backend & AI",
+      id: "Ekosistem Mobile & Web",
+      en: "Mobile & Web Apps",
     },
     detail: {
-      id: "Mencakup ekosistem Flutter & Java produksi, antrean Celery/RabbitMQ, dan biometrik wajah.",
-      en: "Spanning production Flutter & Java mobile ecosystems, Celery/RabbitMQ queues, and biometrics.",
+      id: "Mencakup ekosistem aplikasi mobile Flutter & Android Java, portal web responsif, serta integrasi API.",
+      en: "Spanning production Flutter & Android Java mobile apps, responsive web portals, and API integrations.",
     },
   },
   {
