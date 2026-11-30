@@ -526,30 +526,33 @@ export function CareerSection() {
                         {t.seminarsLabel}
                       </span>
                       {edu.activities.map((act) => (
-                        <div
-                          key={act.title}
-                          className="flex flex-wrap items-center justify-between gap-2 py-0.5 text-[13px]"
-                        >
-                          <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-[var(--ink)]">
-                            <PresentationChart
-                              size={15}
-                              weight="bold"
-                              className="shrink-0 text-[var(--hl)]"
-                              aria-hidden="true"
-                            />
-                            <span>
-                              {act.title} · {act.organizer}
+                        <div key={act.title} className="py-0.5 text-[13px]">
+                          <div className="flex items-start justify-between gap-3">
+                            <span className="inline-flex min-w-0 items-start gap-1.5 font-semibold text-[var(--ink)]">
+                              <PresentationChart
+                                size={15}
+                                weight="bold"
+                                className="mt-0.5 shrink-0 text-[var(--hl)]"
+                                aria-hidden="true"
+                              />
+                              <span>
+                                {act.title} · {act.organizer}
+                              </span>
                             </span>
-                          </span>
 
-                          <span className="inline-flex shrink-0 items-center gap-2">
-                            {act.certId && (
+                            <span className="shrink-0 font-mono text-[12px] font-bold text-[var(--mut)]">
+                              {act.year}
+                            </span>
+                          </div>
+
+                          {act.certId && (
+                            <div className="mt-1.5 pl-[21px]">
                               <button
                                 type="button"
                                 onClick={() =>
                                   handlePreviewActivityCert(act.certId!)
                                 }
-                                className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] px-2 py-0.5 text-[11.5px] font-bold text-[var(--ink)] transition-colors hover:text-[var(--hl)] active:scale-95"
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] px-2.5 py-0.5 text-[11.5px] font-bold text-[var(--ink)] transition-colors hover:text-[var(--hl)] active:scale-95"
                                 style={{
                                   backgroundColor: "var(--bg)",
                                   boxShadow:
@@ -563,11 +566,8 @@ export function CareerSection() {
                                 />
                                 <span>{t.previewSeminarCert}</span>
                               </button>
-                            )}
-                            <span className="font-mono text-[12px] font-bold text-[var(--mut)]">
-                              {act.year}
-                            </span>
-                          </span>
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>
