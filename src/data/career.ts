@@ -108,6 +108,7 @@ export const educationHistory: EducationItem[] = [
         title: "National Seminar: Leveraging Cloud & Linux",
         organizer: "DOSCOM Udinus",
         year: "2024",
+        certId: "doscom-cloud-linux-2024",
       },
     ],
   },
@@ -455,5 +456,21 @@ export const certificationsList: CertificationItem[] = [
       "/sertifikat/coursera-sertifikat-datamining-exploratory-data-analysis-for-machine-learning-gibran.pdf",
     verifyUrl: "https://coursera.org/verify/HV7QGT6TT3I2",
     skillsCovered: ["Pandas", "Hypothesis Testing", "Data Cleaning"],
+  },
+  {
+    id: "doscom-cloud-linux-2024",
+    title: "Seminar Nasional: Leveraging Cloud and Linux for DevSolutions",
+    issuer: "DOSCOM · Universitas Dian Nuswantoro",
+    issuedDate: "Jul 2024",
+    track: "seminar",
+    isFeatured: true,
+    credentialType: {
+      id: "Sertifikat Seminar Nasional · Peserta",
+      en: "National Seminar Certificate · Participant",
+    },
+    previewWebp:
+      "/sertifikat/previews/sertifikat-seminar-doscom-tealinuxos-2024.webp",
+    pdfUrl: "/sertifikat/sertifikat-seminar-doscom-tealinuxos-2024.pdf",
+    skillsCovered: ["Cloud Computing", "TeaLinuxOS", "Linux", "DevSolutions"],
   },
 ];

@@ -84,7 +84,9 @@ export const uiStrings: Record<
     certFilterFeatured: string;
     certFilterAi: string;
     certFilterMl: string;
+    certFilterSeminar: string;
     certFilterAll: (count: number) => string;
+    previewSeminarCert: string;
     zoomCertificate: string;
     openOriginalPdf: string;
     verifyCoursera: string;
@@ -150,17 +152,19 @@ export const uiStrings: Record<
     snippetCopied: "Tersalin",
     careerHeading: "Karier, Pendidikan & Sertifikasi",
     careerSub:
-      "Jejak magang industri, rekam akademik, serta arsip sertifikat resmi IBM & Coursera yang dapat diperiksa langsung.",
+      "Jejak magang industri, rekam akademik, serta arsip sertifikat resmi IBM, Coursera & Seminar Nasional yang dapat diperiksa langsung.",
     experienceSubheading: "Pengalaman Industri",
     educationSubheading: "Pendidikan Formal",
     seminarsLabel: "Seminar Nasional & Organisasi",
     certificationsSubheading: "Arsip Sertifikat & Kredensial Resmi",
     certVaultSub:
       "Pilih sertifikat di daftar kiri untuk melihat pratinjau dokumen aslinya atau klik gambar untuk memperbesar.",
-    certFilterFeatured: "Utama (4)",
+    certFilterFeatured: "Utama (5)",
     certFilterAi: "AI & Deep Learning",
     certFilterMl: "Machine Learning",
+    certFilterSeminar: "Seminar",
     certFilterAll: (count) => `Semua (${count})`,
+    previewSeminarCert: "Pratinjau",
     zoomCertificate: "Perbesar sertifikat",
     openOriginalPdf: "PDF Asli",
     verifyCoursera: "Verifikasi Coursera",
@@ -231,17 +235,19 @@ export const uiStrings: Record<
     snippetCopied: "Copied",
     careerHeading: "Career, Education & Certifications",
     careerSub:
-      "Industry internship milestones, academic honors, and verifiable IBM & Coursera credentials with live document previews.",
+      "Industry internship milestones, academic honors, and verifiable IBM, Coursera & National Seminar credentials with live document previews.",
     experienceSubheading: "Industry Experience",
     educationSubheading: "Formal Education",
     seminarsLabel: "National Seminars & Activities",
     certificationsSubheading: "Official Certificate Vault",
     certVaultSub:
       "Select any credential on the left to inspect its live certificate preview, or click the document to zoom.",
-    certFilterFeatured: "Featured (4)",
+    certFilterFeatured: "Featured (5)",
     certFilterAi: "AI & Deep Learning",
     certFilterMl: "Machine Learning",
+    certFilterSeminar: "Seminars",
     certFilterAll: (count) => `All (${count})`,
+    previewSeminarCert: "Preview",
     zoomCertificate: "Zoom certificate",
     openOriginalPdf: "Original PDF",
     verifyCoursera: "Verify on Coursera",

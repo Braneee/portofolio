@@ -214,22 +214,28 @@ export interface EducationItem {
     title: string;
     organizer: string;
     year: string;
+    certId?: string;
   }[];
 }
 
-export type CertFilterTrack = "featured" | "ai-llm" | "ml-data" | "all";
+export type CertFilterTrack =
+  | "featured"
+  | "ai-llm"
+  | "ml-data"
+  | "seminar"
+  | "all";
 
 export interface CertificationItem {
   id: string;
   title: string;
   issuer: string;
   issuedDate: string;
-  track: "ai-llm" | "ml-data";
+  track: "ai-llm" | "ml-data" | "seminar";
   isFeatured?: boolean;
   credentialType: LocalizedText;
   previewWebp: string;
   pdfUrl: string;
-  verifyUrl: string;
+  verifyUrl?: string;
   skillsCovered: string[];
 }
 

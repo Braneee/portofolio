@@ -8,6 +8,7 @@ import {
   Briefcase,
   CaretLeft,
   CaretRight,
+  Eye,
   FilePdf,
   GraduationCap,
   MapPin,
@@ -171,20 +172,22 @@ function CertificateLightbox({
               <span>{t.openOriginalPdf}</span>
             </a>
 
-            <a
-              href={cert.verifyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[9px] px-4 py-2 text-[13px] font-bold no-underline transition-transform active:scale-95"
-              style={{
-                backgroundColor: "var(--ink)",
-                color: "var(--onink)",
-              }}
-            >
-              <SealCheck size={16} weight="bold" aria-hidden="true" />
-              <span>{t.verifyCoursera}</span>
-              <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
-            </a>
+            {cert.verifyUrl && (
+              <a
+                href={cert.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[9px] px-4 py-2 text-[13px] font-bold no-underline transition-transform active:scale-95"
+                style={{
+                  backgroundColor: "var(--ink)",
+                  color: "var(--onink)",
+                }}
+              >
+                <SealCheck size={16} weight="bold" aria-hidden="true" />
+                <span>{t.verifyCoursera}</span>
+                <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -214,7 +217,7 @@ export function CareerSection() {
   const [selectedCertId, setSelectedCertId] = useState<string>(
     certificationsList[0].id
   );
-  const [zoomedCert, setZoomedCert] = useState<boolean>(false);
+  const [lightboxCertId, setLightboxCertId] = useState<string | null>(null);
 
   const filteredCerts = useMemo(() => {
     switch (trackFilter) {
@@ -224,6 +227,8 @@ export function CareerSection() {
         return certificationsList.filter((c) => c.track === "ai-llm");
       case "ml-data":
         return certificationsList.filter((c) => c.track === "ml-data");
+      case "seminar":
+        return certificationsList.filter((c) => c.track === "seminar");
       case "all":
         return certificationsList;
     }
@@ -244,15 +249,34 @@ export function CareerSection() {
 
   const activeCert = filteredCerts[activeIdx] ?? certificationsList[0];
 
+  const lightboxCert = useMemo(() => {
+    if (!lightboxCertId) return null;
+    return (
+      certificationsList.find((c) => c.id === lightboxCertId) ?? activeCert
+    );
+  }, [lightboxCertId, activeCert]);
+
   const handlePrevCert = () => {
     const prevIdx =
       (activeIdx - 1 + filteredCerts.length) % filteredCerts.length;
-    setSelectedCertId(filteredCerts[prevIdx].id);
+    const nextId = filteredCerts[prevIdx].id;
+    setSelectedCertId(nextId);
+    if (lightboxCertId) setLightboxCertId(nextId);
   };
 
   const handleNextCert = () => {
     const nextIdx = (activeIdx + 1) % filteredCerts.length;
-    setSelectedCertId(filteredCerts[nextIdx].id);
+    const nextId = filteredCerts[nextIdx].id;
+    setSelectedCertId(nextId);
+    if (lightboxCertId) setLightboxCertId(nextId);
+  };
+
+  const handlePreviewActivityCert = (certId: string) => {
+    if (!filteredCerts.some((c) => c.id === certId)) {
+      setTrackFilter("all");
+    }
+    setSelectedCertId(certId);
+    setLightboxCertId(certId);
   };
 
   const handleCardPointerMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -265,6 +289,7 @@ export function CareerSection() {
     { key: "featured", label: t.certFilterFeatured },
     { key: "ai-llm", label: t.certFilterAi },
     { key: "ml-data", label: t.certFilterMl },
+    { key: "seminar", label: t.certFilterSeminar },
     { key: "all", label: t.certFilterAll(certificationsList.length) },
   ];
 
@@ -503,9 +528,9 @@ export function CareerSection() {
                       {edu.activities.map((act) => (
                         <div
                           key={act.title}
-                          className="flex items-center justify-between gap-2 text-[13px]"
+                          className="flex flex-wrap items-center justify-between gap-2 py-0.5 text-[13px]"
                         >
-                          <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink)]">
+                          <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-[var(--ink)]">
                             <PresentationChart
                               size={15}
                               weight="bold"
@@ -513,11 +538,35 @@ export function CareerSection() {
                               aria-hidden="true"
                             />
                             <span>
-                              {act.title} — {act.organizer}
+                              {act.title} · {act.organizer}
                             </span>
                           </span>
-                          <span className="shrink-0 font-mono text-[12px] font-bold text-[var(--mut)]">
-                            {act.year}
+
+                          <span className="inline-flex shrink-0 items-center gap-2">
+                            {act.certId && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handlePreviewActivityCert(act.certId!)
+                                }
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] px-2 py-0.5 text-[11.5px] font-bold text-[var(--ink)] transition-colors hover:text-[var(--hl)] active:scale-95"
+                                style={{
+                                  backgroundColor: "var(--bg)",
+                                  boxShadow:
+                                    "inset 0 0 0 1px var(--glass-border)",
+                                }}
+                              >
+                                <Eye
+                                  size={13}
+                                  weight="bold"
+                                  aria-hidden="true"
+                                />
+                                <span>{t.previewSeminarCert}</span>
+                              </button>
+                            )}
+                            <span className="font-mono text-[12px] font-bold text-[var(--mut)]">
+                              {act.year}
+                            </span>
                           </span>
                         </div>
                       ))}
@@ -704,7 +753,7 @@ export function CareerSection() {
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setZoomedCert(true)}
+                  onClick={() => setLightboxCertId(activeCert.id)}
                   className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 text-[12px] font-bold text-[var(--ink)] transition-transform active:scale-95"
                   style={{
                     backgroundColor: "var(--bg)",
@@ -729,19 +778,21 @@ export function CareerSection() {
                   <span>{t.openOriginalPdf}</span>
                 </a>
 
-                <a
-                  href={activeCert.verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-8 items-center gap-1 rounded-[8px] px-3 text-[12px] font-bold no-underline transition-transform active:scale-95"
-                  style={{
-                    backgroundColor: "var(--ink)",
-                    color: "var(--onink)",
-                  }}
-                >
-                  <span>{t.verifyCoursera}</span>
-                  <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
-                </a>
+                {activeCert.verifyUrl && (
+                  <a
+                    href={activeCert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-8 items-center gap-1 rounded-[8px] px-3 text-[12px] font-bold no-underline transition-transform active:scale-95"
+                    style={{
+                      backgroundColor: "var(--ink)",
+                      color: "var(--onink)",
+                    }}
+                  >
+                    <span>{t.verifyCoursera}</span>
+                    <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </div>
 
@@ -757,7 +808,7 @@ export function CareerSection() {
                 <motion.button
                   key={activeCert.id}
                   type="button"
-                  onClick={() => setZoomedCert(true)}
+                  onClick={() => setLightboxCertId(activeCert.id)}
                   data-cursor-label="Perbesar 🔍"
                   data-cursor-label-id="Perbesar 🔍"
                   data-cursor-label-en="Zoom In 🔍"
@@ -816,11 +867,11 @@ export function CareerSection() {
         </div>
       </div>
 
-      {zoomedCert && (
+      {lightboxCert && (
         <CertificateLightbox
-          cert={activeCert}
+          cert={lightboxCert}
           locale={locale}
-          onClose={() => setZoomedCert(false)}
+          onClose={() => setLightboxCertId(null)}
           onPrev={handlePrevCert}
           onNext={handleNextCert}
           positionLabel={`${activeIdx + 1} / ${filteredCerts.length}`}
