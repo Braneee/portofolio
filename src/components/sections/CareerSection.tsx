@@ -354,31 +354,32 @@ export function CareerSection() {
                     }}
                   />
 
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <h3 className="text-[20px] font-bold leading-snug tracking-[-0.02em] sm:text-[22px]">
+                  <div>
+                    <div className="flex flex-wrap items-start justify-between gap-2 sm:flex-nowrap">
+                      <h3 className="min-w-0 text-[20px] font-bold leading-snug tracking-[-0.02em] sm:text-[22px]">
                         {exp.role[locale]}
                       </h3>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[13.5px] font-semibold text-[var(--mut)] sm:text-[14px]">
-                        <span className="text-[var(--ink)]">{exp.company}</span>
-                        <span>·</span>
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin size={13} weight="bold" aria-hidden="true" />
-                          <span>{exp.location}</span>
-                        </span>
-                        <span>·</span>
-                        <span className="text-[var(--hl)]">
-                          {exp.badge[locale]}
-                        </span>
-                      </div>
+
+                      <span
+                        className="shrink-0 whitespace-nowrap rounded-[6px] px-2.5 py-1 text-[11.5px] font-bold text-[var(--ink)] sm:text-[12px]"
+                        style={{ backgroundColor: "var(--em)" }}
+                      >
+                        {exp.period[locale]}
+                      </span>
                     </div>
 
-                    <span
-                      className="rounded-[6px] px-2.5 py-1 text-[11.5px] font-bold text-[var(--ink)] sm:text-[12px]"
-                      style={{ backgroundColor: "var(--em)" }}
-                    >
-                      {exp.period[locale]}
-                    </span>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] font-semibold text-[var(--mut)] sm:text-[14px]">
+                      <span className="text-[var(--ink)]">{exp.company}</span>
+                      <span>·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin size={13} weight="bold" aria-hidden="true" />
+                        <span>{exp.location}</span>
+                      </span>
+                      <span>·</span>
+                      <span className="text-[var(--hl)]">
+                        {exp.badge[locale]}
+                      </span>
+                    </div>
                   </div>
 
                   <ul className="mt-3.5 list-disc space-y-2 pl-4 text-[14px] leading-[1.58] text-[var(--ink)] sm:text-[14.5px]">
@@ -456,8 +457,8 @@ export function CareerSection() {
                     }}
                   />
 
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
+                  <div className="flex flex-wrap items-start justify-between gap-2 sm:flex-nowrap">
+                    <div className="min-w-0">
                       <h3 className="text-[19px] font-bold leading-snug tracking-[-0.02em] sm:text-[21px]">
                         {edu.degree[locale]}
                       </h3>
@@ -466,7 +467,7 @@ export function CareerSection() {
                       </p>
                     </div>
                     <span
-                      className="rounded-[6px] px-2.5 py-1 text-[11.5px] font-bold text-[var(--ink)]"
+                      className="shrink-0 whitespace-nowrap rounded-[6px] px-2.5 py-1 text-[11.5px] font-bold text-[var(--ink)]"
                       style={{ backgroundColor: "var(--em)" }}
                     >
                       {edu.period[locale]}
