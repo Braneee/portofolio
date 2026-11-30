@@ -199,7 +199,6 @@ export interface ExperienceItem {
   badge: LocalizedText;
   bullets: Record<Locale, string[]>;
   tags: string[];
-  impactNote: LocalizedText;
 }
 
 export interface EducationItem {

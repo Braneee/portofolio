@@ -43,10 +43,6 @@ export const careerExperiences: ExperienceItem[] = [
       "Geolocator",
       "Unit Testing",
     ],
-    impactNote: {
-      id: "Cakupan Produksi: Mengirimkan ekosistem dua aplikasi Talang Laundry (Customer App & mandiri Driver App) serta modul inventaris oksigen SIMRS Mobile selama 3 bulan masa magang.",
-      en: "Production Scope: Delivered the dual-app Talang Laundry ecosystem (Customer App & standalone Driver App) alongside the SIMRS Mobile hospital oxygen inventory module across a 3-month internship.",
-    },
   },
   {
     id: "decodes-media",
@@ -77,10 +73,6 @@ export const careerExperiences: ExperienceItem[] = [
       ],
     },
     tags: ["Flutter", "Dart", "Clean MVVM", "Riverpod", "Hive DB", "Supabase"],
-    impactNote: {
-      id: "Dampak Lapangan: Petugas kesehatan dapat mencatat rekaman skrining pasien secara luring penuh tanpa risiko kehilangan data saat sinyal terputus.",
-      en: "Field Impact: Enabled healthcare workers to capture TB screening records completely offline with zero data loss upon reconnection.",
-    },
   },
 ];
 

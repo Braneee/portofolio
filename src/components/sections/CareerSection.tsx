@@ -401,16 +401,6 @@ export function CareerSection() {
                       </span>
                     ))}
                   </div>
-
-                  <div
-                    className="mt-4 rounded-[11px] border-l-[3px] px-3.5 py-2.5 text-[13px] leading-[1.52] text-[var(--ink)] sm:text-[13.5px]"
-                    style={{
-                      backgroundColor: "var(--bg)",
-                      borderLeftColor: expIdx === 0 ? "#38BDF8" : "#10B981",
-                    }}
-                  >
-                    {exp.impactNote[locale]}
-                  </div>
                 </div>
               ))}
             </div>
