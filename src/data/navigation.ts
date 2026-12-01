@@ -159,7 +159,7 @@ export const uiStrings: Record<
     certificationsSubheading: "Arsip Sertifikat & Kredensial Resmi",
     certVaultSub:
       "Pilih sertifikat di daftar kiri untuk melihat pratinjau dokumen aslinya atau klik gambar untuk memperbesar.",
-    certFilterFeatured: "Utama (5)",
+    certFilterFeatured: "Utama (4)",
     certFilterAi: "AI & Deep Learning",
     certFilterMl: "Machine Learning",
     certFilterSeminar: "Seminar",
@@ -242,7 +242,7 @@ export const uiStrings: Record<
     certificationsSubheading: "Official Certificate Vault",
     certVaultSub:
       "Select any credential on the left to inspect its live certificate preview, or click the document to zoom.",
-    certFilterFeatured: "Featured (5)",
+    certFilterFeatured: "Featured (4)",
     certFilterAi: "AI & Deep Learning",
     certFilterMl: "Machine Learning",
     certFilterSeminar: "Seminars",

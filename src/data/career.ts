@@ -463,7 +463,6 @@ export const certificationsList: CertificationItem[] = [
     issuer: "DOSCOM · Universitas Dian Nuswantoro",
     issuedDate: "Jul 2024",
     track: "seminar",
-    isFeatured: true,
     credentialType: {
       id: "Sertifikat Seminar Nasional · Peserta",
       en: "National Seminar Certificate · Participant",

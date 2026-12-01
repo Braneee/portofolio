@@ -273,7 +273,7 @@ export function CareerSection() {
 
   const handlePreviewActivityCert = (certId: string) => {
     if (!filteredCerts.some((c) => c.id === certId)) {
-      setTrackFilter("all");
+      setTrackFilter("seminar");
     }
     setSelectedCertId(certId);
     setLightboxCertId(certId);
